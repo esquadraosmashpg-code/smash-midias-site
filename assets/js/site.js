@@ -51,7 +51,7 @@
      Movimento reduzido: começa parada; a troca manual continua funcionando. */
   var vitrine = doc.getElementById('vitrine');
   if (vitrine && cena) (function () {
-    var TEMPO = 3000;
+    var TEMPO = 5600; /* igual a --vitrine-tempo: chegada 1,3 s, aproximação ~1 s, destaque ~2,6 s, recuo ~0,7 s */
     var janelas = Array.prototype.slice.call(vitrine.querySelectorAll('.janela-vitrine'));
     var ordem = janelas.map(function (j) { return j.getAttribute('data-projeto'); });
     var itens = vitrine.querySelectorAll('.vitrine-item');
@@ -108,6 +108,8 @@
       legenda.querySelector('b').textContent = INFO[nome][0];
       legenda.querySelector('small').textContent = INFO[nome][1];
       resta = TEMPO;
+      if (vitrine.classList.contains('girando') && !vitrine.hasAttribute('data-primeira')) vitrine.removeAttribute('data-inicio');
+      vitrine.removeAttribute('data-primeira');
       agendar();
     }
     function parada() { for (var k in motivos) if (motivos[k]) return true; return false; }
@@ -163,7 +165,7 @@
       var ocioso = window.requestIdleCallback || function (f) { setTimeout(f, 200); };
       ocioso(function () { carregarTudo(); });
       /* a primeira troca espera a entrada do hero terminar */
-      setTimeout(function () { vitrine.classList.add('girando'); motivos.inicio = false; mostrar(0, false); }, 2400);
+      setTimeout(function () { vitrine.setAttribute('data-inicio', ''); vitrine.setAttribute('data-primeira', ''); vitrine.classList.add('girando'); motivos.inicio = false; mostrar(0, false); }, 2400);
     }
     if (doc.readyState === 'complete') depoisDeCarregar(); else window.addEventListener('load', depoisDeCarregar);
   })();

@@ -10850,14 +10850,46 @@ var py = class {
 		t.drawingBufferColorSpace = K._getDrawingBufferColorSpace(e), t.unpackColorSpace = K._getUnpackColorSpace();
 	}
 }, my = [
-	["tela-placa-pro-720.webp", 1.6],
-	["tela-btc-m.webp", 390 / 844],
-	["tela-esquadrao-720.webp", 1.6],
-	["tela-placa-dash.webp", .6],
-	["tela-campeonatos-720.webp", 1.6],
-	["tela-tartarugas-m.webp", 390 / 857],
-	["tela-fast-720.webp", 1.6],
-	["tela-beleza-720.webp", 1.6]
+	[
+		"tela-placa-pro-1280.webp",
+		"tela-placa-pro-1920.webp",
+		1.6
+	],
+	[
+		"tela-btc-m.webp",
+		"tela-btc-m-hd.webp",
+		390 / 844
+	],
+	[
+		"tela-esquadrao-1280.webp",
+		"tela-esquadrao-1920.webp",
+		1.6
+	],
+	[
+		"tela-placa-dash.webp",
+		null,
+		.6
+	],
+	[
+		"tela-campeonatos-1280.webp",
+		"tela-campeonatos-1920.webp",
+		1.6
+	],
+	[
+		"tela-tartarugas-m.webp",
+		null,
+		390 / 857
+	],
+	[
+		"tela-fast-1280.webp",
+		"tela-fast-1920.webp",
+		1.6
+	],
+	[
+		"tela-beleza-1280.webp",
+		"tela-beleza-1920.webp",
+		1.6
+	]
 ];
 function hy(e, t) {
 	let n = document.createElement("canvas");
@@ -10876,45 +10908,51 @@ function gy(e) {
 	} catch {
 		return null;
 	}
-	t.outputColorSpace = O, t.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75)), e.appendChild(t.domElement), t.domElement.setAttribute("aria-hidden", "true");
-	let n = new gr();
-	n.fog = new hr(new Z("#08090C"), 12, 22);
-	let r = new cd(34, 4 / 3, .1, 60);
-	r.position.set(0, 2.6, 13.8), r.lookAt(0, -.35, 0);
-	let i = new sr();
-	n.add(i);
-	let a = 4.8, o = 1.75, s = new ed(), c = hy("rgba(255,255,255,0.22)", "rgba(255,255,255,0)"), l = [];
-	my.forEach(([e, t], n) => {
-		let r = n / my.length * Math.PI * 2, u = t < 1 ? o * 1.15 : o, d = u * t, f = new sr();
-		f.position.set(Math.sin(r) * a, 0, Math.cos(r) * a), f.rotation.y = r;
-		let p = s.load(new URL("../img/" + e, import.meta.url).href);
-		p.colorSpace = O, p.anisotropy = 4;
-		let m = new as({
-			map: p,
+	t.outputColorSpace = O, t.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+	let n = Math.min(8, t.capabilities.getMaxAnisotropy());
+	e.appendChild(t.domElement), t.domElement.setAttribute("aria-hidden", "true");
+	let r = new gr();
+	r.fog = new hr(new Z("#08090C"), 12, 22);
+	let i = new cd(34, 4 / 3, .1, 60);
+	i.position.set(0, 2.6, 13.8), i.lookAt(0, -.35, 0);
+	let a = new sr();
+	r.add(a);
+	let o = 4.8, s = 1.75, c = new ed(), l = hy("rgba(255,255,255,0.22)", "rgba(255,255,255,0)"), u = [], d = (e) => new URL("../img/" + e, import.meta.url).href;
+	my.forEach(([e, t, r], i) => {
+		let f = i / my.length * Math.PI * 2, p = r < 1 ? s * 1.15 : s, m = p * r, h = new sr();
+		h.position.set(Math.sin(f) * o, 0, Math.cos(f) * o), h.rotation.y = f;
+		let g = c.load(d(e));
+		g.colorSpace = O, g.anisotropy = n;
+		let _ = new as({
+			map: g,
 			side: 2,
 			color: "#EAF0F7"
-		}), h = new as({
-			map: p,
+		}), v = new as({
+			map: g,
 			side: 2,
 			transparent: !0,
 			opacity: .34,
 			color: "#8FC9FF",
-			alphaMap: c,
+			alphaMap: l,
 			depthWrite: !1
-		}), g = new _s(new hc(d, u), m);
-		g.position.y = u / 2 - .6;
-		let _ = new _s(new hc(d + .08, u + .08), new as({ color: "#2A3A52" }));
-		_.position.set(0, g.position.y, -.01);
-		let v = new _s(new hc(d, u), h);
-		v.scale.y = -1, v.position.y = -u / 2 - .66, f.add(_, g, v), g.userData = {
-			grupo: f,
-			ang: r,
-			mat: m,
-			matEspelho: h,
-			moldura: _.material
-		}, i.add(f), l.push(g);
+		}), y = new _s(new hc(m, p), _);
+		y.position.y = p / 2 - .6;
+		let b = new _s(new hc(m + .08, p + .08), new as({ color: "#2A3A52" }));
+		b.position.set(0, y.position.y, -.01);
+		let x = new _s(new hc(m, p), v);
+		x.scale.y = -1, x.position.y = -p / 2 - .66, h.add(b, y, x), y.userData = {
+			grupo: h,
+			ang: f,
+			mat: _,
+			matEspelho: v,
+			moldura: b.material,
+			base: g,
+			nitida: t,
+			hd: null,
+			i
+		}, a.add(h), u.push(y);
 	});
-	let u = new _s(new hc(14, 14), new as({
+	let f = new _s(new hc(14, 14), new as({
 		map: (() => {
 			let e = document.createElement("canvas");
 			e.width = e.height = 256;
@@ -10926,64 +10964,82 @@ function gy(e) {
 		transparent: !0,
 		depthWrite: !1
 	}));
-	u.rotation.x = -Math.PI / 2, u.position.y = -.62, n.add(u);
-	let d = Math.PI * 2 / my.length, f = (e) => e < .5 ? 4 * e * e * e : 1 - (-2 * e + 2) ** 3 / 2, p = new Z("#6E7A8C"), m = new Z("#FFFFFF"), h = new Z("#2A3A52"), g = new Z("#7FC4FF"), _ = 0, v = !0, y = !1, b = 0, x = !0, S = 0, C = null, w = "parada", T = performance.now(), E = 0, D = 0, k = 0, A = performance.now(), j = new sf(), M = new U();
-	function N() {
+	f.rotation.x = -Math.PI / 2, f.position.y = -.62, r.add(f);
+	let p = Math.PI * 2 / my.length, m = 0;
+	function h(e) {
+		u.forEach((t) => {
+			let r = t.userData;
+			if (!r.nitida) return;
+			let i = r.i === e || r.i === (e + 1) % my.length;
+			i && !r.hd ? (r.hd = "carregando", c.load(d(r.nitida), (e) => {
+				e.colorSpace = O, e.anisotropy = n, r.hd === "carregando" ? (r.hd = e, r.mat.map = e, r.matEspelho.map = e, r.mat.needsUpdate = r.matEspelho.needsUpdate = !0) : e.dispose();
+			})) : !i && r.hd && (r.hd !== "carregando" && (r.mat.map = r.base, r.matEspelho.map = r.base, r.mat.needsUpdate = r.matEspelho.needsUpdate = !0, r.hd.dispose()), r.hd = null);
+		});
+	}
+	let g = -1, _ = (e) => e < .5 ? 4 * e * e * e : 1 - (-2 * e + 2) ** 3 / 2, v = new Z("#4E596B"), y = new Z("#FFFFFF"), b = new Z("#2A3A52"), x = new Z("#7FC4FF"), S = 0, C = !0, w = !1, T = 0, E = !0, D = 0, k = null, A = "parada", j = performance.now(), M = 0, N = 0, P = 0, ee = performance.now(), te = new sf(), ne = new U();
+	function F() {
 		let n = e.getBoundingClientRect();
-		t.setSize(n.width, n.height, !1), r.aspect = n.width / n.height, r.position.z = n.width < 520 ? 15.5 : 13.8, r.updateProjectionMatrix();
+		t.setSize(n.width, n.height, !1), i.aspect = n.width / n.height, i.position.z = n.width < 520 ? 15.5 : 13.8, i.updateProjectionMatrix();
 	}
-	N(), new ResizeObserver(N).observe(e);
-	function P(e, t) {
-		w = "viagem", E = _, D = e, T = t;
+	F(), new ResizeObserver(F).observe(e);
+	function re(e, t) {
+		A = "viagem", M = S, N = e, j = t;
 	}
-	let ee = () => Math.round(_ / d) * d;
-	function te(e) {
-		if (S = 0, (e ||= performance.now()) - A > 250 && (T += e - A), A = e, !y) {
-			if (w === "viagem") {
-				let t = Math.min(1, (e - T) / 1400);
-				_ = E + (D - E) * f(t), t === 1 && (w = "parada", T = e);
-			} else w === "solto" ? e >= k && P(ee(), e) : v && e - T > 3e3 && P(ee() - d, e);
+	let I = () => Math.round(S / p) * p;
+	function L(e) {
+		D = 0, e ||= performance.now();
+		let n = Math.min(100, e - ee);
+		if (e - ee > 250 && (j += e - ee), ee = e, !w) {
+			if (A === "viagem") {
+				let t = Math.min(1, (e - j) / 1400);
+				S = M + (N - M) * _(t), t === 1 && (A = "parada", j = e);
+			} else A === "solto" ? e >= P && re(I(), e) : C && e - j > 4500 && re(I() - p, e);
 		}
-		i.rotation.y = _, l.forEach((e) => {
-			let t = e.userData, n = Math.max(0, Math.cos(t.ang + _)) ** 6, r = 1 + .34 * n + (e === C ? .04 : 0);
-			t.grupo.scale.setScalar(r), t.mat.color.copy(p).lerp(m, .25 + .75 * n), t.moldura.color.copy(h).lerp(g, n), t.matEspelho.opacity = .2 + .22 * n;
-		}), t.render(n, r), x && (S = requestAnimationFrame(te));
+		let s = +(!w && A === "parada" && (!C || e - j < 3900));
+		m += (s - m) * (1 - Math.exp(-n / (s ? 260 : 170)));
+		let c = (Math.round(-S / p) % my.length + my.length) % my.length;
+		c !== g && (g = c, h(c)), a.rotation.y = S, u.forEach((e) => {
+			let t = e.userData, n = Math.max(0, Math.cos(t.ang + S)) ** 6, r = m * n;
+			t.grupo.scale.setScalar(1 + .12 * n + .34 * r + (e === k ? .03 : 0));
+			let i = o + 1.5 * r;
+			t.grupo.position.set(Math.sin(t.ang) * i, .42 * r, Math.cos(t.ang) * i), t.mat.color.copy(v).lerp(y, .2 + .6 * n + .2 * r), t.matEspelho.opacity = .16 + .2 * n + .08 * r, t.moldura.color.copy(b).lerp(x, Math.min(1, n * .6 + r * .6));
+		}), t.render(r, i), E && (D = requestAnimationFrame(L));
 	}
-	function ne() {
-		!S && x && (S = requestAnimationFrame(te));
+	function R() {
+		!D && E && (D = requestAnimationFrame(L));
 	}
 	new IntersectionObserver((e) => {
-		x = e[0].isIntersecting && !document.hidden, ne();
+		E = e[0].isIntersecting && !document.hidden, R();
 	}).observe(e), document.addEventListener("visibilitychange", () => {
-		x = !document.hidden, ne();
+		E = !document.hidden, R();
 	});
-	let F = t.domElement;
-	F.addEventListener("pointerdown", (e) => {
-		y = !0, b = e.clientX, F.setPointerCapture(e.pointerId);
-	}), F.addEventListener("pointermove", (e) => {
-		let t = F.getBoundingClientRect();
-		if (M.set((e.clientX - t.left) / t.width * 2 - 1, -((e.clientY - t.top) / t.height) * 2 + 1), y) {
-			let t = e.clientX - b;
-			b = e.clientX, _ += t * .0045;
+	let z = t.domElement;
+	z.addEventListener("pointerdown", (e) => {
+		w = !0, T = e.clientX, z.setPointerCapture(e.pointerId);
+	}), z.addEventListener("pointermove", (e) => {
+		let t = z.getBoundingClientRect();
+		if (ne.set((e.clientX - t.left) / t.width * 2 - 1, -((e.clientY - t.top) / t.height) * 2 + 1), w) {
+			let t = e.clientX - T;
+			T = e.clientX, S += t * .0045;
 			return;
 		}
-		j.setFromCamera(M, r);
-		let n = j.intersectObjects(l)[0];
-		C = n ? n.object : null;
+		te.setFromCamera(ne, i);
+		let n = te.intersectObjects(u)[0];
+		k = n ? n.object : null;
 	});
-	let re = () => {
-		y && (y = !1, w = "solto", k = performance.now() + 250);
+	let ie = () => {
+		w && (w = !1, A = "solto", P = performance.now() + 250);
 	};
-	return F.addEventListener("pointerup", re), F.addEventListener("pointercancel", re), F.addEventListener("pointerleave", () => {
-		C = null;
-	}), F.addEventListener("dblclick", () => {
-		if (!C) return;
-		let e = -C.userData.ang;
-		for (; e - _ > Math.PI;) e -= Math.PI * 2;
-		for (; _ - e > Math.PI;) e += Math.PI * 2;
-		P(e, performance.now());
-	}), ne(), { alternar() {
-		return v = !v, T = performance.now(), ne(), !v;
+	return z.addEventListener("pointerup", ie), z.addEventListener("pointercancel", ie), z.addEventListener("pointerleave", () => {
+		k = null;
+	}), z.addEventListener("dblclick", () => {
+		if (!k) return;
+		let e = -k.userData.ang;
+		for (; e - S > Math.PI;) e -= Math.PI * 2;
+		for (; S - e > Math.PI;) e += Math.PI * 2;
+		re(e, performance.now());
+	}), R(), { alternar() {
+		return C = !C, j = performance.now(), R(), !C;
 	} };
 }
 export { gy as iniciar };

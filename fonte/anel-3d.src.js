@@ -7,15 +7,16 @@ import {
   TextureLoader, SRGBColorSpace, Fog, Color, CanvasTexture, DoubleSide, Raycaster, Vector2,
 } from 'three';
 
+// [textura base, textura nítida (só para a tela da frente e a próxima), proporção]
 const TELAS = [
-  ['tela-placa-pro-720.webp', 16 / 10],
-  ['tela-btc-m.webp', 390 / 844],
-  ['tela-esquadrao-720.webp', 16 / 10],
-  ['tela-placa-dash.webp', 540 / 900],
-  ['tela-campeonatos-720.webp', 16 / 10],
-  ['tela-tartarugas-m.webp', 390 / 857],
-  ['tela-fast-720.webp', 16 / 10],
-  ['tela-beleza-720.webp', 16 / 10],
+  ['tela-placa-pro-1280.webp', 'tela-placa-pro-1920.webp', 16 / 10],
+  ['tela-btc-m.webp', 'tela-btc-m-hd.webp', 390 / 844],
+  ['tela-esquadrao-1280.webp', 'tela-esquadrao-1920.webp', 16 / 10],
+  ['tela-placa-dash.webp', null, 540 / 900],
+  ['tela-campeonatos-1280.webp', 'tela-campeonatos-1920.webp', 16 / 10],
+  ['tela-tartarugas-m.webp', null, 390 / 857],
+  ['tela-fast-1280.webp', 'tela-fast-1920.webp', 16 / 10],
+  ['tela-beleza-1280.webp', 'tela-beleza-1920.webp', 16 / 10],
 ];
 
 function degradeVertical(alto, baixo) {
@@ -30,7 +31,8 @@ export function iniciar(caixa) {
   try { renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' }); }
   catch (e) { return null; }
   renderer.outputColorSpace = SRGBColorSpace;
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  const ANISO = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   caixa.appendChild(renderer.domElement);
   renderer.domElement.setAttribute('aria-hidden', 'true');
 
@@ -45,15 +47,16 @@ export function iniciar(caixa) {
   const reflexo = degradeVertical('rgba(255,255,255,0.22)', 'rgba(255,255,255,0)');
   const paineis = [];
 
-  TELAS.forEach(([arquivo, prop], i) => {
+  const url = (a) => new URL('../img/' + a, import.meta.url).href;
+  TELAS.forEach(([arquivo, nitida, prop], i) => {
     const ang = (i / TELAS.length) * Math.PI * 2;
     const h = prop < 1 ? ALTURA * 1.15 : ALTURA;
     const w = h * prop;
     const grupo = new Group();
     grupo.position.set(Math.sin(ang) * R, 0, Math.cos(ang) * R);
     grupo.rotation.y = ang;
-    const tex = carregador.load(new URL('../img/' + arquivo, import.meta.url).href);
-    tex.colorSpace = SRGBColorSpace; tex.anisotropy = 4;
+    const tex = carregador.load(url(arquivo));
+    tex.colorSpace = SRGBColorSpace; tex.anisotropy = ANISO;
     const mat = new MeshBasicMaterial({ map: tex, side: DoubleSide, color: '#EAF0F7' });
     const matEspelho = new MeshBasicMaterial({ map: tex, side: DoubleSide, transparent: true, opacity: .34, color: '#8FC9FF', alphaMap: reflexo, depthWrite: false });
     const tela = new Mesh(new PlaneGeometry(w, h), mat);
@@ -63,7 +66,7 @@ export function iniciar(caixa) {
     const espelho = new Mesh(new PlaneGeometry(w, h), matEspelho);
     espelho.scale.y = -1; espelho.position.y = -h / 2 - .66;
     grupo.add(moldura, tela, espelho);
-    tela.userData = { grupo, ang, mat, matEspelho, moldura: moldura.material };
+    tela.userData = { grupo, ang, mat, matEspelho, moldura: moldura.material, base: tex, nitida, hd: null, i };
     anel.add(grupo); paineis.push(tela);
   });
 
@@ -76,11 +79,29 @@ export function iniciar(caixa) {
   })(), transparent: true, depthWrite: false }));
   chao.rotation.x = -Math.PI / 2; chao.position.y = -.62; cena.add(chao);
 
-  // Giro por etapas: a tela da frente fica ~3 s em destaque, depois o anel anda uma posição em 1,3 s
+  // Giro por etapas: a tela da frente avança, fica ~3 s em destaque e recua, depois o anel anda uma posição em 1,3 s
   // (aceleração e frenagem suaves). Arrastar gira na mão; ao soltar, encaixa na tela mais próxima e retoma.
-  const PASSO = (Math.PI * 2) / TELAS.length, PARADA = 3000, VIAGEM = 1400;
+  // Aproximação: parada = ~0,9 s avançando + 3 s em destaque + 0,6 s recuando (o zoom segue uma curva suave, independente do fps).
+  const PASSO = (Math.PI * 2) / TELAS.length, PARADA = 4500, RECUO = 600, VIAGEM = 1400;
+  const AVANCO = 1.5, AMPLIA = .34, SOBE = .42; // sai do anel em direção à câmera e cresce: ≈1,8x aparente na frente
+  let zoom = 0;
+  // textura nítida só para a tela da frente e a próxima; as outras voltam para a base (economiza memória de vídeo)
+  function nitidas(frenteIdx) {
+    paineis.forEach((p) => {
+      const u = p.userData; if (!u.nitida) return;
+      const quer = u.i === frenteIdx || u.i === (frenteIdx + 1) % TELAS.length;
+      if (quer && !u.hd) {
+        u.hd = 'carregando';
+        carregador.load(url(u.nitida), (t) => { t.colorSpace = SRGBColorSpace; t.anisotropy = ANISO; if (u.hd !== 'carregando') { t.dispose(); return; } u.hd = t; u.mat.map = t; u.matEspelho.map = t; u.mat.needsUpdate = u.matEspelho.needsUpdate = true; });
+      } else if (!quer && u.hd) {
+        if (u.hd !== 'carregando') { u.mat.map = u.base; u.matEspelho.map = u.base; u.mat.needsUpdate = u.matEspelho.needsUpdate = true; u.hd.dispose(); }
+        u.hd = null;
+      }
+    });
+  }
+  let frenteAtual = -1;
   const easeInOut = (t) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-  const corApagada = new Color('#6E7A8C'), corAcesa = new Color('#FFFFFF'), molduraApagada = new Color('#2A3A52'), molduraAcesa = new Color('#7FC4FF');
+  const corApagada = new Color('#4E596B'), corAcesa = new Color('#FFFFFF'), molduraApagada = new Color('#2A3A52'), molduraAcesa = new Color('#7FC4FF');
   let giro = 0, auto = true, arrastando = false, ultimoX = 0, visivel = true, quadro = 0, sobre = null;
   let fase = 'parada', inicioFase = performance.now(), de = 0, para = 0, retomarEm = 0, ultimo = performance.now();
   const ray = new Raycaster(), ponteiro = new Vector2();
@@ -99,6 +120,7 @@ export function iniciar(caixa) {
   function laco(agora) {
     quadro = 0;
     agora = agora || performance.now();
+    const dt = Math.min(100, agora - ultimo);
     if (agora - ultimo > 250) inicioFase += agora - ultimo; // voltou de pausa: não pula
     ultimo = agora;
     if (!arrastando) {
@@ -110,15 +132,21 @@ export function iniciar(caixa) {
         if (agora >= retomarEm) viajarPara(encaixe(), agora);
       } else if (auto && agora - inicioFase > PARADA) viajarPara(encaixe() - PASSO, agora);
     }
+    const alvoZoom = !arrastando && fase === 'parada' && (!auto || agora - inicioFase < PARADA - RECUO) ? 1 : 0;
+    zoom += (alvoZoom - zoom) * (1 - Math.exp(-dt / (alvoZoom ? 260 : 170)));
+    const idx = ((Math.round(-giro / PASSO) % TELAS.length) + TELAS.length) % TELAS.length;
+    if (idx !== frenteAtual) { frenteAtual = idx; nitidas(idx); }
     anel.rotation.y = giro;
     paineis.forEach((p) => {
       const u = p.userData;
       const frente = Math.pow(Math.max(0, Math.cos(u.ang + giro)), 6); // 1 só bem de frente
-      const s = 1 + .34 * frente + (p === sobre ? .04 : 0);
-      u.grupo.scale.setScalar(s);
-      u.mat.color.copy(corApagada).lerp(corAcesa, .25 + .75 * frente);
-      u.moldura.color.copy(molduraApagada).lerp(molduraAcesa, frente);
-      u.matEspelho.opacity = .2 + .22 * frente;
+      const z = zoom * frente;
+      u.grupo.scale.setScalar(1 + .12 * frente + AMPLIA * z + (p === sobre ? .03 : 0));
+      const r = R + AVANCO * z;
+      u.grupo.position.set(Math.sin(u.ang) * r, SOBE * z, Math.cos(u.ang) * r);
+      u.mat.color.copy(corApagada).lerp(corAcesa, .2 + .6 * frente + .2 * z);
+      u.matEspelho.opacity = .16 + .2 * frente + .08 * z;
+      u.moldura.color.copy(molduraApagada).lerp(molduraAcesa, Math.min(1, frente * .6 + z * .6));
     });
     renderer.render(cena, camera);
     if (visivel) quadro = requestAnimationFrame(laco);
