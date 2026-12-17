@@ -35,7 +35,7 @@ export function iniciar(caixa) {
   renderer.domElement.setAttribute('aria-hidden', 'true');
 
   const cena = new Scene();
-  cena.fog = new Fog(new Color('#060607'), 12, 22);
+  cena.fog = new Fog(new Color('#08090C'), 12, 22);
   const camera = new PerspectiveCamera(34, 4 / 3, .1, 60);
   camera.position.set(0, 2.6, 13.8); camera.lookAt(0, -.35, 0);
 
@@ -54,12 +54,12 @@ export function iniciar(caixa) {
     grupo.rotation.y = ang;
     const tex = carregador.load(new URL('../img/' + arquivo, import.meta.url).href);
     tex.colorSpace = SRGBColorSpace; tex.anisotropy = 4;
-    const mat = new MeshBasicMaterial({ map: tex, side: DoubleSide, color: '#e9e9ee' });
+    const mat = new MeshBasicMaterial({ map: tex, side: DoubleSide, color: '#EAF0F7' });
     const tela = new Mesh(new PlaneGeometry(w, h), mat);
     tela.position.y = h / 2 - .6;
-    const moldura = new Mesh(new PlaneGeometry(w + .08, h + .08), new MeshBasicMaterial({ color: '#1b1b22' }));
+    const moldura = new Mesh(new PlaneGeometry(w + .08, h + .08), new MeshBasicMaterial({ color: '#2A3A52' }));
     moldura.position.set(0, tela.position.y, -.01);
-    const espelho = new Mesh(new PlaneGeometry(w, h), new MeshBasicMaterial({ map: tex, side: DoubleSide, transparent: true, opacity: .32, alphaMap: reflexo, depthWrite: false }));
+    const espelho = new Mesh(new PlaneGeometry(w, h), new MeshBasicMaterial({ map: tex, side: DoubleSide, transparent: true, opacity: .34, color: '#8FC9FF', alphaMap: reflexo, depthWrite: false }));
     espelho.scale.y = -1; espelho.position.y = -h / 2 - .66;
     grupo.add(moldura, tela, espelho);
     tela.userData.grupo = grupo;
@@ -70,7 +70,7 @@ export function iniciar(caixa) {
   const chao = new Mesh(new PlaneGeometry(14, 14), new MeshBasicMaterial({ map: (() => {
     const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
     const d = g.createRadialGradient(128, 128, 10, 128, 128, 128);
-    d.addColorStop(0, 'rgba(30,107,255,0.35)'); d.addColorStop(.55, 'rgba(30,107,255,0.06)'); d.addColorStop(1, 'rgba(0,0,0,0)');
+    d.addColorStop(0, 'rgba(22,139,255,0.34)'); d.addColorStop(.38, 'rgba(101,199,255,0.10)'); d.addColorStop(.7, 'rgba(196,205,216,0.03)'); d.addColorStop(1, 'rgba(0,0,0,0)');
     g.fillStyle = d; g.fillRect(0, 0, 256, 256); const t = new CanvasTexture(c); t.colorSpace = SRGBColorSpace; return t;
   })(), transparent: true, depthWrite: false }));
   chao.rotation.x = -Math.PI / 2; chao.position.y = -.62; cena.add(chao);

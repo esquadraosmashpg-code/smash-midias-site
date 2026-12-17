@@ -10878,7 +10878,7 @@ function gy(e) {
 	}
 	t.outputColorSpace = O, t.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75)), e.appendChild(t.domElement), t.domElement.setAttribute("aria-hidden", "true");
 	let n = new gr();
-	n.fog = new hr(new Z("#060607"), 12, 22);
+	n.fog = new hr(new Z("#08090C"), 12, 22);
 	let r = new cd(34, 4 / 3, .1, 60);
 	r.position.set(0, 2.6, 13.8), r.lookAt(0, -.35, 0);
 	let i = new sr();
@@ -10892,16 +10892,17 @@ function gy(e) {
 		let m = new as({
 			map: p,
 			side: 2,
-			color: "#e9e9ee"
+			color: "#EAF0F7"
 		}), h = new _s(new hc(d, u), m);
 		h.position.y = u / 2 - .6;
-		let g = new _s(new hc(d + .08, u + .08), new as({ color: "#1b1b22" }));
+		let g = new _s(new hc(d + .08, u + .08), new as({ color: "#2A3A52" }));
 		g.position.set(0, h.position.y, -.01);
 		let _ = new _s(new hc(d, u), new as({
 			map: p,
 			side: 2,
 			transparent: !0,
-			opacity: .32,
+			opacity: .34,
+			color: "#8FC9FF",
 			alphaMap: c,
 			depthWrite: !1
 		}));
@@ -10912,7 +10913,7 @@ function gy(e) {
 			let e = document.createElement("canvas");
 			e.width = e.height = 256;
 			let t = e.getContext("2d"), n = t.createRadialGradient(128, 128, 10, 128, 128, 128);
-			n.addColorStop(0, "rgba(30,107,255,0.35)"), n.addColorStop(.55, "rgba(30,107,255,0.06)"), n.addColorStop(1, "rgba(0,0,0,0)"), t.fillStyle = n, t.fillRect(0, 0, 256, 256);
+			n.addColorStop(0, "rgba(22,139,255,0.34)"), n.addColorStop(.38, "rgba(101,199,255,0.10)"), n.addColorStop(.7, "rgba(196,205,216,0.03)"), n.addColorStop(1, "rgba(0,0,0,0)"), t.fillStyle = n, t.fillRect(0, 0, 256, 256);
 			let r = new uc(e);
 			return r.colorSpace = O, r;
 		})(),

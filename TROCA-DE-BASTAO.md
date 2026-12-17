@@ -1,6 +1,6 @@
 # Troca de bastão · Smash Mídias Premium Experience
 
-Atualizado em 17/12/2026 ~15h10. Leia inteiro antes de mexer.
+Atualizado em 17/12/2026 (refinamento cromático azul e prata). Leia inteiro antes de mexer.
 
 ## Estado
 - Redesign completo da home do site da Smash Mídias, **só local**, na branch `redesign-premium`.
@@ -18,7 +18,13 @@ Atualizado em 17/12/2026 ~15h10. Leia inteiro antes de mexer.
 
 ## Decisões
 - Continua **estático** (HTML/CSS/JS puros, sem build no deploy), como o site atual no GitHub Pages.
-- Marca `smash` do Design System do lab: escuro, reto, vidro, ação `#D9FF3F`; Instrument Serif + Inter Tight (OFL, self-hosted). O azul do logotipo virou só luz.
+- **Cores oficiais (pedido do Kennedy, 17/12/2026): as do logotipo.** Preto profundo #08090C, azul noturno #101C30, azul elétrico #168BFF, azul luminoso #65C7FF, prata metálico #C4CDD8, branco premium #F5F7FA. O verde-limão foi reprovado e saiu de tudo (botões, títulos, ícones, animações, 3D, imagem de compartilhamento).
+  - Botões: degradê azul elétrico → azul luminoso com texto preto (5,85:1 no pior ponto; branco sobre #168BFF dá só 3,2:1 e reprova).
+  - Destaques em itálico: degradê azul elétrico → luminoso → prata. Textos pequenos de destaque em #65C7FF (10,6:1).
+  - Telas flutuantes e anel 3D: reflexo e brilho azulados discretos, molduras azul-grafite.
+  - Serviços: cada um com um tom da família azul/prata.
+  - Registrado no Design System Universal do lab (`src/ds/tokens.ts`, marca `smash`, commit no master do lab). Outras marcas intactas.
+- Fontes: Instrument Serif + Inter Tight (OFL, self-hosted).
 - Só telas reais: capturas das páginas públicas (Placa em Dia PRO, Esquadrão Smash, BTC, Beleza em sua Mão), site local da Fast Veículos, imagem do app Tartarugas Running e trechos dos tutoriais reais do Placa em Dia PRO (dados de demonstração "Auto Center Silva").
 - Smash OS: sem telas (sistema interno com dados reais de clientes e atrás de login). Aparece só como texto.
 - Depoimentos do site antigo **não** foram levados: eram anônimos; esperar depoimentos com nome e autorização.
@@ -33,7 +39,8 @@ Atualizado em 17/12/2026 ~15h10. Leia inteiro antes de mexer.
 | fe6ee97 | Cópia da página Smash Leads |
 | 2e6569c | SEO (OG, robots, sitemap, 404) e ajustes de composição |
 | 4ac3168 | Título do hero visível desde o primeiro quadro (LCP) |
-| (último) | Troca de bastão e nota de origem do 3D |
+| deda188 | Troca de bastão e nota de origem do 3D |
+| (último) | Refinamento cromático: azul e prata do logotipo |
 
 ## Antes de publicar (pendências reais)
 1. Kennedy avaliar o visual e dizer "Pode publicar".
