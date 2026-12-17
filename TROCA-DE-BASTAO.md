@@ -352,6 +352,41 @@ O Kennedy viu o anel parado e precisou apertar Play nos vídeos.
 ### Observação
 Em 2560 px o site inteiro fica limitado pela largura máxima do layout (`--max`), então a vitrine não cresce além do que aparece em 1920. Mudar isso seria outra tarefa.
 
+## 18. Correção do título do hero e Visual Quality Standard (17/12, ~20h40, **em avaliação**)
+
+### Causa raiz do título
+1. `line-height: .94` fazia o descendente do "g"/"q" encostar no acento de "você" e no "f" itálico da linha de baixo.
+2. O `<em>` com degradê (`background-clip: text`) quebrava entre "vê" e "funcionando", e o pedaço "vê" perdia a ponta do itálico (o "ê" aparecia cortado). Em 1920 isso acontecia sempre.
+
+### Correção
+- Entrelinha passou a 1.
+- `"que você"` e `"vê funcionando"` não quebram mais (`span.junto` + `nowrap`).
+- O degradê ganhou folga nos quatro lados, com `box-decoration-break: clone`.
+- A fonte e o tamanho continuam os mesmos.
+- Comparativo: `entrega/hero-titulo-antes-depois.jpg`.
+
+### Celular e tela solta
+Agora ficam nos cantos inferiores da tela principal (desktop, tablet e celular têm regras próprias). Medido a cada 250 ms durante ~17 s:
+- cobrem no máximo 9% da principal no desktop, 13% no tablet e 20% no celular;
+- folga até o título de 49 a 62 px;
+- não passam dos controles nem da borda em 1280, 1366, 1920, 2560, 820, 390 e 360 px.
+
+### Validação
+- Quadros do ciclo inteiro no Chrome real, em 1366 e 390;
+- vídeos `aproximacao-cinematografica-{1920,1366,390}.mp4` regravados;
+- axe 0;
+- CLS 0;
+- LCP igual ao da versão anterior medida no mesmo momento (~2,1 s com a máquina carregada);
+- `vitrine-testes` ok, funciona sem JS e com menos movimento.
+
+### Visual Quality Standard
+Registrado em:
+- `Smash Design Lab/docs/QUALIDADE-VISUAL.md`, com as diretrizes e 7 técnicas reutilizáveis em avaliação;
+- `docs/COLECOES.md`;
+- `docs/ds/INTEGRACAO.md`, no commit 78279e4 do lab;
+- `~/.claude/CLAUDE.md`;
+- skill `smash-premium-design`.
+
 ## 14. Próxima tarefa
 **Refinamento feito (17/12, ~16h30, pedido do Kennedy após ver a vitrine)**
 - Principal centralizada na vertical (`top: 50%` + `-50%`), avançando para o visitante (`translateZ(140px)` + `scale(1.13)`, cerca de 25% maior).
