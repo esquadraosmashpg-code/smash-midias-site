@@ -387,6 +387,29 @@ Registrado em:
 - `~/.claude/CLAUDE.md`;
 - skill `smash-premium-design`.
 
+## 19. Protocolo SMASH STUDIO QUALITY, primeira auditoria (17/12, ~21h30)
+
+### Onde o protocolo foi registrado
+- `Smash Design Lab/docs/STUDIO-QUALITY.md`, mais `COLECOES.md` e `docs/ds/INTEGRACAO.md` (commit 289e15d do lab);
+- `~/.claude/CLAUDE.md`;
+- skill `smash-premium-design`.
+
+O protocolo vale para os dois perfis.
+
+### Auditoria do site
+Pasta: `entrega/STUDIO-QUALITY-PENDENTES/`, com 10 cópias numeradas e o relatório `STUDIO-QUALITY.md`.
+- **Nenhuma imagem vai para o ChatGPT.** O site não tem foto própria, e telas de sistema são recapturadas na fonte.
+- **Depende do Kennedy:**
+  1. print 3x do app Tartarugas;
+  2. painel do Placa PRO no celular a 3x;
+  3. regravar os 4 vídeos de demonstração em ≥1080×1920;
+  4. arquivo vetorial do logo, se existir.
+- **Interno, depois disso:**
+  - render novo do `mockup-tartarugas` a 1440;
+  - nova imagem de compartilhamento (OG) depois da aprovação do hero;
+  - remover 7 arquivos sem uso.
+- **Já feito:** logotipo a 3x, `srcset` nas telas dos capítulos no celular e BTC 3x no capítulo.
+
 ## 14. Próxima tarefa
 **Refinamento feito (17/12, ~16h30, pedido do Kennedy após ver a vitrine)**
 - Principal centralizada na vertical (`top: 50%` + `-50%`), avançando para o visitante (`translateZ(140px)` + `scale(1.13)`, cerca de 25% maior).
