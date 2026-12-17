@@ -237,6 +237,45 @@ Pedido do Kennedy: as telas flutuantes do hero viram uma vitrine 3D que troca o 
 - Não foi testada em celular físico.
 - Publicação só com o "Pode publicar".
 
+## 15. SMASH MÍDIAS LIVING EXPERIENCE (17/12, ~16h15, **em avaliação**)
+Pedido do Kennedy, em resumo:
+- vitrine ainda mais profunda;
+- o anel 3D da Demonstração girando sozinho, com a tela da frente em destaque;
+- vídeos tocando sozinhos e alternando;
+- auditoria de movimento do site;
+- depois da aprovação, virar componentes no Smash Design Lab.
+
+**Feito**
+- **Vitrine:** principal com `--z: 220px; --s: 1.16` (no tablet `150px / 1.1`), halo fixo `.vitrine .palco::before` e borda prateada. Fundo com escala 0,5 e anterior com 0,44, mais apagados.
+- **Anel** (`fonte/anel-3d.src.js` → `node fonte/construir-anel.mjs "<lab>/node_modules"`):
+  - giro por etapas: parada de 1,8 s e viagem de 1,3 s com ease-in-out;
+  - a tela da frente ganha escala de +20%, cor, moldura azul e reflexo;
+  - arrastar e soltar encaixa na tela mais próxima.
+- **Vídeos:**
+  - sem `loop`; o `ended` passa para a próxima aba;
+  - `aria-live` fica off na troca automática e polite na manual;
+  - pausa com a aba escondida.
+- **Processo:** `.etapas li::after` acende em sequência (`--i` vem do site.js).
+- **Auditoria e propostas:** `smash-midias-redesign-entrega/AUDITORIA-MOVIMENTO.md`, com 5 oportunidades **não implementadas**, aguardando o ok.
+
+**Testes**
+- axe 0 nas 3 larguras;
+- LCP de 1,44 a 1,51 s e CLS 0;
+- funciona sem JS e sem WebGL;
+- `vitrine-testes` ok;
+- vídeos em ciclo: Atendimento → Fila → Caixa → Mobile → Atendimento;
+- param fora da tela;
+- movimento reduzido sem autoplay;
+- anel com WebGL ok e sem erros;
+- nada passa do hero, conferido em 1280, 1366, 1440, 1920, 820, 768 e 390 px.
+
+**Vídeos para avaliar:** `entrega/video/vitrine-desktop.mp4`, `vitrine-celular.mp4` e `demonstracao-desktop.mp4`.
+
+**Falta**
+- a aprovação visual do Kennedy;
+- depois dela, os componentes no lab (passo 6 do pedido);
+- as oportunidades da auditoria, se ele aprovar.
+
 ## 14. Próxima tarefa
 **Refinamento feito (17/12, ~16h30, pedido do Kennedy após ver a vitrine)**
 - Principal centralizada na vertical (`top: 50%` + `-50%`), avançando para o visitante (`translateZ(140px)` + `scale(1.13)`, cerca de 25% maior).
