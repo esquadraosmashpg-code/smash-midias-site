@@ -74,27 +74,65 @@
     </div>
   </div>
 
+  <div class="vitrine" id="vitrine">
   <div class="palco" id="palco" aria-hidden="true">
     <div class="palco-cena" id="palcoCena">
-      <figure class="camada janela janela-fundo">
-        <div class="janela-barra"><i></i><i></i><i></i><span>esquadrao-smash.web.app</span></div>
-        <img src="assets/img/tela-esquadrao-720.webp" width="720" height="450" alt="" decoding="async">
-      </figure>
-      <figure class="camada janela janela-principal">
+      <figure class="camada janela janela-vitrine" data-projeto="placa" data-slot="principal">
         <div class="janela-barra"><i></i><i></i><i></i><span>placaemdia.com.br/pro</span></div>
         <img src="assets/img/tela-placa-pro-1280.webp" srcset="assets/img/tela-placa-pro-720.webp 720w, assets/img/tela-placa-pro-1280.webp 1280w" sizes="(max-width: 900px) 88vw, 46vw" width="1280" height="800" alt="" fetchpriority="high">
         <span class="brilho"></span>
       </figure>
+      <figure class="camada janela janela-vitrine" data-projeto="esquadrao" data-slot="fundo">
+        <div class="janela-barra"><i></i><i></i><i></i><span>esquadrao-smash.web.app</span></div>
+        <img src="assets/img/tela-esquadrao-720.webp" data-srcset="assets/img/tela-esquadrao-720.webp 720w, assets/img/tela-esquadrao-1280.webp 1280w" sizes="(max-width: 900px) 88vw, 46vw" width="1280" height="800" alt="" decoding="async">
+        <span class="brilho"></span>
+      </figure>
+      <figure class="camada janela janela-vitrine" data-projeto="campeonatos" data-slot="espera">
+        <div class="janela-barra"><i></i><i></i><i></i><span>esquadrao-smash.web.app · campeonatos</span></div>
+        <img data-src="assets/img/tela-campeonatos-720.webp" data-srcset="assets/img/tela-campeonatos-720.webp 720w, assets/img/tela-campeonatos-1280.webp 1280w" sizes="(max-width: 900px) 88vw, 46vw" width="1280" height="800" alt="" decoding="async">
+        <span class="brilho"></span>
+      </figure>
+      <figure class="camada janela janela-vitrine" data-projeto="fast" data-slot="espera">
+        <div class="janela-barra"><i></i><i></i><i></i><span>Fast Veículos</span></div>
+        <img data-src="assets/img/tela-fast-720.webp" data-srcset="assets/img/tela-fast-720.webp 720w, assets/img/tela-fast-1280.webp 1280w" sizes="(max-width: 900px) 88vw, 46vw" width="1280" height="800" alt="" decoding="async">
+        <span class="brilho"></span>
+      </figure>
+      <figure class="camada janela janela-vitrine" data-projeto="beleza" data-slot="espera">
+        <div class="janela-barra"><i></i><i></i><i></i><span>belezaemsuamao.com.br</span></div>
+        <img data-src="assets/img/tela-beleza-720.webp" data-srcset="assets/img/tela-beleza-720.webp 720w, assets/img/tela-beleza-1280.webp 1280w" sizes="(max-width: 900px) 88vw, 46vw" width="1280" height="800" alt="" decoding="async">
+        <span class="brilho"></span>
+      </figure>
       <figure class="camada tela-solta">
-        <img src="assets/img/tela-placa-dash.webp" width="540" height="900" alt="" decoding="async">
+        <div class="flutua">
+          <img class="vitrine-item" data-projeto="placa" data-ativo src="assets/img/tela-placa-dash.webp" width="540" height="900" alt="" decoding="async">
+        </div>
       </figure>
       <figure class="camada aparelho">
-        <picture>
-          <source srcset="assets/img/mockup-esquadrao.avif" type="image/avif">
-          <img src="assets/img/mockup-esquadrao.webp" width="720" height="944" alt="" decoding="async">
-        </picture>
+        <div class="flutua">
+          <picture class="vitrine-item" data-projeto="placa" data-ativo><source srcset="assets/img/mockup-placa.avif" type="image/avif"><img src="assets/img/mockup-placa.webp" width="720" height="928" alt="" decoding="async"></picture>
+          <picture class="vitrine-item" data-projeto="esquadrao"><source data-srcset="assets/img/mockup-esquadrao.avif" type="image/avif"><img data-src="assets/img/mockup-esquadrao.webp" width="720" height="944" alt="" decoding="async"></picture>
+          <picture class="vitrine-item tablet" data-projeto="campeonatos"><source data-srcset="assets/img/mockup-esquadrao-tablet.avif" type="image/avif"><img data-src="assets/img/mockup-esquadrao-tablet.webp" width="900" height="900" alt="" decoding="async"></picture>
+          <picture class="vitrine-item" data-projeto="fast"><source data-srcset="assets/img/mockup-fast.avif" type="image/avif"><img data-src="assets/img/mockup-fast.webp" width="720" height="947" alt="" decoding="async"></picture>
+          <div class="vitrine-item celular-css" data-projeto="beleza"><img data-src="assets/img/tela-beleza-m.webp" width="390" height="844" alt="" decoding="async"></div>
+        </div>
       </figure>
     </div>
+  </div>
+  <div class="vitrine-controles" role="group" aria-label="Vitrine de projetos">
+    <p class="vitrine-legenda" id="vitrineLegenda"><span class="so-leitor">Em destaque: </span><b>Placa em Dia PRO</b> <small>Oficinas e centros automotivos</small></p>
+    <div class="vitrine-nav">
+      <button type="button" class="vitrine-botao" data-acao="anterior" aria-label="Projeto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="vitrine-pontos">
+        <button type="button" data-ir="placa" aria-label="Placa em Dia PRO" aria-current="true"><i></i></button>
+        <button type="button" data-ir="esquadrao" aria-label="Esquadrão Smash"><i></i></button>
+        <button type="button" data-ir="campeonatos" aria-label="Plataforma de campeonatos"><i></i></button>
+        <button type="button" data-ir="fast" aria-label="Fast Veículos"><i></i></button>
+        <button type="button" data-ir="beleza" aria-label="Beleza em sua Mão"><i></i></button>
+      </div>
+      <button type="button" class="vitrine-botao" data-acao="proximo" aria-label="Próximo projeto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button type="button" class="vitrine-botao vitrine-pausa" data-acao="pausa" aria-label="Pausar a vitrine"><svg class="ic-pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg><svg class="ic-tocar" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
+    </div>
+  </div>
   </div>
 
   <ul class="hero-rodape" aria-label="Alguns projetos da Smash">

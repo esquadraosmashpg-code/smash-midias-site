@@ -7,7 +7,7 @@
   var WHATS = '5511993047126';
 
   /* Entrada do hero: espera a tela principal decodificar (sem travar além de 1,2 s). */
-  var principal = doc.querySelector('.janela-principal img');
+  var principal = doc.querySelector('.janela-vitrine[data-slot="principal"] img');
   var liberou = false;
   function liberar() { if (liberou) return; liberou = true; requestAnimationFrame(function () { corpo.classList.add('pronto'); }); }
   if (principal && principal.decode) principal.decode().then(liberar, liberar); else liberar();
@@ -45,6 +45,128 @@
       pedir();
     }, { passive: true });
   }
+
+  /* Smash Floating Showcase: a cada 3 s outro projeto real vem para o destaque.
+     Pausa: botão (WCAG 2.2.2), mouse ou foco nos controles, hero fora da tela, aba escondida.
+     Movimento reduzido: começa parada; a troca manual continua funcionando. */
+  var vitrine = doc.getElementById('vitrine');
+  if (vitrine && cena) (function () {
+    var TEMPO = 3000;
+    var janelas = Array.prototype.slice.call(vitrine.querySelectorAll('.janela-vitrine'));
+    var ordem = janelas.map(function (j) { return j.getAttribute('data-projeto'); });
+    var itens = vitrine.querySelectorAll('.vitrine-item');
+    var solta = vitrine.querySelector('.tela-solta');
+    var pontos = Array.prototype.slice.call(vitrine.querySelectorAll('[data-ir]'));
+    var legenda = doc.getElementById('vitrineLegenda');
+    var botaoPausa = vitrine.querySelector('[data-acao="pausa"]');
+    var INFO = {
+      placa: ['Placa em Dia PRO', 'Oficinas e centros automotivos'],
+      esquadrao: ['Esquadrão Smash', 'Beach tennis na Baixada Santista'],
+      campeonatos: ['Plataforma de campeonatos', 'Eventos esportivos'],
+      fast: ['Fast Veículos', 'Loja de veículos, zona leste de SP'],
+      beleza: ['Beleza em sua Mão', 'Agenda, pagamento e WhatsApp para salões']
+    };
+    var atual = 0, timer = 0, inicio = 0, resta = TEMPO, carregou = false;
+    var motivos = { usuario: reduzido.matches, mouse: false, foco: false, tela: false, aba: doc.hidden, inicio: true };
+
+    function carregar(raizEl) {
+      var lista = Array.prototype.slice.call(raizEl.querySelectorAll('[data-src], [data-srcset]'));
+      if (raizEl.matches('[data-src], [data-srcset]')) lista.unshift(raizEl);
+      var promessas = [];
+      lista.forEach(function (el) {
+        if (el.dataset.srcset) { el.srcset = el.dataset.srcset; el.removeAttribute('data-srcset'); }
+        if (el.dataset.src) { el.src = el.dataset.src; el.removeAttribute('data-src'); }
+        if (el.tagName === 'IMG') promessas.push(el.decode ? el.decode().catch(function () {}) : Promise.resolve());
+      });
+      return Promise.all(promessas);
+    }
+    function doProjeto(nome) { return vitrine.querySelectorAll('[data-projeto="' + nome + '"]'); }
+    function prontoPara(i) {
+      var nome = ordem[i];
+      return Promise.all(Array.prototype.map.call(doProjeto(nome), carregar))
+        .then(function () { return carregar(janelas[(i + 1) % janelas.length]); });
+    }
+    function carregarTudo() { if (carregou) return; carregou = true; janelas.forEach(function (j) { carregar(j); }); Array.prototype.forEach.call(itens, carregar); }
+
+    function mostrar(i, anunciar) {
+      var n = janelas.length;
+      atual = (i + n) % n;
+      janelas.forEach(function (j, k) {
+        var d = (k - atual + n) % n;
+        j.setAttribute('data-slot', d === 0 ? 'principal' : d === 1 ? 'fundo' : d === n - 1 ? 'saindo' : 'espera');
+      });
+      var nome = ordem[atual];
+      var temSolta = false;
+      Array.prototype.forEach.call(itens, function (it) {
+        var ativo = it.getAttribute('data-projeto') === nome;
+        it.toggleAttribute('data-ativo', ativo);
+        if (ativo && solta.contains(it)) temSolta = true;
+      });
+      solta.toggleAttribute('data-vazio', !temSolta);
+      pontos.forEach(function (b) { if (b.getAttribute('data-ir') === nome) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+      legenda.setAttribute('aria-live', anunciar ? 'polite' : 'off');
+      legenda.querySelector('b').textContent = INFO[nome][0];
+      legenda.querySelector('small').textContent = INFO[nome][1];
+      resta = TEMPO;
+      agendar();
+    }
+    function parada() { for (var k in motivos) if (motivos[k]) return true; return false; }
+    function agendar() {
+      clearTimeout(timer); timer = 0;
+      var p = parada();
+      vitrine.classList.toggle('parada', p);
+      vitrine.classList.toggle('parada-usuario', motivos.usuario);
+      if (p) return;
+      inicio = Date.now();
+      timer = setTimeout(function () {
+        var prox = (atual + 1) % janelas.length;
+        motivos.inicio = true; vitrine.classList.add('parada');
+        prontoPara(prox).then(function () { motivos.inicio = false; mostrar(prox, false); });
+      }, resta);
+    }
+    function mudar(motivo, valor) {
+      if (motivos[motivo] === valor) return;
+      if (valor && timer) resta = Math.max(0, resta - (Date.now() - inicio));
+      motivos[motivo] = valor;
+      agendar();
+    }
+    function irManual(i) {
+      prontoPara((i + janelas.length) % janelas.length).then(function () { mostrar(i, true); });
+    }
+
+    vitrine.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b || !vitrine.contains(b)) return;
+      var acao = b.getAttribute('data-acao'), ir = b.getAttribute('data-ir');
+      if (ir) irManual(ordem.indexOf(ir));
+      else if (acao === 'anterior') irManual(atual - 1);
+      else if (acao === 'proximo') irManual(atual + 1);
+      else if (acao === 'pausa') {
+        var pausar = !motivos.usuario;
+        botaoPausa.setAttribute('aria-label', pausar ? 'Retomar a vitrine' : 'Pausar a vitrine');
+        /* pedir para tocar vale mais que o foco/mouse nos controles, até a pessoa sair deles */
+        if (!pausar) { forcado = true; motivos.mouse = false; motivos.foco = false; }
+        mudar('usuario', pausar);
+      }
+    });
+    var controles = vitrine.querySelector('.vitrine-controles'), forcado = false;
+    controles.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && !forcado) mudar('mouse', true); });
+    controles.addEventListener('pointerleave', function () { forcado = false; mudar('mouse', false); });
+    /* só o foco de teclado pausa (clicar num botão também dá foco, e isso não deve travar a vitrine) */
+    controles.addEventListener('focusin', function (e) { if (!forcado && e.target.matches(':focus-visible')) mudar('foco', true); });
+    controles.addEventListener('focusout', function (e) { if (!controles.contains(e.relatedTarget)) { forcado = false; mudar('foco', false); } });
+    doc.addEventListener('visibilitychange', function () { mudar('aba', doc.hidden); });
+    new IntersectionObserver(function (es) { mudar('tela', !es[0].isIntersecting); }, { threshold: .15 }).observe(vitrine);
+    if (reduzido.matches) botaoPausa.setAttribute('aria-label', 'Retomar a vitrine');
+
+    /* imagens dos outros projetos: só depois da página carregada (não disputam com a tela principal) */
+    function depoisDeCarregar() {
+      var ocioso = window.requestIdleCallback || function (f) { setTimeout(f, 200); };
+      ocioso(function () { carregarTudo(); });
+      /* a primeira troca espera a entrada do hero terminar */
+      setTimeout(function () { vitrine.classList.add('girando'); motivos.inicio = false; mostrar(0, false); }, 2400);
+    }
+    if (doc.readyState === 'complete') depoisDeCarregar(); else window.addEventListener('load', depoisDeCarregar);
+  })();
 
   /* Revelação suave ao rolar */
   var revelar = doc.querySelectorAll('.secao-cabeca, .mais-projetos li, .etapas li, .briefing, .contato-texto, .demo-player, .demo-3d');
