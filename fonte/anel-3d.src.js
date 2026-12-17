@@ -55,14 +55,15 @@ export function iniciar(caixa) {
     const tex = carregador.load(new URL('../img/' + arquivo, import.meta.url).href);
     tex.colorSpace = SRGBColorSpace; tex.anisotropy = 4;
     const mat = new MeshBasicMaterial({ map: tex, side: DoubleSide, color: '#EAF0F7' });
+    const matEspelho = new MeshBasicMaterial({ map: tex, side: DoubleSide, transparent: true, opacity: .34, color: '#8FC9FF', alphaMap: reflexo, depthWrite: false });
     const tela = new Mesh(new PlaneGeometry(w, h), mat);
     tela.position.y = h / 2 - .6;
     const moldura = new Mesh(new PlaneGeometry(w + .08, h + .08), new MeshBasicMaterial({ color: '#2A3A52' }));
     moldura.position.set(0, tela.position.y, -.01);
-    const espelho = new Mesh(new PlaneGeometry(w, h), new MeshBasicMaterial({ map: tex, side: DoubleSide, transparent: true, opacity: .34, color: '#8FC9FF', alphaMap: reflexo, depthWrite: false }));
+    const espelho = new Mesh(new PlaneGeometry(w, h), matEspelho);
     espelho.scale.y = -1; espelho.position.y = -h / 2 - .66;
     grupo.add(moldura, tela, espelho);
-    tela.userData.grupo = grupo;
+    tela.userData = { grupo, ang, mat, matEspelho, moldura: moldura.material };
     anel.add(grupo); paineis.push(tela);
   });
 
@@ -75,8 +76,14 @@ export function iniciar(caixa) {
   })(), transparent: true, depthWrite: false }));
   chao.rotation.x = -Math.PI / 2; chao.position.y = -.62; cena.add(chao);
 
-  let giro = 0, vel = 0.0016, auto = true, arrastando = false, ultimoX = 0, visivel = true, quadro = 0, alvo = null;
-  const ray = new Raycaster(), ponteiro = new Vector2(); let sobre = null;
+  // Giro por etapas: a tela da frente fica ~1,8 s em destaque, depois o anel anda uma posição em 1,3 s
+  // (aceleração e frenagem suaves). Arrastar gira na mão; ao soltar, encaixa na tela mais próxima e retoma.
+  const PASSO = (Math.PI * 2) / TELAS.length, PARADA = 1800, VIAGEM = 1300;
+  const easeInOut = (t) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const corApagada = new Color('#6E7A8C'), corAcesa = new Color('#FFFFFF'), molduraApagada = new Color('#2A3A52'), molduraAcesa = new Color('#7FC4FF');
+  let giro = 0, auto = true, arrastando = false, ultimoX = 0, visivel = true, quadro = 0, sobre = null;
+  let fase = 'parada', inicioFase = performance.now(), de = 0, para = 0, retomarEm = 0, ultimo = performance.now();
+  const ray = new Raycaster(), ponteiro = new Vector2();
 
   function tamanho() {
     const r = caixa.getBoundingClientRect();
@@ -86,14 +93,33 @@ export function iniciar(caixa) {
   tamanho();
   new ResizeObserver(tamanho).observe(caixa);
 
-  function laco() {
+  function viajarPara(destino, agora) { fase = 'viagem'; de = giro; para = destino; inicioFase = agora; }
+  const encaixe = () => Math.round(giro / PASSO) * PASSO;
+
+  function laco(agora) {
     quadro = 0;
+    agora = agora || performance.now();
+    if (agora - ultimo > 250) inicioFase += agora - ultimo; // voltou de pausa: não pula
+    ultimo = agora;
     if (!arrastando) {
-      if (alvo !== null) { const d = alvo - giro; giro += d * .08; if (Math.abs(d) < .001) alvo = null; }
-      else { giro += vel; if (!auto) vel *= .94; else vel += (0.0016 - vel) * .02; }
+      if (fase === 'viagem') {
+        const t = Math.min(1, (agora - inicioFase) / VIAGEM);
+        giro = de + (para - de) * easeInOut(t);
+        if (t === 1) { fase = 'parada'; inicioFase = agora; }
+      } else if (fase === 'solto') {
+        if (agora >= retomarEm) viajarPara(encaixe(), agora);
+      } else if (auto && agora - inicioFase > PARADA) viajarPara(encaixe() - PASSO, agora);
     }
     anel.rotation.y = giro;
-    paineis.forEach((p) => { const s = p === sobre ? 1.05 : 1; p.scale.x += (s - p.scale.x) * .15; p.scale.y += (s - p.scale.y) * .15; });
+    paineis.forEach((p) => {
+      const u = p.userData;
+      const frente = Math.pow(Math.max(0, Math.cos(u.ang + giro)), 6); // 1 só bem de frente
+      const s = 1 + .2 * frente + (p === sobre ? .04 : 0);
+      u.grupo.scale.setScalar(s);
+      u.mat.color.copy(corApagada).lerp(corAcesa, .25 + .75 * frente);
+      u.moldura.color.copy(molduraApagada).lerp(molduraAcesa, frente);
+      u.matEspelho.opacity = .2 + .22 * frente;
+    });
     renderer.render(cena, camera);
     if (visivel) quadro = requestAnimationFrame(laco);
   }
@@ -103,25 +129,24 @@ export function iniciar(caixa) {
   document.addEventListener('visibilitychange', () => { visivel = !document.hidden; ligar(); });
 
   const el = renderer.domElement;
-  el.addEventListener('pointerdown', (e) => { arrastando = true; ultimoX = e.clientX; alvo = null; el.setPointerCapture(e.pointerId); });
+  el.addEventListener('pointerdown', (e) => { arrastando = true; ultimoX = e.clientX; el.setPointerCapture(e.pointerId); });
   el.addEventListener('pointermove', (e) => {
     const r = el.getBoundingClientRect();
     ponteiro.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
-    if (arrastando) { const dx = e.clientX - ultimoX; ultimoX = e.clientX; vel = dx * .0045; giro += vel; return; }
+    if (arrastando) { const dx = e.clientX - ultimoX; ultimoX = e.clientX; giro += dx * .0045; return; }
     ray.setFromCamera(ponteiro, camera);
     const hit = ray.intersectObjects(paineis)[0];
     sobre = hit ? hit.object : null;
   });
-  const soltar = () => { arrastando = false; };
+  const soltar = () => { if (!arrastando) return; arrastando = false; fase = 'solto'; retomarEm = performance.now() + 250; };
   el.addEventListener('pointerup', soltar); el.addEventListener('pointercancel', soltar);
   el.addEventListener('pointerleave', () => { sobre = null; });
   el.addEventListener('dblclick', () => {
     if (!sobre) return;
-    const i = paineis.indexOf(sobre); const ang = (i / TELAS.length) * Math.PI * 2;
-    let destino = -ang; while (destino - giro > Math.PI) destino -= Math.PI * 2; while (giro - destino > Math.PI) destino += Math.PI * 2;
-    alvo = destino;
+    let destino = -sobre.userData.ang; while (destino - giro > Math.PI) destino -= Math.PI * 2; while (giro - destino > Math.PI) destino += Math.PI * 2;
+    viajarPara(destino, performance.now());
   });
 
   ligar();
-  return { alternar() { auto = !auto; if (auto) vel = 0.0016; ligar(); return !auto; } };
+  return { alternar() { auto = !auto; inicioFase = performance.now(); ligar(); return !auto; } };
 }
