@@ -10940,12 +10940,12 @@ function gy(e) {
 	function te(e) {
 		if (S = 0, (e ||= performance.now()) - A > 250 && (T += e - A), A = e, !y) {
 			if (w === "viagem") {
-				let t = Math.min(1, (e - T) / 1300);
+				let t = Math.min(1, (e - T) / 1400);
 				_ = E + (D - E) * f(t), t === 1 && (w = "parada", T = e);
-			} else w === "solto" ? e >= k && P(ee(), e) : v && e - T > 1800 && P(ee() - d, e);
+			} else w === "solto" ? e >= k && P(ee(), e) : v && e - T > 3e3 && P(ee() - d, e);
 		}
 		i.rotation.y = _, l.forEach((e) => {
-			let t = e.userData, n = Math.max(0, Math.cos(t.ang + _)) ** 6, r = 1 + .2 * n + (e === C ? .04 : 0);
+			let t = e.userData, n = Math.max(0, Math.cos(t.ang + _)) ** 6, r = 1 + .34 * n + (e === C ? .04 : 0);
 			t.grupo.scale.setScalar(r), t.mat.color.copy(p).lerp(m, .25 + .75 * n), t.moldura.color.copy(h).lerp(g, n), t.matEspelho.opacity = .2 + .22 * n;
 		}), t.render(n, r), x && (S = requestAnimationFrame(te));
 	}

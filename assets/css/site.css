@@ -285,6 +285,9 @@ section { position: relative; }
 .abas { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 26px; }
 .abas [role="tab"] { min-height: 42px; padding: 0 16px; border: 1px solid var(--linha2); border-radius: 999px; background: transparent; font-size: 14px; cursor: pointer; transition: background-color .25s, color .25s, border-color .25s; }
 .abas [role="tab"]:hover { border-color: var(--prata); }
+.abas-produto { flex-basis: 100%; margin: 10px 0 2px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--prata); }
+.abas-produto:first-child { margin-top: 0; }
+#demoLegenda b { display: block; color: var(--texto); font-weight: 600; }
 .abas [role="tab"][aria-selected="true"] { background: linear-gradient(180deg, #F5F7FA, #C4CDD8); color: var(--fundo); border-color: var(--prata); }
 .demo-tela { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: end; }
 .celular-moldura { width: min(300px, 62vw); padding: 10px; border-radius: 34px; background: linear-gradient(160deg, #2A3445, #0B0F16 40%, #1A2232); box-shadow: 0 50px 90px -30px rgba(0, 0, 0, .9), 0 30px 100px -40px rgba(22, 139, 255, .45), inset 0 0 0 1px rgba(196, 205, 216, .14); }

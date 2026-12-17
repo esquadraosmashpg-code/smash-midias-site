@@ -307,11 +307,13 @@
 
   <div class="demo-grade">
     <div class="demo-player">
-      <div class="abas" role="tablist" aria-label="Gravações dos sistemas">
-        <button type="button" role="tab" id="aba-atendimento" aria-selected="true" aria-controls="painel-video" data-video="placa-atendimento" data-legenda="Placa em Dia PRO · abrindo um novo atendimento">Atendimento</button>
-        <button type="button" role="tab" id="aba-fila" aria-selected="false" aria-controls="painel-video" tabindex="-1" data-video="placa-fila" data-legenda="Placa em Dia PRO · fila de retorno dos clientes">Fila de retorno</button>
-        <button type="button" role="tab" id="aba-caixa" aria-selected="false" aria-controls="painel-video" tabindex="-1" data-video="placa-caixa" data-legenda="Placa em Dia PRO · caixa do dia">Caixa do dia</button>
-        <button type="button" role="tab" id="aba-mobile" aria-selected="false" aria-controls="painel-video" tabindex="-1" data-video="esquadrao-mobile" data-legenda="Esquadrão Smash · navegação no celular">Mobile</button>
+      <div class="abas" role="tablist" aria-label="Gravações dos sistemas, por produto">
+        <span class="abas-produto" aria-hidden="true">Placa em Dia PRO</span>
+        <button type="button" role="tab" id="aba-atendimento" aria-selected="true" aria-controls="painel-video" aria-label="Placa em Dia PRO: Atendimento" data-video="placa-atendimento" data-produto="Placa em Dia PRO" data-legenda="Abrindo um novo atendimento">Atendimento</button>
+        <button type="button" role="tab" id="aba-fila" aria-selected="false" aria-controls="painel-video" aria-label="Placa em Dia PRO: Fila de retorno" tabindex="-1" data-video="placa-fila" data-produto="Placa em Dia PRO" data-legenda="Fila de retorno dos clientes">Fila de retorno</button>
+        <button type="button" role="tab" id="aba-caixa" aria-selected="false" aria-controls="painel-video" aria-label="Placa em Dia PRO: Caixa do dia" tabindex="-1" data-video="placa-caixa" data-produto="Placa em Dia PRO" data-legenda="Caixa do dia">Caixa do dia</button>
+        <span class="abas-produto" aria-hidden="true">Esquadrão Smash</span>
+        <button type="button" role="tab" id="aba-mobile" aria-selected="false" aria-controls="painel-video" aria-label="Esquadrão Smash: navegação no celular" tabindex="-1" data-video="esquadrao-mobile" data-produto="Esquadrão Smash" data-legenda="Navegação no celular">No celular</button>
       </div>
       <div class="demo-tela" id="painel-video" role="tabpanel" aria-labelledby="aba-atendimento">
         <div class="celular-moldura">
@@ -321,7 +323,7 @@
           </video>
         </div>
         <div class="demo-controles">
-          <p id="demoLegenda" aria-live="off">Placa em Dia PRO · abrindo um novo atendimento</p>
+          <p id="demoLegenda" aria-live="off"><b>Placa em Dia PRO</b> Abrindo um novo atendimento</p>
           <button class="botao-fino" id="demoPausa" type="button" aria-pressed="false">Pausar vídeo</button>
         </div>
       </div>

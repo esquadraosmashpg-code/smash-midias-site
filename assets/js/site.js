@@ -247,7 +247,9 @@
     video.poster = 'assets/video/' + nome + '.webp';
     video.innerHTML = '<source src="assets/video/' + nome + '.webm" type="video/webm"><source src="assets/video/' + nome + '.mp4" type="video/mp4">';
     video.load();
-    legenda.textContent = aba.getAttribute('data-legenda');
+    legenda.innerHTML = '';
+    var b = doc.createElement('b'); b.textContent = aba.getAttribute('data-produto');
+    legenda.append(b, ' ' + aba.getAttribute('data-legenda'));
     tocarSePuder();
     if (focar) aba.focus();
   }
@@ -276,6 +278,7 @@
     new IntersectionObserver(function (es) { videoVisivel = es[0].isIntersecting; tocarSePuder(); }, { threshold: .35 }).observe(video);
     doc.addEventListener('visibilitychange', function () { if (doc.hidden) video.pause(); else tocarSePuder(); });
     atualizarPausa();
+    if (reduzido.matches) { var aviso = doc.createElement('p'); aviso.className = 'nota'; aviso.textContent = 'Seu aparelho pede menos movimento, então os vídeos não tocam sozinhos. Use o botão para assistir.'; pausa.after(aviso); }
   }
 
   /* Objeto 3D: só carrega WebGL quando chega perto, se o aparelho aguenta e se o movimento é permitido */

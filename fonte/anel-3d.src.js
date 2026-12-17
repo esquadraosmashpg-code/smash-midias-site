@@ -76,9 +76,9 @@ export function iniciar(caixa) {
   })(), transparent: true, depthWrite: false }));
   chao.rotation.x = -Math.PI / 2; chao.position.y = -.62; cena.add(chao);
 
-  // Giro por etapas: a tela da frente fica ~1,8 s em destaque, depois o anel anda uma posição em 1,3 s
+  // Giro por etapas: a tela da frente fica ~3 s em destaque, depois o anel anda uma posição em 1,3 s
   // (aceleração e frenagem suaves). Arrastar gira na mão; ao soltar, encaixa na tela mais próxima e retoma.
-  const PASSO = (Math.PI * 2) / TELAS.length, PARADA = 1800, VIAGEM = 1300;
+  const PASSO = (Math.PI * 2) / TELAS.length, PARADA = 3000, VIAGEM = 1400;
   const easeInOut = (t) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   const corApagada = new Color('#6E7A8C'), corAcesa = new Color('#FFFFFF'), molduraApagada = new Color('#2A3A52'), molduraAcesa = new Color('#7FC4FF');
   let giro = 0, auto = true, arrastando = false, ultimoX = 0, visivel = true, quadro = 0, sobre = null;
@@ -114,7 +114,7 @@ export function iniciar(caixa) {
     paineis.forEach((p) => {
       const u = p.userData;
       const frente = Math.pow(Math.max(0, Math.cos(u.ang + giro)), 6); // 1 só bem de frente
-      const s = 1 + .2 * frente + (p === sobre ? .04 : 0);
+      const s = 1 + .34 * frente + (p === sobre ? .04 : 0);
       u.grupo.scale.setScalar(s);
       u.mat.color.copy(corApagada).lerp(corAcesa, .25 + .75 * frente);
       u.moldura.color.copy(molduraApagada).lerp(molduraAcesa, frente);
