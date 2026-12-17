@@ -2,537 +2,400 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Smash Mídias — Tecnologia sob medida pro seu nicho</title>
-<meta name="description" content="Smash Mídias cria aplicativos e sistemas sob medida para negócios reais: agendamento para salões e barbearias, gestão para equipes de corrida, recepção inteligente para clínicas, e mais.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#080808; --bg2:#121212; --bg3:#161616;
-    --gold:#F5B642; --blue:#2D9CFF; --purple:#8A4DFF; --green:#00D68F;
-    --white:#FFFFFF; --gray:#B5B5B5; --line:rgba(255,255,255,0.09);
-  }
-  *{box-sizing:border-box;margin:0;padding:0;}
-  html{scroll-behavior:smooth;}
-  body{background:var(--bg);color:var(--white);font-family:'Inter',sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
-  a{color:inherit;text-decoration:none;}
-  img{max-width:100%;display:block;}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
-  h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;font-weight:600;letter-spacing:-0.01em;}
-
-  header{position:sticky;top:0;z-index:50;background:rgba(8,8,8,0.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);}
-  header .inner{display:flex;align-items:center;justify-content:space-between;padding:8px 0;}
-  .logo-lockup{display:flex;align-items:center;gap:14px;}
-  .logo-mark{height:92px;width:auto;filter:drop-shadow(0 0 16px rgba(45,156,255,0.4));}
-  .logo-word{height:50px;width:auto;filter:drop-shadow(0 0 10px rgba(45,156,255,0.25));}
-  nav{display:flex;align-items:center;gap:28px;}
-  nav a{font-size:14px;font-weight:500;color:var(--gray);transition:color .2s;}
-  nav a:hover{color:var(--white);}
-  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-size:14px;font-weight:600;border:1px solid transparent;white-space:nowrap;cursor:pointer;transition:transform .15s, filter .15s;}
-  .btn:hover{transform:translateY(-1px);}
-  .btn-gold{background:linear-gradient(100deg,var(--blue),#1668c9);color:#fff;box-shadow:0 8px 24px -8px rgba(45,156,255,0.55);}
-  .btn-gold:hover{filter:brightness(1.12);}
-  .btn-ghost{border-color:var(--line);color:var(--white);background:rgba(255,255,255,0.03);}
-  .btn-ghost:hover{border-color:rgba(255,255,255,0.3);}
-
-  .hero{position:relative;padding:88px 0 110px;overflow:hidden;}
-  .aurora{position:absolute;inset:-20% -10%;z-index:0;filter:blur(60px);opacity:0.55;pointer-events:none;}
-  .aurora div{position:absolute;border-radius:50%;}
-  .a1{width:520px;height:520px;background:var(--purple);top:-120px;left:-80px;animation:float1 16s ease-in-out infinite;}
-  .a2{width:480px;height:480px;background:var(--blue);top:60px;right:-140px;animation:float2 20s ease-in-out infinite;}
-  .a3{width:420px;height:420px;background:var(--gold);bottom:-160px;left:30%;animation:float3 18s ease-in-out infinite;}
-  @keyframes float1{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(60px,40px) scale(1.1);}}
-  @keyframes float2{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(-50px,60px) scale(1.05);}}
-  @keyframes float3{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(40px,-30px) scale(1.12);}}
-
-  .grid-overlay{position:absolute;inset:0;z-index:0;background-image:linear-gradient(rgba(255,255,255,0.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.035) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse 80% 60% at 50% 30%,black 40%,transparent 90%);animation:panGrid 24s linear infinite;}
-  @keyframes panGrid{0%{background-position:0 0,0 0;}100%{background-position:44px 44px,44px 44px;}}
-
-  .hero .inner{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr 0.95fr;gap:56px;align-items:center;}
-  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--gold);background:rgba(245,182,66,0.08);border:1px solid rgba(245,182,66,0.25);padding:6px 14px;border-radius:999px;margin-bottom:24px;}
-  .dot-live{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);}
-  .hero h1{font-size:clamp(32px,4.4vw,50px);line-height:1.12;margin-bottom:20px;}
-  .hero h1 .accent{background:linear-gradient(100deg,var(--gold),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent;}
-  .hero p.lead{color:var(--gray);font-size:17px;max-width:52ch;margin-bottom:10px;}
-  .hero p.lead b{color:var(--white);font-weight:600;}
-  .cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px;}
-
-  .phones-stage{position:relative;height:440px;perspective:1400px;}
-  .phone{position:absolute;width:210px;height:420px;border-radius:28px;background:linear-gradient(160deg,#1c1c1c,#0d0d0d);border:1px solid rgba(255,255,255,0.12);box-shadow:0 40px 80px -20px rgba(0,0,0,0.7);transition:transform .7s cubic-bezier(.2,.8,.2,1), opacity .7s ease, filter .7s ease;overflow:hidden;}
-  .phone .notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:64px;height:6px;border-radius:4px;background:rgba(255,255,255,0.15);}
-  .phone .screen{position:absolute;inset:8px;border-radius:22px;background:var(--bg2);padding:26px 14px 14px;overflow:hidden;}
-  .phone .app-icon{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;}
-  .phone .app-name{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:14px;margin-bottom:2px;}
-  .phone .app-sub{font-size:11px;color:var(--gray);margin-bottom:14px;}
-  .phone .feat-card{background:rgba(255,255,255,0.045);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:12px;font-weight:500;display:flex;align-items:center;gap:8px;}
-  .phone .feat-card .ic{width:20px;height:20px;border-radius:6px;flex-shrink:0;}
-
-  .p-pos-0{transform:translate(-8%,10%) rotateY(24deg) rotateX(4deg) scale(0.78);opacity:0.35;filter:blur(1.5px);z-index:1;}
-  .p-pos-1{transform:translate(46%,-2%) rotateY(-22deg) rotateX(3deg) scale(0.8);opacity:0.4;filter:blur(1.5px);z-index:1;}
-  .p-pos-active{transform:translate(18%,4%) rotateY(-8deg) rotateX(2deg) scale(1);opacity:1;filter:blur(0);z-index:2;animation:bob 5s ease-in-out infinite;}
-  @keyframes bob{0%,100%{transform:translate(18%,4%) rotateY(-8deg) rotateX(2deg) scale(1);}50%{transform:translate(18%,-2%) rotateY(-8deg) rotateX(2deg) scale(1);}}
-
-  .stage-label{position:absolute;bottom:-6px;left:18%;transform:translateX(-8%);display:flex;gap:8px;z-index:3;}
-  .stage-dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,0.2);transition:background .3s, width .3s;}
-  .stage-dot.on{background:var(--gold);width:20px;border-radius:4px;}
-
-  section{padding:88px 0;border-top:1px solid var(--line);position:relative;}
-  .head{max-width:640px;margin-bottom:44px;}
-  .kicker{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--blue);margin-bottom:12px;}
-  .head h2{font-size:clamp(26px,3.2vw,36px);}
-  .head p{color:var(--gray);margin-top:14px;font-size:16px;}
-
-  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-bottom:16px;}
-  .card{background:rgba(255,255,255,0.035);border:1px solid var(--line);backdrop-filter:blur(10px);border-radius:20px;padding:28px;display:flex;flex-direction:column;}
-  .card .chip{width:100%;height:70px;border-radius:14px;margin-bottom:20px;position:relative;overflow:hidden;display:flex;align-items:flex-end;}
-  .card .chip span{padding:0 16px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.06em;opacity:0.9;}
-  .chip-beleza{background:linear-gradient(135deg,#7A2E4A 0%,#3d1729 100%);}
-  .chip-corre{background:linear-gradient(135deg,#1E5C4F 0%,#12332B 100%);}
-  .chip-recepcao{background:linear-gradient(135deg,#2A3F6E 0%,#1B2A4A 100%);}
-  .status{display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:var(--gray);margin-bottom:10px;}
-  .dot{width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block;}
-  .dot.pilot{background:var(--gold);}
-  .card h3{font-size:22px;margin-bottom:10px;}
-  .card p.desc{color:var(--gray);font-size:14px;flex-grow:1;}
-  .card .features{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0;}
-  .feature-pill{font-size:11.5px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);color:var(--gray);}
-  .card-cta{margin-top:8px;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:12px 20px;border-radius:999px;width:fit-content;}
-  .cta-solid{background:var(--white);color:#080808;}
-  .cta-solid:hover{background:var(--blue);color:#fff;}
-  .cta-outline{border:1px solid var(--line);color:var(--white);}
-  .cta-outline:hover{border-color:rgba(255,255,255,0.3);}
-
-  .card-soon{background:radial-gradient(circle at 20% -10%,rgba(138,77,255,0.14),transparent 55%),var(--bg2);border:1px solid rgba(138,77,255,0.25);border-radius:20px;padding:30px;}
-  .card-soon .k{font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--purple);margin-bottom:10px;}
-  .card-soon h3{font-size:20px;margin-bottom:16px;}
-  .soon-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
-  .soon-item{font-size:12.5px;padding:12px 10px;text-align:center;border:1px solid rgba(138,77,255,0.2);border-radius:10px;color:var(--gray);}
-
-  .seg-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;}
-  .seg-item{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:22px 16px;text-align:center;transition:transform .2s, border-color .2s;}
-  .seg-item:hover{transform:translateY(-4px);border-color:rgba(255,255,255,0.22);}
-  .seg-item .ic{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;}
-  .seg-item span{font-size:13.5px;font-weight:500;}
-
-  .diff-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
-  .glass{background:rgba(255,255,255,0.035);border:1px solid var(--line);backdrop-filter:blur(10px);border-radius:20px;padding:26px;}
-  .glass .ic{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;}
-  .glass h4{font-size:16px;margin-bottom:8px;}
-  .glass p{font-size:13.5px;color:var(--gray);}
-
-  .eco-tree{margin-top:8px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:relative;padding-top:44px;}
-  .eco-tree::before{content:"";position:absolute;top:0;left:12.5%;right:12.5%;height:1px;background:var(--line);}
-  .eco-node{position:relative;text-align:center;padding-top:24px;}
-  .eco-node::before{content:"";position:absolute;top:-24px;left:50%;width:1px;height:24px;background:var(--line);}
-  .eco-node .name{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:600;margin-bottom:10px;color:var(--blue);}
-  .eco-node ul{list-style:none;font-size:13px;color:var(--gray);}
-  .eco-node li{padding:3px 0;}
-  .eco-root{text-align:center;font-family:'JetBrains Mono',monospace;font-size:13px;text-transform:uppercase;letter-spacing:0.06em;color:var(--gold);}
-
-  .proc-row{display:flex;gap:0;margin-top:20px;flex-wrap:wrap;}
-  .proc-step{flex:1;min-width:150px;position:relative;padding:0 14px 0 0;}
-  .proc-step .n{width:30px;height:30px;border-radius:50%;background:rgba(45,156,255,0.12);border:1px solid rgba(45,156,255,0.4);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;font-family:'JetBrains Mono',monospace;margin-bottom:12px;}
-  .proc-step h4{font-size:14.5px;margin-bottom:6px;}
-  .proc-step p{font-size:12.5px;color:var(--gray);}
-  .proc-step::after{content:"";position:absolute;top:15px;left:calc(100% - 10px);width:24px;height:1px;background:var(--line);}
-  .proc-step:last-child::after{display:none;}
-
-  .manifesto{text-align:center;}
-  .manifesto h2{font-size:clamp(28px,4vw,40px);max-width:18ch;margin:0 auto 20px;}
-  .manifesto p{max-width:58ch;margin:0 auto;color:var(--gray);font-size:16px;}
-
-  .t-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:8px;}
-  .t-card p.quote{font-size:15px;margin-bottom:16px;}
-  .t-card .stars{color:var(--gold);font-size:13px;margin-bottom:12px;letter-spacing:2px;}
-  .t-card .who{font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--gray);}
-
-  .final-cta{text-align:center;}
-  .final-cta h2{font-size:clamp(26px,3.8vw,38px);max-width:20ch;margin:0 auto 28px;}
-
-  footer{border-top:1px solid var(--line);padding:52px 0 28px;background:#000;}
-  footer .top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:32px;margin-bottom:36px;}
-  footer .foot-lockup{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
-  footer .logo-mark{height:52px;width:auto;filter:drop-shadow(0 0 14px rgba(45,156,255,0.3));}
-  footer .logo-word{height:28px;width:auto;filter:drop-shadow(0 0 10px rgba(45,156,255,0.2));}
-  footer p.desc{color:var(--gray);font-size:13.5px;max-width:32ch;}
-  footer .cols{display:flex;gap:56px;}
-  footer .col h5{font-size:13px;color:var(--white);margin-bottom:12px;}
-  footer .col a{display:block;font-size:13.5px;color:var(--gray);margin-bottom:9px;}
-  footer .col a:hover{color:var(--blue);}
-  footer .bottom{border-top:1px solid var(--line);padding-top:22px;font-size:12.5px;color:var(--gray);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
-  footer .bottom a{margin-left:18px;}
-  footer .bottom a:hover{color:var(--blue);}
-
-  @media(max-width:960px){
-    .hero .inner{grid-template-columns:1fr;}
-    .phones-stage{height:360px;margin-top:20px;}
-    .seg-grid{grid-template-columns:repeat(3,1fr);}
-    .diff-grid{grid-template-columns:1fr 1fr;}
-    .eco-tree{grid-template-columns:1fr 1fr;gap:30px;}
-    .eco-tree::before{display:none;}
-    .eco-node::before{display:none;}
-    .t-grid{grid-template-columns:1fr;}
-    nav a:not(.btn){display:none;}
-    .logo-mark{height:56px;}
-    .logo-word{height:32px;}
-  }
-  @media(max-width:600px){
-    .seg-grid{grid-template-columns:1fr 1fr;}
-    .diff-grid{grid-template-columns:1fr;}
-    .soon-grid{grid-template-columns:1fr 1fr;}
-    header .inner{padding:10px 0;flex-wrap:wrap;row-gap:10px;}
-    .logo-lockup{gap:12px;}
-    .logo-mark{height:70px;}
-    .logo-word{height:44px;}
-    nav{gap:8px;width:100%;justify-content:flex-end;}
-    nav .btn-gold{padding:9px 14px;font-size:12.5px;}
-    .hero{padding:56px 0 72px;}
-    .cta-row .btn{padding:11px 18px;font-size:13px;}
-  }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smash Mídias · Sites, sistemas e aplicativos sob medida</title>
+<meta name="description" content="Estúdio digital em São Bernardo do Campo (SP). Criamos sites premium, sistemas de gestão, aplicativos, automações com IA, marketing digital e produção audiovisual. Veja projetos reais no ar.">
+<link rel="canonical" href="https://smashmidias.com.br/">
+<meta name="theme-color" content="#060607">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Smash Mídias">
+<meta property="og:title" content="Smash Mídias · Sites, sistemas e aplicativos sob medida">
+<meta property="og:description" content="Sites premium, sistemas de gestão, aplicativos, IA, marketing e audiovisual. Projetos reais, no ar.">
+<meta property="og:url" content="https://smashmidias.com.br/">
+<meta property="og:image" content="https://smashmidias.com.br/assets/img/og-smash-midias.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/img/favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script>document.documentElement.classList.add("js")</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Smash Mídias",
+  "url": "https://smashmidias.com.br/",
+  "logo": "https://smashmidias.com.br/apple-touch-icon.png",
+  "image": "https://smashmidias.com.br/assets/img/og-smash-midias.jpg",
+  "description": "Estúdio digital: sites premium, sistemas de gestão, aplicativos, IA e automações, marketing digital, gestão de redes sociais e produção audiovisual.",
+  "telephone": "+55 11 99304-7126",
+  "areaServed": "BR",
+  "address": { "@type": "PostalAddress", "addressLocality": "São Bernardo do Campo", "addressRegion": "SP", "addressCountry": "BR" },
+  "sameAs": ["https://www.instagram.com/smashmidias", "https://www.facebook.com/smashmidias"]
+}
+</script>
 </head>
 <body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-<header>
-  <div class="wrap inner">
-    <a href="#top" class="logo-lockup">
-      <img class="logo-mark" src="assets/logo-mark.png" alt="">
-      <img class="logo-word" src="assets/logo-wordmark.png" alt="Smash Mídias">
+<header class="topo" id="topo">
+  <div class="topo-in">
+    <a class="marca" href="#inicio" aria-label="Smash Mídias, início">
+      <img src="assets/img/logo-mark-96.webp" width="38" height="37" alt="">
+      <img class="marca-nome" src="assets/img/logo-wordmark-64.webp" width="122" height="32" alt="">
     </a>
-    <nav>
-      <a href="#produtos">Produtos</a>
-      <a href="#ecossistema">Ecossistema</a>
-      <a href="#como-trabalhamos">Como trabalhamos</a>
-      <a class="btn btn-gold" href="https://wa.me/5511993047126" target="_blank" rel="noopener">Solicitar orçamento</a>
+    <nav class="menu" aria-label="Principal">
+      <a href="#projetos">Projetos</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#demonstracao">Demonstração</a>
+      <a href="#processo">Processo</a>
     </nav>
+    <a class="botao botao-acao topo-cta" href="#contato">Pedir orçamento</a>
   </div>
 </header>
 
-<section class="hero" id="top">
-  <div class="aurora"><div class="a1"></div><div class="a2"></div><div class="a3"></div></div>
-  <div class="grid-overlay"></div>
-  <div class="wrap inner">
-    <div>
-      <div class="eyebrow"><span class="dot-live"></span> Da agência de crescimento à tecnologia própria</div>
-      <h1>Criamos aplicativos que transformam empresas em <span class="accent">negócios digitais.</span></h1>
-      <p class="lead"><b>Da ideia ao lançamento.</b> A Smash Mídias já ajuda negócios a crescerem nas redes sociais. Agora construímos a tecnologia por trás deles: plataformas de nicho que automatizam a rotina, organizam a operação e fazem cada negócio parecer maior do que é.</p>
-      <div class="cta-row">
-        <a class="btn btn-gold" href="https://wa.me/5511993047126" target="_blank" rel="noopener">Solicitar orçamento</a>
-        <a class="btn btn-ghost" href="#produtos">Ver nossos projetos</a>
-      </div>
+<main id="conteudo">
+
+<section class="hero" id="inicio" aria-labelledby="hero-titulo">
+  <div class="hero-luz" aria-hidden="true"></div>
+  <div class="hero-texto">
+    <p class="sobretitulo">Smash Mídias · estúdio digital</p>
+    <h1 id="hero-titulo">Tecnologia que você <em>vê funcionando</em> antes de contratar.</h1>
+    <p class="hero-lead">Sites premium, sistemas de gestão e aplicativos sob medida, com o marketing que leva o cliente até eles. Todas as telas desta página são de projetos reais da Smash.</p>
+    <div class="hero-acoes">
+      <a class="botao botao-acao" href="#contato">Pedir orçamento</a>
+      <a class="link-seta" href="#projetos">Ver projetos reais <span aria-hidden="true">→</span></a>
     </div>
-    <div class="phones-stage" id="phonesStage"></div>
   </div>
+
+  <div class="palco" id="palco" aria-hidden="true">
+    <div class="palco-cena" id="palcoCena">
+      <figure class="camada janela janela-fundo">
+        <div class="janela-barra"><i></i><i></i><i></i><span>esquadrao-smash.web.app</span></div>
+        <img src="assets/img/tela-esquadrao-720.webp" width="720" height="450" alt="" decoding="async">
+      </figure>
+      <figure class="camada janela janela-principal">
+        <div class="janela-barra"><i></i><i></i><i></i><span>placaemdia.com.br/pro</span></div>
+        <img src="assets/img/tela-placa-pro-1280.webp" srcset="assets/img/tela-placa-pro-720.webp 720w, assets/img/tela-placa-pro-1280.webp 1280w" sizes="(max-width: 900px) 88vw, 46vw" width="1280" height="800" alt="" fetchpriority="high">
+        <span class="brilho"></span>
+      </figure>
+      <figure class="camada tela-solta">
+        <img src="assets/img/tela-placa-dash.webp" width="540" height="900" alt="" decoding="async">
+      </figure>
+      <figure class="camada aparelho">
+        <picture>
+          <source srcset="assets/img/mockup-esquadrao.avif" type="image/avif">
+          <img src="assets/img/mockup-esquadrao.webp" width="720" height="944" alt="" decoding="async">
+        </picture>
+      </figure>
+    </div>
+  </div>
+
+  <ul class="hero-rodape" aria-label="Alguns projetos da Smash">
+    <li>Placa em Dia PRO</li><li>Esquadrão Smash</li><li>BTC Beach Tênis Caiçara</li><li>Beleza em sua Mão</li><li>Tartarugas Running</li><li>Fast Veículos</li>
+  </ul>
 </section>
 
-<section id="produtos">
-  <div class="wrap">
-    <div class="head">
-      <div class="kicker">Nossos produtos</div>
-      <h2>Um nicho por vez.</h2>
-      <p>Cada plataforma nasce da rotina real de quem vai usar — não é template genérico com o nome trocado.</p>
-    </div>
+<section class="projetos" id="projetos" aria-labelledby="projetos-titulo">
+  <header class="secao-cabeca">
+    <p class="sobretitulo">Projetos</p>
+    <h2 id="projetos-titulo">Sistemas em uso, <em>não maquetes</em>.</h2>
+    <p>Cada projeto nasceu da rotina de um negócio real. Role para ver um por um.</p>
+  </header>
 
-    <div class="cards">
-      <div class="card">
-        <div class="chip chip-beleza"><span>Salões e barbearias</span></div>
-        <div class="status"><span class="dot"></span> No ar</div>
-        <h3>Beleza em sua Mão</h3>
-        <p class="desc">Agenda, pagamento e WhatsApp automatizados para salões de beleza e barbearias. O cliente marca, remarca e cancela sozinho — o dono só acompanha.</p>
-        <div class="features">
-          <span class="feature-pill">Agenda inteligente</span>
-          <span class="feature-pill">Vale-presente</span>
-          <span class="feature-pill">Assinatura recorrente</span>
-          <span class="feature-pill">WhatsApp automático</span>
+  <div class="historia">
+    <div class="historia-palco" aria-hidden="true">
+      <div class="historia-moldura">
+        <div class="cena-projeto ativo" data-cena="placa">
+          <figure class="janela"><div class="janela-barra"><i></i><i></i><i></i><span>placaemdia.com.br/pro</span></div><img src="assets/img/tela-placa-pro-1280.webp" width="1280" height="800" alt="" loading="lazy" decoding="async"></figure>
+          <picture class="aparelho-cena"><source srcset="assets/img/mockup-placa.avif" type="image/avif"><img src="assets/img/mockup-placa.webp" width="720" height="928" alt="" loading="lazy" decoding="async"></picture>
         </div>
-        <a class="card-cta cta-solid" href="https://belezaemsuamao.com.br" target="_blank" rel="noopener">Conhecer plataforma →</a>
-      </div>
-
-      <div class="card">
-        <div class="chip chip-corre"><span>Equipes de corrida</span></div>
-        <div class="status"><span class="dot pilot"></span> Rodando com equipe piloto</div>
-        <h3>Corre Mais</h3>
-        <p class="desc">Gestão de treinos, provas e comunicação para equipes de corrida — pensado pra quem organiza o grupo, não pra corredor solo. Hoje em uso real por uma equipe piloto, sendo preparado para atender qualquer equipe.</p>
-        <div class="features">
-          <span class="feature-pill">Calendário de treinos</span>
-          <span class="feature-pill">Provas e ranking</span>
-          <span class="feature-pill">Comunidade</span>
+        <div class="cena-projeto" data-cena="esquadrao">
+          <figure class="janela"><div class="janela-barra"><i></i><i></i><i></i><span>esquadrao-smash.web.app</span></div><img src="assets/img/tela-esquadrao-1280.webp" width="1280" height="800" alt="" loading="lazy" decoding="async"></figure>
+          <picture class="aparelho-cena"><source srcset="assets/img/mockup-esquadrao.avif" type="image/avif"><img src="assets/img/mockup-esquadrao.webp" width="720" height="944" alt="" loading="lazy" decoding="async"></picture>
         </div>
-        <a class="card-cta cta-outline" href="corre-mais.html">Conhecer o Corre Mais →</a>
-      </div>
-
-      <div class="card">
-        <div class="chip chip-recepcao"><span>Terapeutas e profissionais de atendimento</span></div>
-        <div class="status"><span class="dot"></span> No ar</div>
-        <h3>Recepção Inteligente</h3>
-        <p class="desc">Site + secretária virtual + agendamento real pra terapeutas, fisioterapeutas, nutricionistas e outros profissionais de atendimento. Pré-atendimento automatizado que qualifica o paciente antes da consulta, agenda direto no Google Calendar e leva pro WhatsApp com o contexto já pronto.</p>
-        <div class="features">
-          <span class="feature-pill">Secretária virtual</span>
-          <span class="feature-pill">Agendamento automático</span>
-          <span class="feature-pill">Integração WhatsApp</span>
-          <span class="feature-pill">Compliance LGPD</span>
+        <div class="cena-projeto" data-cena="campeonatos">
+          <figure class="janela"><div class="janela-barra"><i></i><i></i><i></i><span>esquadrao-smash.web.app · campeonatos</span></div><img src="assets/img/tela-campeonatos-1280.webp" width="1280" height="800" alt="" loading="lazy" decoding="async"></figure>
+          <picture class="aparelho-cena tablet"><source srcset="assets/img/mockup-esquadrao-tablet.avif" type="image/avif"><img src="assets/img/mockup-esquadrao-tablet.webp" width="900" height="900" alt="" loading="lazy" decoding="async"></picture>
         </div>
-        <a class="card-cta cta-solid" href="https://smash-recepcao-inteligente.vercel.app" target="_blank" rel="noopener">Ver demonstração →</a>
-      </div>
-    </div>
-
-    <div class="card-soon">
-      <div class="k">Próximos aplicativos</div>
-      <h3>Em breve...</h3>
-      <div class="soon-grid">
-        <div class="soon-item">Beach Tennis</div>
-        <div class="soon-item">Academias</div>
-        <div class="soon-item">Restaurantes</div>
-        <div class="soon-item">Imobiliárias</div>
-        <div class="soon-item">Condomínios</div>
-        <div class="soon-item">CRM Comercial</div>
-        <div class="soon-item">Pet Shops</div>
-        <div class="soon-item">E muito mais...</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="ecossistema">
-  <div class="wrap">
-    <div class="head">
-      <div class="kicker">O ecossistema Smash</div>
-      <h2>Não é um aplicativo isolado.</h2>
-      <p>É uma plataforma em expansão constante, um nicho de cada vez.</p>
-    </div>
-    <div class="eco-root">Smash Mídias</div>
-    <div class="eco-tree">
-      <div class="eco-node">
-        <div class="name">Beleza em sua Mão</div>
-        <ul><li>Salões de beleza</li><li>Barbearias</li><li>Estética</li><li>Agendamentos</li></ul>
-      </div>
-      <div class="eco-node">
-        <div class="name">Corre Mais</div>
-        <ul><li>Equipes de corrida</li><li>Treinos e provas</li><li>Ranking</li><li>Comunidade</li></ul>
-      </div>
-      <div class="eco-node">
-        <div class="name">Recepção Inteligente</div>
-        <ul><li>Terapeutas</li><li>Fisioterapeutas</li><li>Nutricionistas</li><li>Consultórios</li></ul>
-      </div>
-      <div class="eco-node">
-        <div class="name">Próximos apps</div>
-        <ul><li>Beach Tennis</li><li>Academias</li><li>Restaurantes</li><li>Imobiliárias</li></ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="head">
-      <div class="kicker">O que desenvolvemos</div>
-      <h2>Tecnologia sob medida pra qualquer segmento.</h2>
-      <p>Aplicativos Android e iPhone, sistemas web, banco de dados em nuvem, inteligência artificial e dashboards — construídos pela nossa própria equipe.</p>
-    </div>
-    <div class="seg-grid" id="segGrid"></div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="head">
-      <div class="kicker">Por que a Smash Mídias</div>
-      <h2>Diferenciais.</h2>
-    </div>
-    <div class="diff-grid" id="diffGrid"></div>
-  </div>
-</section>
-
-<section id="como-trabalhamos">
-  <div class="wrap">
-    <div class="head">
-      <div class="kicker">Como trabalhamos</div>
-      <h2>O mesmo processo, do primeiro rascunho ao produto rodando de verdade.</h2>
-    </div>
-    <div class="proc-row" id="procRow"></div>
-  </div>
-</section>
-
-<section class="manifesto">
-  <div class="wrap">
-    <h2>O futuro já começou.</h2>
-    <p>Enquanto muitos negócios ainda são administrados em planilha e papel, nossos clientes usam aplicativos próprios pra automatizar processos e ganhar tempo de volta. Acreditamos que todo negócio — pequeno, médio ou de nicho — merece ter sua própria tecnologia.</p>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="head">
-      <div class="kicker">Quem já usa</div>
-      <h2>Depoimentos reais.</h2>
-    </div>
-    <div class="t-grid">
-      <div class="glass t-card">
-        <div class="stars">★★★★★</div>
-        <p class="quote">"A gestão da minha barbearia mudou completamente. Cliente marca sozinho, eu só acompanho."</p>
-        <div class="who">Dono de barbearia — cliente piloto, Beleza em sua Mão</div>
-      </div>
-      <div class="glass t-card">
-        <div class="stars">★★★★★</div>
-        <p class="quote">"O Corre Mais organizou o treino da equipe inteira. Antes era tudo espalhado em grupo de WhatsApp."</p>
-        <div class="who">Atleta — equipe piloto, Corre Mais</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="final-cta" id="contato">
-  <div class="wrap">
-    <h2>Vamos construir o próximo aplicativo juntos?</h2>
-    <a class="btn btn-gold" href="https://wa.me/5511993047126" target="_blank" rel="noopener">Solicitar orçamento</a>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <div class="top">
-      <div>
-        <div class="foot-lockup">
-          <img class="logo-mark" src="assets/logo-mark.png" alt="">
-          <img class="logo-word" src="assets/logo-wordmark.png" alt="Smash Mídias">
+        <div class="cena-projeto" data-cena="btc">
+          <figure class="tela-chapada"><img src="assets/img/tela-btc-m2.webp" width="390" height="844" alt="" loading="lazy" decoding="async"></figure>
+          <picture class="aparelho-cena"><source srcset="assets/img/mockup-btc.avif" type="image/avif"><img src="assets/img/mockup-btc.webp" width="720" height="909" alt="" loading="lazy" decoding="async"></picture>
         </div>
-        <p class="desc">Tecnologia sob medida pro seu nicho. Da agência de crescimento à tecnologia própria.</p>
-      </div>
-      <div class="cols">
-        <div class="col">
-          <h5>Produtos</h5>
-          <a href="https://belezaemsuamao.com.br" target="_blank" rel="noopener">Beleza em sua Mão</a>
-          <a href="corre-mais.html">Corre Mais</a>
-          <a href="https://smash-recepcao-inteligente.vercel.app" target="_blank" rel="noopener">Recepção Inteligente</a>
+        <div class="cena-projeto" data-cena="fast">
+          <figure class="janela"><div class="janela-barra"><i></i><i></i><i></i><span>Fast Veículos</span></div><img src="assets/img/tela-fast-1280.webp" width="1280" height="800" alt="" loading="lazy" decoding="async"></figure>
+          <picture class="aparelho-cena"><source srcset="assets/img/mockup-fast.avif" type="image/avif"><img src="assets/img/mockup-fast.webp" width="720" height="947" alt="" loading="lazy" decoding="async"></picture>
         </div>
-        <div class="col">
-          <h5>Contato</h5>
-          <a href="https://wa.me/5511993047126" target="_blank" rel="noopener">WhatsApp</a>
-          <a href="https://www.instagram.com/smashmidias" target="_blank" rel="noopener">Instagram</a>
-          <a href="https://www.facebook.com/smashmidias" target="_blank" rel="noopener">Facebook</a>
+        <div class="cena-projeto" data-cena="tartarugas">
+          <picture class="aparelho-cena solo"><source srcset="assets/img/mockup-tartarugas.avif" type="image/avif"><img src="assets/img/mockup-tartarugas.webp" width="720" height="926" alt="" loading="lazy" decoding="async"></picture>
         </div>
       </div>
+      <ol class="historia-trilho" id="trilho"><li></li><li></li><li></li><li></li><li></li><li></li></ol>
     </div>
-    <div class="bottom">
-      <span>© 2026 Smash Mídias — São Bernardo do Campo, SP</span>
-      <span>
-        <a href="https://wa.me/5511993047126" target="_blank" rel="noopener">WhatsApp</a>
-        <a href="https://www.instagram.com/smashmidias" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://www.facebook.com/smashmidias" target="_blank" rel="noopener">Facebook</a>
-      </span>
+
+    <div class="capitulos">
+      <article class="capitulo" data-cena="placa" id="placa-em-dia">
+        <img class="capitulo-midia" src="assets/img/tela-placa-pro-720.webp" width="720" height="450" alt="Página do Placa em Dia PRO, sistema para oficinas" loading="lazy" decoding="async">
+        <p class="capitulo-num">01 <span>Oficinas e centros automotivos</span></p>
+        <h3>Placa em Dia PRO</h3>
+        <p>Sistema para oficinas em que cada serviço vira uma próxima visita: ele calcula a próxima manutenção de cada carro e deixa a mensagem pronta para a oficina chamar o cliente no WhatsApp.</p>
+        <ul class="feitos"><li>Atendimento e ordem de serviço</li><li>Fila de retorno com lembretes</li><li>Agenda e caixa do dia</li><li>App do motorista Placa em Dia</li></ul>
+        <p class="status"><span class="ponto"></span> No ar</p>
+        <a class="link-seta" href="https://placaemdia.com.br/pro" target="_blank" rel="noopener">Abrir placaemdia.com.br <span aria-hidden="true">↗</span></a>
+      </article>
+
+      <article class="capitulo" data-cena="esquadrao" id="esquadrao-smash">
+        <img class="capitulo-midia" src="assets/img/tela-esquadrao-720.webp" width="720" height="450" alt="Página inicial da plataforma Esquadrão Smash" loading="lazy" decoding="async">
+        <p class="capitulo-num">02 <span>Beach tennis na Baixada Santista</span></p>
+        <h3>Esquadrão Smash</h3>
+        <p>Plataforma para quem joga beach tennis na Baixada: onde jogar, treinar e competir. Campeonatos com inscrição pelo celular, aulas, quem vai estar na quadra hoje e um ranking único para todos os points.</p>
+        <ul class="feitos"><li>Inscrição pelo celular</li><li>Quem joga hoje</li><li>Ranking entre points</li><li>Tutoriais em vídeo</li></ul>
+        <p class="status"><span class="ponto"></span> No ar</p>
+        <a class="link-seta" href="https://esquadrao-smash.web.app" target="_blank" rel="noopener">Abrir a plataforma <span aria-hidden="true">↗</span></a>
+      </article>
+
+      <article class="capitulo" data-cena="campeonatos" id="campeonatos">
+        <img class="capitulo-midia" src="assets/img/tela-campeonatos-720.webp" width="720" height="450" alt="Lista de campeonatos abertos com categorias, vagas e botão de inscrição" loading="lazy" decoding="async">
+        <p class="capitulo-num">03 <span>Eventos esportivos</span></p>
+        <h3>Plataforma de campeonatos</h3>
+        <p>Do cartaz ao pódio no mesmo lugar: o organizador abre o campeonato por categoria e nível, o atleta se inscreve e paga pelo celular, e as chaves e os placares acompanham o dia de jogo.</p>
+        <ul class="feitos"><li>Categorias, níveis e vagas</li><li>Inscrição com pagamento</li><li>Chaves e placares</li><li>Vários organizadores</li></ul>
+        <p class="status"><span class="ponto"></span> No ar, dentro do Esquadrão Smash</p>
+      </article>
+
+      <article class="capitulo" data-cena="btc" id="btc">
+        <img class="capitulo-midia capitulo-midia-celular" src="assets/img/tela-btc-m.webp" width="390" height="844" alt="App do BTC Beach Tênis Caiçara com as abas Carteirinha, Jogos e Campeonatos" loading="lazy" decoding="async">
+        <p class="capitulo-num">04 <span>Associação esportiva</span></p>
+        <h3>BTC Beach Tênis Caiçara</h3>
+        <p>Gestão de associados da Arena BT Caiçara, instalável no celular: carteirinha digital, jogos, campeonatos, transmissão ao vivo, avisos da diretoria e mensalidade, com termos e privacidade conforme a LGPD.</p>
+        <ul class="feitos"><li>Carteirinha digital</li><li>Avisos no celular</li><li>Mensalidade pelo app</li><li>Termos e LGPD</li></ul>
+        <p class="status"><span class="ponto"></span> Em uso pelos associados</p>
+        <a class="link-seta" href="https://btc-associados.web.app" target="_blank" rel="noopener">Abrir o app <span aria-hidden="true">↗</span></a>
+      </article>
+
+      <article class="capitulo" data-cena="fast" id="fast-veiculos">
+        <img class="capitulo-midia" src="assets/img/tela-fast-720.webp" width="720" height="450" alt="Site da Fast Veículos com a fachada da loja" loading="lazy" decoding="async">
+        <p class="capitulo-num">05 <span>Loja de veículos, zona leste de SP</span></p>
+        <h3>Fast Veículos</h3>
+        <p>Site institucional com a fachada real da loja como protagonista: showroom, como funciona a compra, a venda, a troca e o financiamento, e o consultor a um toque no WhatsApp.</p>
+        <ul class="feitos"><li>Site institucional</li><li>Showroom e galeria</li><li>Contato pelo WhatsApp</li><li>Conteúdo para redes sociais</li></ul>
+      </article>
+
+      <article class="capitulo" data-cena="tartarugas" id="tartarugas-running">
+        <img class="capitulo-midia capitulo-midia-celular" src="assets/img/tela-tartarugas-m.webp" width="390" height="857" alt="Tela inicial do app Tartarugas Running com o botão Iniciar treino" loading="lazy" decoding="async">
+        <p class="capitulo-num">06 <span>Equipe de corrida</span></p>
+        <h3>Tartarugas Running</h3>
+        <p>Aplicativo da equipe Tartarugas Running, piloto do Corre Mais: feed da equipe, ranking, eventos e treinos, com o botão de iniciar treino na tela principal.</p>
+        <ul class="feitos"><li>Aplicativo para celular</li><li>Feed e ranking</li><li>Eventos e treinos</li><li>Privacidade e suporte</li></ul>
+        <p class="status"><span class="ponto"></span> Em uso pela equipe</p>
+        <a class="link-seta" href="corre-mais.html">Conhecer o Corre Mais <span aria-hidden="true">→</span></a>
+      </article>
     </div>
   </div>
+
+  <div class="mais-projetos">
+    <h3>Também da Smash</h3>
+    <ul>
+      <li><a href="https://belezaemsuamao.com.br" target="_blank" rel="noopener"><strong>Beleza em sua Mão</strong><span>Agenda, pagamento e WhatsApp para salões e barbearias</span><b aria-hidden="true">↗</b></a></li>
+      <li><a href="https://smash-recepcao-inteligente.vercel.app" target="_blank" rel="noopener"><strong>Recepção Inteligente</strong><span>Site, pré-atendimento e agenda para terapeutas e clínicas · demonstração</span><b aria-hidden="true">↗</b></a></li>
+      <li><a href="smash-leads.html"><strong>Smash Leads AI PRO</strong><span>Prospecção comercial organizada, rodando na própria Smash</span><b aria-hidden="true">→</b></a></li>
+      <li><div><strong>Smash OS</strong><span>Sistema interno da agência: clientes, contratos, financeiro, sites, apps, suporte e central de conteúdo. Uso restrito, por isso sem telas aqui.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="servicos" id="servicos" aria-labelledby="servicos-titulo">
+  <header class="secao-cabeca">
+    <p class="sobretitulo">Serviços</p>
+    <h2 id="servicos-titulo">Uma equipe para tudo que é <em>digital</em>.</h2>
+    <p>Do primeiro post ao sistema que roda a operação. Você fala com quem constrói.</p>
+  </header>
+  <ol class="lista-servicos">
+    <li class="servico" style="--tom:#D9FF3F">
+      <span class="servico-num">01</span>
+      <div class="servico-texto"><h3>Sites premium</h3><p>Sites e landing pages com cara de marca grande, rápidos no celular e feitos para levar o visitante ao WhatsApp.</p></div>
+      <svg class="servico-visual v-site" viewBox="0 0 160 100" aria-hidden="true"><rect x="1" y="1" width="158" height="98"/><line x1="1" y1="14" x2="159" y2="14"/><rect class="p" x="12" y="26" width="70" height="10"/><rect x="12" y="42" width="52" height="5"/><rect x="12" y="51" width="44" height="5"/><rect class="a" x="12" y="66" width="34" height="11"/><rect class="img" x="94" y="24" width="54" height="64"/></svg>
+    </li>
+    <li class="servico" style="--tom:#7CC4FF">
+      <span class="servico-num">02</span>
+      <div class="servico-texto"><h3>Sistemas de gestão</h3><p>Atendimento, agenda, caixa, estoque e cadastro desenhados para a rotina do seu negócio, como o Placa em Dia PRO para oficinas.</p></div>
+      <svg class="servico-visual v-sistema" viewBox="0 0 160 100" aria-hidden="true"><rect x="1" y="1" width="38" height="98"/><rect x="45" y="1" width="114" height="98"/><g class="linhas"><rect x="53" y="12" width="98" height="9"/><rect x="53" y="27" width="98" height="9"/><rect x="53" y="42" width="98" height="9"/><rect x="53" y="57" width="98" height="9"/></g><rect class="a" x="53" y="76" width="40" height="12"/><rect x="8" y="12" width="24" height="5"/><rect x="8" y="24" width="20" height="5"/><rect x="8" y="36" width="22" height="5"/></svg>
+    </li>
+    <li class="servico" style="--tom:#FFB86B">
+      <span class="servico-num">03</span>
+      <div class="servico-texto"><h3>Aplicativos e plataformas</h3><p>Apps para Android e iPhone e plataformas web com área do cliente, pagamentos, avisos no celular e painel do dono.</p></div>
+      <svg class="servico-visual v-app" viewBox="0 0 160 100" aria-hidden="true"><circle class="anel" cx="80" cy="50" r="44"/><rect x="58" y="2" width="44" height="96" rx="7"/><rect class="p" x="65" y="14" width="30" height="20"/><rect x="65" y="40" width="30" height="5"/><rect x="65" y="49" width="24" height="5"/><rect class="a" x="65" y="74" width="30" height="10"/></svg>
+    </li>
+    <li class="servico" style="--tom:#C6A6FF">
+      <span class="servico-num">04</span>
+      <div class="servico-texto"><h3>IA e automações</h3><p>Pré-atendimento, mensagens de retorno e tarefas repetitivas automatizadas, com uma pessoa revisando onde importa.</p></div>
+      <svg class="servico-visual v-ia" viewBox="0 0 160 100" aria-hidden="true"><path d="M29 50 H70 M90 50 H131 M80 40 V18 M80 60 V82"/><circle cx="22" cy="50" r="7"/><circle cx="138" cy="50" r="7"/><circle cx="80" cy="12" r="6"/><circle cx="80" cy="88" r="6"/><circle class="pulso" cx="80" cy="50" r="10"/><circle class="a" cx="80" cy="50" r="10"/></svg>
+    </li>
+    <li class="servico" style="--tom:#4CC38A">
+      <span class="servico-num">05</span>
+      <div class="servico-texto"><h3>Marketing digital</h3><p>Campanhas e anúncios acompanhados de perto, ligados a páginas que convertem e a uma conversa no WhatsApp.</p></div>
+      <svg class="servico-visual v-mkt" viewBox="0 0 160 100" aria-hidden="true"><line x1="8" y1="92" x2="152" y2="92"/><rect x="16" y="62" width="16" height="30"/><rect x="42" y="52" width="16" height="40"/><rect x="68" y="56" width="16" height="36"/><rect x="94" y="38" width="16" height="54"/><rect class="a" x="120" y="18" width="16" height="74"/></svg>
+    </li>
+    <li class="servico" style="--tom:#FF8FA3">
+      <span class="servico-num">06</span>
+      <div class="servico-texto"><h3>Gestão de redes sociais</h3><p>Calendário, criação e publicação de posts e reels com a identidade da marca, mês a mês.</p></div>
+      <svg class="servico-visual v-redes" viewBox="0 0 160 100" aria-hidden="true"><rect x="26" y="4" width="34" height="28"/><rect x="63" y="4" width="34" height="28"/><rect class="a" x="100" y="4" width="34" height="28"/><rect x="26" y="36" width="34" height="28"/><rect class="a" x="63" y="36" width="34" height="28"/><rect x="100" y="36" width="34" height="28"/><rect x="26" y="68" width="34" height="28"/><rect x="63" y="68" width="34" height="28"/><rect x="100" y="68" width="34" height="28"/></svg>
+    </li>
+    <li class="servico" style="--tom:#FFE066">
+      <span class="servico-num">07</span>
+      <div class="servico-texto"><h3>Produção audiovisual</h3><p>Vídeos comerciais, reels e tutoriais narrados, como os que ensinam a usar o Placa em Dia PRO e o app do BTC.</p></div>
+      <svg class="servico-visual v-video" viewBox="0 0 160 100" aria-hidden="true"><rect x="10" y="10" width="140" height="58"/><path class="a" d="M72 26 L92 39 L72 52 Z"/><line x1="10" y1="84" x2="150" y2="84"/><rect x="10" y="78" width="30" height="12"/><rect x="44" y="78" width="46" height="12"/><rect x="94" y="78" width="22" height="12"/><line class="cabeca" x1="60" y1="74" x2="60" y2="94"/></svg>
+    </li>
+    <li class="servico" style="--tom:#F4F2EC">
+      <span class="servico-num">08</span>
+      <div class="servico-texto"><h3>Soluções sob medida</h3><p>Quando nada pronto serve: entendemos a operação de perto e construímos a ferramenta certa, uma etapa por vez.</p></div>
+      <svg class="servico-visual v-medida" viewBox="0 0 160 100" aria-hidden="true"><rect x="20" y="56" width="40" height="34"/><rect x="62" y="56" width="40" height="34"/><rect x="104" y="56" width="40" height="34"/><rect x="41" y="20" width="40" height="34"/><rect class="a peca" x="83" y="20" width="40" height="34"/></svg>
+    </li>
+  </ol>
+</section>
+
+<section class="demo" id="demonstracao" aria-labelledby="demo-titulo">
+  <header class="secao-cabeca">
+    <p class="sobretitulo">Demonstração</p>
+    <h2 id="demo-titulo">Veja os sistemas <em>em movimento</em>.</h2>
+    <p>Gravações reais das telas, com dados de demonstração.</p>
+  </header>
+
+  <div class="demo-grade">
+    <div class="demo-player">
+      <div class="abas" role="tablist" aria-label="Gravações dos sistemas">
+        <button type="button" role="tab" id="aba-atendimento" aria-selected="true" aria-controls="painel-video" data-video="placa-atendimento" data-legenda="Placa em Dia PRO · abrindo um novo atendimento">Atendimento</button>
+        <button type="button" role="tab" id="aba-fila" aria-selected="false" aria-controls="painel-video" tabindex="-1" data-video="placa-fila" data-legenda="Placa em Dia PRO · fila de retorno dos clientes">Fila de retorno</button>
+        <button type="button" role="tab" id="aba-caixa" aria-selected="false" aria-controls="painel-video" tabindex="-1" data-video="placa-caixa" data-legenda="Placa em Dia PRO · caixa do dia">Caixa do dia</button>
+        <button type="button" role="tab" id="aba-mobile" aria-selected="false" aria-controls="painel-video" tabindex="-1" data-video="esquadrao-mobile" data-legenda="Esquadrão Smash · navegação no celular">Mobile</button>
+      </div>
+      <div class="demo-tela" id="painel-video" role="tabpanel" aria-labelledby="aba-atendimento">
+        <div class="celular-moldura">
+          <video id="demoVideo" muted loop playsinline preload="none" poster="assets/video/placa-atendimento.webp" width="540" height="900">
+            <source src="assets/video/placa-atendimento.webm" type="video/webm">
+            <source src="assets/video/placa-atendimento.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="demo-controles">
+          <p id="demoLegenda" aria-live="polite">Placa em Dia PRO · abrindo um novo atendimento</p>
+          <button class="botao-fino" id="demoPausa" type="button" aria-pressed="false">Pausar vídeo</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="demo-3d">
+      <div class="anel" id="anel">
+        <img class="anel-poster" src="assets/img/anel-poster.webp" width="1200" height="900" alt="Composição em 3D com telas reais dos projetos da Smash dispostas em círculo" loading="lazy" decoding="async">
+      </div>
+      <div class="demo-3d-texto">
+        <h3>As telas reais em 3D</h3>
+        <p id="anelDica">Arraste para girar. Sem WebGL ou com movimento reduzido, você vê esta imagem estática.</p>
+        <button class="botao-fino" id="anelPausa" type="button" aria-pressed="false" hidden>Pausar giro</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="processo" id="processo" aria-labelledby="processo-titulo">
+  <header class="secao-cabeca">
+    <p class="sobretitulo">Processo</p>
+    <h2 id="processo-titulo">Do rascunho ao produto <em>rodando de verdade</em>.</h2>
+  </header>
+  <ol class="etapas">
+    <li><span>01</span><h3>Ideia</h3><p>Entendemos a rotina real do negócio antes de desenhar qualquer tela.</p></li>
+    <li><span>02</span><h3>Planejamento</h3><p>Definimos o que entra na primeira versão e o que espera.</p></li>
+    <li><span>03</span><h3>Design</h3><p>Cada produto ganha a cara do próprio negócio, não um modelo genérico.</p></li>
+    <li><span>04</span><h3>Desenvolvimento</h3><p>Construção com a nossa própria equipe, sem revenda de sistema pronto.</p></li>
+    <li><span>05</span><h3>Testes</h3><p>Validamos com um cliente piloto real antes de abrir para todo mundo.</p></li>
+    <li><span>06</span><h3>Lançamento</h3><p>O produto vai ao ar com quem já testou no dia a dia.</p></li>
+    <li><span>07</span><h3>Evolução</h3><p>Seguimos ajustando com base no uso real, não em suposição.</p></li>
+  </ol>
+</section>
+
+<section class="contato" id="contato" aria-labelledby="contato-titulo">
+  <div class="contato-texto">
+    <p class="sobretitulo">Contato</p>
+    <h2 id="contato-titulo">Vamos colocar o seu projeto <em>no ar</em>?</h2>
+    <p>Conte em duas linhas o que você precisa. A conversa continua no WhatsApp, com quem vai construir.</p>
+    <ul class="contato-rapido">
+      <li><a class="link-seta" href="https://wa.me/5511993047126?text=Ol%C3%A1%2C%20quero%20ver%20uma%20demonstra%C3%A7%C3%A3o%20dos%20sistemas%20da%20Smash%20M%C3%ADdias." target="_blank" rel="noopener">Agendar uma demonstração <span aria-hidden="true">↗</span></a></li>
+      <li><a class="link-seta" href="https://wa.me/5511993047126" target="_blank" rel="noopener">WhatsApp (11) 99304-7126 <span aria-hidden="true">↗</span></a></li>
+      <li><a class="link-seta" href="https://www.instagram.com/smashmidias" target="_blank" rel="noopener">Instagram @smashmidias <span aria-hidden="true">↗</span></a></li>
+    </ul>
+  </div>
+
+  <form class="briefing" id="briefing" novalidate>
+    <div class="campo">
+      <label for="f-nome">Seu nome</label>
+      <input id="f-nome" name="nome" type="text" autocomplete="name" required aria-describedby="f-nome-erro">
+      <p class="erro" id="f-nome-erro" hidden>Escreva seu nome para a gente saber com quem fala.</p>
+    </div>
+    <div class="campo">
+      <label for="f-empresa">Empresa ou projeto <span class="opcional">(opcional)</span></label>
+      <input id="f-empresa" name="empresa" type="text" autocomplete="organization">
+    </div>
+    <fieldset class="campo">
+      <legend>O que você precisa?</legend>
+      <div class="pilulas">
+        <label><input type="checkbox" name="tipo" value="Site"><span>Site</span></label>
+        <label><input type="checkbox" name="tipo" value="Sistema de gestão"><span>Sistema</span></label>
+        <label><input type="checkbox" name="tipo" value="Aplicativo"><span>Aplicativo</span></label>
+        <label><input type="checkbox" name="tipo" value="IA e automações"><span>IA e automações</span></label>
+        <label><input type="checkbox" name="tipo" value="Marketing e redes sociais"><span>Marketing e redes</span></label>
+        <label><input type="checkbox" name="tipo" value="Audiovisual"><span>Audiovisual</span></label>
+      </div>
+    </fieldset>
+    <div class="campo">
+      <label for="f-msg">Conte rapidinho <span class="opcional">(opcional)</span></label>
+      <textarea id="f-msg" name="mensagem" rows="3"></textarea>
+    </div>
+    <button class="botao botao-acao botao-largo" type="submit">Continuar no WhatsApp</button>
+    <p class="nota">Abrimos o WhatsApp com a mensagem pronta. Nada é enviado antes de você confirmar lá.</p>
+  </form>
+</section>
+</main>
+
+<footer class="rodape">
+  <div class="rodape-in">
+    <div class="rodape-marca">
+      <img src="assets/img/logo-wordmark-64.webp" width="152" height="40" alt="Smash Mídias" loading="lazy">
+      <p>Sites, sistemas e aplicativos sob medida. Da agência de crescimento à tecnologia própria.</p>
+    </div>
+    <nav aria-label="Produtos">
+      <h2>Produtos</h2>
+      <a href="https://placaemdia.com.br/pro" target="_blank" rel="noopener">Placa em Dia PRO</a>
+      <a href="https://belezaemsuamao.com.br" target="_blank" rel="noopener">Beleza em sua Mão</a>
+      <a href="corre-mais.html">Corre Mais</a>
+      <a href="https://smash-recepcao-inteligente.vercel.app" target="_blank" rel="noopener">Recepção Inteligente</a>
+      <a href="smash-leads.html">Smash Leads AI PRO</a>
+    </nav>
+    <nav aria-label="Contato">
+      <h2>Contato</h2>
+      <a href="https://wa.me/5511993047126" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://www.instagram.com/smashmidias" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/smashmidias" target="_blank" rel="noopener">Facebook</a>
+    </nav>
+    <nav aria-label="Tartarugas Running">
+      <h2>Tartarugas Running</h2>
+      <a href="privacidade-tartarugas-running/">Privacidade</a>
+      <a href="suporte-tartarugas-running/">Suporte</a>
+      <a href="excluir-conta-tartarugas-running/">Excluir conta</a>
+    </nav>
+  </div>
+  <p class="rodape-fim">© 2026 Smash Mídias · São Bernardo do Campo, SP</p>
 </footer>
 
-<script>
-const ICONS = {
-  calendar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
-  cash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg>',
-  trophy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 5H3v2a4 4 0 0 0 4 4M17 5h4v2a4 4 0 0 1-4 4"/></svg>',
-  chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
-  file:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>',
-  phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>',
-  refresh:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>',
-  building:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><rect x="4" y="2" width="16" height="20" rx="1"/><path d="M9 22v-4h6v4M9 6h.01M15 6h.01M9 10h.01M15 10h.01M9 14h.01M15 14h.01"/></svg>',
-  heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>',
-  book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
-  waves:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M2 6c1.5-1.5 3-1.5 4.5 0s3 1.5 4.5 0 3-1.5 4.5 0 3 1.5 4.5 0M2 12c1.5-1.5 3-1.5 4.5 0s3 1.5 4.5 0 3-1.5 4.5 0 3 1.5 4.5 0M2 18c1.5-1.5 3-1.5 4.5 0s3 1.5 4.5 0 3-1.5 4.5 0 3 1.5 4.5 0"/></svg>',
-  burger:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M3 9h18M3 15h18M5 9a7 4 0 0 1 14 0M4 15h16l-1.5 4a2 2 0 0 1-2 1.5h-9a2 2 0 0 1-2-1.5z"/></svg>',
-  store:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/></svg>',
-  route:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8.5 19H15a4 4 0 0 0 4-4v-1a4 4 0 0 0-4-4H9a4 4 0 0 1-4-4V5"/></svg>',
-  wallet:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><circle cx="17" cy="14" r="1"/></svg>',
-  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M3 12l9-9 9 9"/><path d="M5 10v10h14V10"/></svg>',
-  car:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M5 17h14M5 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0zM19 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0zM3 17V11l2-5h14l2 5v6"/></svg>',
-  bolt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M13 2 3 14h7l-1 8 10-12h-7z"/></svg>',
-  lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
-  cloud:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>',
-  spark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg>',
-  users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>'
-};
+<a class="whats-fixo" id="whatsFixo" href="https://wa.me/5511993047126?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Smash%20M%C3%ADdias." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1 0-.3-.1-.5-.2Z"/></svg>
+  <span>WhatsApp</span>
+</a>
 
-const COLORVARS = { gold:'var(--gold)', blue:'var(--blue)', purple:'var(--purple)', green:'var(--green)' };
-function bgFor(color){ return color==='gold' ? 'rgba(245,182,66,0.14)' : color==='blue' ? 'rgba(45,156,255,0.14)' : color==='purple' ? 'rgba(138,77,255,0.14)' : 'rgba(0,214,143,0.14)'; }
-function iconChip(name, color, size){
-  return `<div class="ic" style="background:${bgFor(color)};color:${COLORVARS[color]};width:${size}px;height:${size}px">${ICONS[name]||''}</div>`;
-}
-
-const SEGMENTS = [
-  { name:'Beleza em sua Mão', sub:'Salões e barbearias', color:'purple', features:[
-    {icon:'calendar', label:'Agenda inteligente'}, {icon:'cash', label:'Vale-presente'}, {icon:'refresh', label:'Assinatura recorrente'}, {icon:'chat', label:'WhatsApp automático'}
-  ]},
-  { name:'Corre Mais', sub:'Equipes de corrida', color:'green', features:[
-    {icon:'calendar', label:'Calendário de treinos'}, {icon:'trophy', label:'Provas e ranking'}, {icon:'chat', label:'Comunidade'}
-  ]},
-  { name:'Recepção Inteligente', sub:'Terapeutas e clínicas', color:'blue', features:[
-    {icon:'chat', label:'Secretária virtual'}, {icon:'calendar', label:'Agendamento automático'}, {icon:'phone', label:'Integração WhatsApp'}, {icon:'file', label:'Compliance LGPD'}
-  ]}
-];
-
-function buildPhone(seg, posClass){
-  const c = COLORVARS[seg.color];
-  const bg = bgFor(seg.color);
-  const feats = seg.features.map(f => `<div class="feat-card"><span class="ic" style="background:${bg};color:${c};display:flex;align-items:center;justify-content:center;">${ICONS[f.icon]}</span>${f.label}</div>`).join('');
-  return `<div class="phone ${posClass}"><div class="notch"></div><div class="screen">
-    <div class="app-icon" style="background:${bg};color:${c};display:flex;align-items:center;justify-content:center;">${ICONS.phone}</div>
-    <div class="app-name">${seg.name}</div>
-    <div class="app-sub">${seg.sub}</div>
-    ${feats}
-  </div></div>`;
-}
-
-let active = 0;
-function renderPhones(){
-  const stage = document.getElementById('phonesStage');
-  const n = SEGMENTS.length;
-  const order = [ (active+n-1)%n, (active+1)%n, active ];
-  const classes = ['p-pos-0','p-pos-1','p-pos-active'];
-  stage.innerHTML = order.map((idx,i)=>buildPhone(SEGMENTS[idx], classes[i])).join('') +
-    `<div class="stage-label">${SEGMENTS.map((s,i)=>`<span class="stage-dot ${i===active?'on':''}"></span>`).join('')}</div>`;
-}
-renderPhones();
-setInterval(()=>{ active = (active+1)%SEGMENTS.length; renderPhones(); }, 3200);
-
-const SEG_GRID = [
-  {icon:'building', label:'Empresas', color:'blue'},
-  {icon:'heart', label:'Clínicas', color:'purple'},
-  {icon:'book', label:'Escolas', color:'gold'},
-  {icon:'waves', label:'Arenas esportivas', color:'green'},
-  {icon:'burger', label:'Delivery', color:'gold'},
-  {icon:'store', label:'Marketplace', color:'purple'},
-  {icon:'route', label:'Logística', color:'blue'},
-  {icon:'wallet', label:'Financeiro', color:'green'},
-  {icon:'home', label:'Imobiliárias', color:'gold'},
-  {icon:'car', label:'Concessionárias', color:'blue'}
-];
-document.getElementById('segGrid').innerHTML = SEG_GRID.map(s=>`
-  <div class="seg-item">${iconChip(s.icon, s.color, 44)}<span>${s.label}</span></div>
-`).join('');
-
-const DIFF_GRID = [
-  {icon:'bolt', color:'gold', title:'Desenvolvimento rápido', desc:'Da ideia ao produto testável em semanas, não em meses.'},
-  {icon:'lock', color:'blue', title:'Segurança', desc:'Dados e credenciais tratados com o mesmo cuidado que exigiríamos pra nossos próprios negócios.'},
-  {icon:'phone', color:'purple', title:'Android e iPhone', desc:'Apps modernos, feitos pra rodar bem no bolso do seu cliente, não só no computador.'},
-  {icon:'cloud', color:'green', title:'Tecnologia em nuvem', desc:'Sem servidor pra você administrar, sem instalação complicada.'},
-  {icon:'users', color:'gold', title:'Suporte humanizado', desc:'Você fala com quem construiu o sistema, não com um robô de central de atendimento.'},
-  {icon:'refresh', color:'blue', title:'Evolução constante', desc:'O produto que você contrata hoje continua sendo melhorado depois.'}
-];
-document.getElementById('diffGrid').innerHTML = DIFF_GRID.map(d=>`
-  <div class="glass">${iconChip(d.icon, d.color, 42)}<h4>${d.title}</h4><p>${d.desc}</p></div>
-`).join('');
-
-const STEPS = [
-  {n:'01', t:'Ideia', d:'Entendemos a rotina real do negócio antes de desenhar qualquer tela.'},
-  {n:'02', t:'Planejamento', d:'Definimos o que entra na primeira versão — e o que espera.'},
-  {n:'03', t:'Design', d:'Cada produto ganha a cara do próprio nicho, não um template genérico.'},
-  {n:'04', t:'Desenvolvimento', d:'Construção real, com a nossa própria equipe — sem revenda de sistema pronto.'},
-  {n:'05', t:'Testes', d:'Validamos com um cliente piloto real antes de abrir pra todo mundo.'},
-  {n:'06', t:'Lançamento', d:'O produto vai ao ar com quem já testou no dia a dia.'},
-  {n:'07', t:'Evolução', d:'Continuamos ajustando com base no uso real, não em suposição.'}
-];
-document.getElementById('procRow').innerHTML = STEPS.map(s=>`
-  <div class="proc-step"><div class="n">${s.n}</div><h4>${s.t}</h4><p>${s.d}</p></div>
-`).join('');
-</script>
+<script src="assets/js/site.js" defer></script>
 </body>
 </html>
