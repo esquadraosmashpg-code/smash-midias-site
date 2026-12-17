@@ -89,8 +89,11 @@ em { font-style: italic; }
   radial-gradient(34% 34% at 60% 80%, rgba(196, 205, 216, .06), transparent 70%),
   radial-gradient(40% 46% at 82% 18%, rgba(101, 199, 255, .08), transparent 70%); }
 .hero-texto { position: relative; z-index: 2; }
-.hero h1 { margin: 24px 0 26px; font-family: var(--serif); font-size: clamp(46px, 5.9vw, 96px); line-height: .94; letter-spacing: -.02em; text-wrap: balance; }
-.hero h1 em, .secao-cabeca h2 em, .contato h2 em { background: var(--degrade); -webkit-background-clip: text; background-clip: text; color: var(--destaque); -webkit-text-fill-color: transparent; padding-right: .1em; margin-right: -.1em; }
+/* Título: entrelinha 1 (com .94 o descendente do "g"/"q" encostava no acento de "você" e no "f" itálico da linha de baixo).
+   "vê funcionando" não quebra: o degradê com background-clip recortava a inclinação do itálico no fim do pedaço "vê". */
+.hero h1 { margin: 24px 0 26px; font-family: var(--serif); font-size: clamp(46px, 5.9vw, 96px); line-height: 1; letter-spacing: -.02em; text-wrap: balance; }
+.hero h1 em, .secao-cabeca h2 em, .contato h2 em { background: var(--degrade); -webkit-background-clip: text; background-clip: text; color: var(--destaque); -webkit-text-fill-color: transparent; padding: .12em .14em .1em .06em; margin: 0 -.14em 0 -.06em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.hero h1 em, .hero h1 .junto { white-space: nowrap; }
 .hero-lead { max-width: 44ch; color: var(--suave); font-size: clamp(16px, 1.25vw, 19px); }
 .hero-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 36px; }
 
@@ -148,10 +151,11 @@ em { font-style: italic; }
 .janela-vitrine[data-slot="espera"] { visibility: hidden; }
 /* janela cuja imagem ainda não carregou nunca aparece (nada de moldura vazia) */
 .janela-vitrine:has(> img[data-src]) { visibility: hidden; }
-.tela-solta { width: 16%; left: 76%; top: 46%; transform: translateZ(210px) rotateY(-14deg) rotateX(4deg); }
+/* Secundários nas bordas da tela principal: cobrem só o canto, nunca o título/conteúdo do projeto em destaque */
+.tela-solta { width: 14%; left: 85%; top: 56%; transform: translateZ(210px) rotateY(-14deg) rotateX(4deg); }
 .tela-solta .flutua { aspect-ratio: 540 / 900; }
 .tela-solta .vitrine-item { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; box-sizing: border-box; border: 5px solid #161D29; border-radius: 18px; background: #161D29; box-shadow: 0 40px 70px -24px rgba(0, 0, 0, .9), 0 0 0 1px rgba(196, 205, 216, .16), 0 20px 70px -30px rgba(22, 139, 255, .5); }
-.aparelho { width: 31%; left: 5%; top: 30%; transform: translateZ(230px); filter: drop-shadow(0 40px 50px rgba(0, 0, 0, .7)); }
+.aparelho { width: 24%; left: 0; top: 42%; transform: translateZ(230px); filter: drop-shadow(0 40px 50px rgba(0, 0, 0, .7)); }
 .aparelho .flutua { aspect-ratio: 720 / 944; }
 .aparelho .vitrine-item { position: absolute; inset: 0; display: block; }
 .aparelho picture.vitrine-item img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
@@ -389,8 +393,8 @@ section { position: relative; }
   .hero { grid-template-columns: 1fr; padding-top: 108px; min-height: auto; }
   .palco { height: auto; aspect-ratio: 1 / .78; margin-top: 30px; perspective: 1100px; }
   .janela-vitrine { width: 92%; left: 4%; --k: .87; }
-  .tela-solta { width: 18%; left: 74%; }
-  .aparelho { width: 30%; left: 0; top: 21%; }
+  .tela-solta { width: 15%; left: 79%; top: 47%; }
+  .aparelho { width: 22%; left: 2%; top: 45%; }
   .js .vitrine-controles { margin-top: 20px; }
   .janela-vitrine { --zoom-z: 80px; --zoom-s: .642; }
   .janela-vitrine[data-slot="principal"] { --s: .7; }
@@ -424,9 +428,9 @@ section { position: relative; }
   .js .vitrine-controles { width: 100%; justify-content: space-between; padding-left: 14px; }
   .vitrine-pontos button { width: 28px; }
   .vitrine-pontos i { width: 16px; }
-  .tela-solta { width: 26%; left: 70%; top: 46%; transform: translateZ(150px) rotateY(-9deg); }
+  .tela-solta { width: 18%; left: 79%; top: 50%; transform: translateZ(150px) rotateY(-9deg); }
   .tela-solta .vitrine-item { border-width: 4px; border-radius: 14px; }
-  .aparelho { width: 36%; left: -2%; top: 27%; }
+  .aparelho { width: 20%; left: 0; top: 53%; }
   .janela-barra { height: 20px; } .janela-barra span { font-size: 9px; }
   .hero-rodape { font-size: 11px; }
   .servico { gap: 10px; padding: 28px 0; }
