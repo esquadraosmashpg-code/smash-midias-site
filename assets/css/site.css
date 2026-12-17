@@ -107,8 +107,9 @@ em { font-style: italic; }
 .pronto .janela-principal { transition-delay: .15s; }
 .pronto .tela-solta { transition-delay: .35s; }
 .pronto .aparelho { transition-delay: .5s; }
-.js .hero-texto > * { opacity: 0; translate: 0 18px; }
-.pronto .hero-texto > * { opacity: 1; translate: 0 0; transition: opacity .9s var(--saida), translate 1s var(--saida); }
+/* O texto do hero nunca fica invisível (é o maior conteúdo da primeira tela): só desliza de leve. */
+.js .hero-texto > * { translate: 0 14px; }
+.pronto .hero-texto > * { translate: 0 0; transition: translate 1s var(--saida); }
 .pronto .hero-texto > :nth-child(2) { transition-delay: .08s; }
 .pronto .hero-texto > :nth-child(3) { transition-delay: .16s; }
 .pronto .hero-texto > :nth-child(4) { transition-delay: .24s; }

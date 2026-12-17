@@ -11,7 +11,7 @@
   var liberou = false;
   function liberar() { if (liberou) return; liberou = true; requestAnimationFrame(function () { corpo.classList.add('pronto'); }); }
   if (principal && principal.decode) principal.decode().then(liberar, liberar); else liberar();
-  setTimeout(liberar, 1200);
+  setTimeout(liberar, 600);
 
   /* Topo com fundo depois de rolar */
   var topo = doc.getElementById('topo');
