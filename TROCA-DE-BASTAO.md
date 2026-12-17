@@ -276,6 +276,34 @@ Pedido do Kennedy, em resumo:
 - depois dela, os componentes no lab (passo 6 do pedido);
 - as oportunidades da auditoria, se ele aprovar.
 
+## 16. Correção após o teste do Kennedy (17/12, ~16h45)
+O Kennedy viu o anel parado e precisou apertar Play nos vídeos.
+
+**Causa raiz (medida no Chrome dele)**
+- `prefers-reduced-motion: reduce` = true, porque o Windows está com **Efeitos de animação desligado** (SPI_GETCLIENTAREAANIMATION = False).
+- Com isso o site, de propósito, não carrega o anel 3D (mostra a imagem estática) e não toca vídeo sozinho.
+
+**O que estava certo**
+- WebGL ok (Intel UHD 620, D3D11);
+- servidor entregando a versão nova;
+- sem erros no console.
+
+**Feito (commit desta etapa)**
+- Abas agrupadas por produto: Placa em Dia PRO (Atendimento, Fila, Caixa) e Esquadrão Smash (No celular).
+- Anel: 3 s em destaque e +34% na tela da frente.
+- Aviso de movimento reduzido abaixo do botão do vídeo.
+
+**Prova**
+- Gravação de 34 s no Chrome instalado, com janela e GPU, sem flags de autoplay, só emulando `reduced-motion: no-preference`:
+  - os vídeos tocam e alternam sozinhos (Atendimento → Fila → Caixa → No celular);
+  - o anel gira e amplia.
+- Arquivo: `entrega/video/demonstracao-chrome-real-34s.mp4`.
+
+**Pendente**
+- Não há gravação real do Placa em Dia PRO no celular. Precisa gravar no sistema real; não inventar.
+- O Kennedy decidir se liga os Efeitos de animação no Windows: Configurações > Acessibilidade > Efeitos visuais.
+- Alternativa CSS 3D para quando não há WebGL: avaliada, não feita, porque não era a causa.
+
 ## 14. Próxima tarefa
 **Refinamento feito (17/12, ~16h30, pedido do Kennedy após ver a vitrine)**
 - Principal centralizada na vertical (`top: 50%` + `-50%`), avançando para o visitante (`translateZ(140px)` + `scale(1.13)`, cerca de 25% maior).
