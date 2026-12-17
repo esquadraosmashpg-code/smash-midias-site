@@ -238,4 +238,13 @@ Pedido do Kennedy: as telas flutuantes do hero viram uma vitrine 3D que troca o 
 - Publicação só com o "Pode publicar".
 
 ## 14. Próxima tarefa
+**EM ANDAMENTO (17/12, ~16h): refinamento pedido pelo Kennedy depois de ver a vitrine.** O pedido inteiro está na conversa; em resumo:
+1. Janela principal ~25–30% maior, avançando na direção do visitante e centralizada na vertical. As outras recuam, diminuem e escurecem.
+2. O próximo projeto avança do fundo, crescendo. O anterior diminui, gira e volta para o fundo, com curvas suaves.
+3. Restaurar a tipografia do texto à esquerda como na versão 5cba2b6: nada cortado nem sobreposto, e a animação não invade o texto.
+4. Nenhuma tela vazia nas trocas (celular do Esquadrão). Barra de controles abaixo da composição. Nada passa dos limites do hero.
+5. Manter identidade, desempenho, acessibilidade e movimento reduzido. Sem dependências novas. Não publicar.
+
+A versão anterior para comparar está em `git archive 5cba2b6`.
+
 Aguardar o Kennedy avaliar a vitrine (vídeos em `smash-midias-redesign-entrega/video/vitrine-*.mp4` ou a prévia em http://127.0.0.1:5310/). Depois, pelas pendências técnicas: regravar `navegacao-*.mp4` em azul e prata, que vão mostrar também a vitrine.
