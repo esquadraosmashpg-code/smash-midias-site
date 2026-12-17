@@ -1,6 +1,6 @@
 // Anel 3D de telas reais (Three.js). Fonte do arquivo assets/js/anel-3d.js.
-// Gerar o arquivo final (ver README-REDESIGN.md):
-//   esbuild fonte/anel-3d.src.js --bundle --format=esm --minify --outfile=assets/js/anel-3d.js
+// Gerar o arquivo final (ver TROCA-DE-BASTAO.md):
+//   node fonte/construir-anel.mjs "C:/Users/Usuário/Desktop/Smash Design Lab/node_modules"
 // Só é carregado pelo site.js quando há WebGL, o movimento não está reduzido e a seção chega perto.
 import {
   WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, PlaneGeometry, MeshBasicMaterial,
