@@ -1,37 +1,153 @@
 # Troca de bastão · Smash Mídias Premium Experience
 
-Atualizado em 17/12/2026 (refinamento cromático azul e prata). Leia inteiro antes de mexer.
+Última atualização: 17/12/2026. O Kennedy está trocando de perfil do Claude, e este arquivo basta para continuar sem o histórico da conversa.
+O Kennedy chama o assistente de **Brian**. Responda em português simples.
 
-## Estado
-- Redesign completo da home do site da Smash Mídias, **só local**, na branch `redesign-premium`.
-- Pasta de trabalho: `C:\Users\Usuário\Downloads\smash-midias-site-redesign` (worktree do repositório `smash-midias-site`).
-- **Nada foi publicado. Nenhum `git push`.** Publicar só com o "Pode publicar" do Kennedy (o envio para `main` publica no GitHub Pages por causa do `CNAME`).
-- A pasta original `C:\Users\Usuário\Downloads\smash-midias-site` ficou intocada: `index.html` modificado e `SMASH_MIDIAS_TECHNICAL_HANDOFF.md` e `smash-leads.html` não rastreados continuam lá, sem commit.
-- Backup antes de começar: `C:\Users\Usuário\Downloads\backup-smash-midias-site-2026-12-17.zip` (inclui `.git`).
-- Entrega para o Kennedy (fora do git): `C:\Users\Usuário\Downloads\smash-midias-redesign-entrega\` (capturas, comparativo, vídeos, relatório).
+## 1. Caminhos e repositório
+| O quê | Caminho |
+|---|---|
+| **Projeto (trabalhar aqui)** | `C:\Users\Usuário\Downloads\smash-midias-site-redesign` (worktree git) |
+| Pasta original do repositório (**não mexer**) | `C:\Users\Usuário\Downloads\smash-midias-site` (branch `main`, com trabalho não commitado do Kennedy) |
+| Smash Design Lab | `C:\Users\Usuário\Desktop\Smash Design Lab` (branch `master`) |
+| Pasta de entrega (fora do git) | `C:\Users\Usuário\Downloads\smash-midias-redesign-entrega\` |
+| Backup feito antes de começar | `C:\Users\Usuário\Downloads\backup-smash-midias-site-2026-12-17.zip` |
 
-## Como rodar
-- Servidor simples: `python -m http.server 5310 --bind 127.0.0.1` nesta pasta → http://127.0.0.1:5310/
-- Para medir como no GitHub Pages (gzip): `node .trabalho/servidor-gzip.cjs` → http://127.0.0.1:5311/ (pasta `.trabalho/` fica fora do git, junto com os scripts de captura e validação).
-- Objeto 3D: o arquivo final `assets/js/anel-3d.js` é gerado de `fonte/anel-3d.src.js` com
-  `node fonte/construir-anel.mjs "C:/Users/Usuário/Desktop/Smash Design Lab/node_modules"` (usa o Vite e o three do lab, sem instalar nada aqui).
+- **Repositório:** https://github.com/esquadraosmashpg-code/smash-midias-site.git (GitHub Pages, com `CNAME` smashmidias.com.br)
+- **Branch de desenvolvimento:** `redesign-premium`
+- **Último commit de código:** `d3801bf` "Refinamento cromático: azul e prata do logotipo no lugar do verde-limão". Depois dele vem só o commit deste arquivo (`git log -1` mostra o hash).
+- **Último commit no lab:** `4c423be`, com a marca Smash registrada em azul e prata no Design System Universal.
+- **Alterações não commitadas:** nenhuma na worktree `redesign-premium`. Na pasta original continuam, de propósito, `M index.html`, `?? SMASH_MIDIAS_TECHNICAL_HANDOFF.md` e `?? smash-leads.html`. São do Kennedy: **não descartar, não commitar, não alterar.**
 
-## Decisões
-- Continua **estático** (HTML/CSS/JS puros, sem build no deploy), como o site atual no GitHub Pages.
-- **Cores oficiais (pedido do Kennedy, 17/12/2026): as do logotipo.** Preto profundo #08090C, azul noturno #101C30, azul elétrico #168BFF, azul luminoso #65C7FF, prata metálico #C4CDD8, branco premium #F5F7FA. O verde-limão foi reprovado e saiu de tudo (botões, títulos, ícones, animações, 3D, imagem de compartilhamento).
-  - Botões: degradê azul elétrico → azul luminoso com texto preto (5,85:1 no pior ponto; branco sobre #168BFF dá só 3,2:1 e reprova).
-  - Destaques em itálico: degradê azul elétrico → luminoso → prata. Textos pequenos de destaque em #65C7FF (10,6:1).
-  - Telas flutuantes e anel 3D: reflexo e brilho azulados discretos, molduras azul-grafite.
-  - Serviços: cada um com um tom da família azul/prata.
-  - Registrado no Design System Universal do lab (`src/ds/tokens.ts`, marca `smash`, commit no master do lab). Outras marcas intactas.
-- Fontes: Instrument Serif + Inter Tight (OFL, self-hosted).
-- Só telas reais: capturas das páginas públicas (Placa em Dia PRO, Esquadrão Smash, BTC, Beleza em sua Mão), site local da Fast Veículos, imagem do app Tartarugas Running e trechos dos tutoriais reais do Placa em Dia PRO (dados de demonstração "Auto Center Silva").
-- Smash OS: sem telas (sistema interno com dados reais de clientes e atrás de login). Aparece só como texto.
-- Depoimentos do site antigo **não** foram levados: eram anônimos; esperar depoimentos com nome e autorização.
-- 3D: Three.js carregado só quando a seção chega perto, com WebGL, sem movimento reduzido e sem economia de dados; senão fica a imagem estática `assets/img/anel-poster.webp`.
-- `smash-leads.html` foi copiado sem alteração da pasta original para o link da home não quebrar.
+## 2. Regras que continuam valendo
+- **NUNCA fazer `git push`** (nem de branch) sem o Kennedy escrever **"Pode publicar"**. Enviar para `main` publica o site no ar.
+- Nunca digitar senha, token ou dados de cartão. Login e pagamentos são com o Kennedy.
+- No Smash Design Lab, apenas ler e reaproveitar. A exceção foi o registro da paleta Smash, pedido pelo Kennedy. Não troque de branch lá.
+- `C:\Users\Usuário\Desktop\Esquadrão Smash`, `C:\Users\Usuário\Downloads\BTC ATUALIZADA` e `C:\Users\Usuário\Downloads\Tartarugas running`: só leitura.
+- Não inventar clientes, números, resultados ou depoimentos. Usar só telas reais e imagens com direito de uso.
+- Não contratar nem instalar serviço pago.
+- Commits por etapa em `redesign-premium`, terminando com `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
+- Ao chegar perto do limite de uso: terminar o bloco em andamento, fazer o commit e atualizar este arquivo.
 
-## Commits (branch redesign-premium)
+## 3. Skills e instruções globais
+- Instruções globais: `C:\Users\Usuário\.claude\CLAUDE.md` (política de design, padrão visual Smash, preferências do Kennedy) e `C:\Users\Usuário\AGENTS.md`.
+- Skills: `C:\Users\Usuário\.claude\skills\`. As principais para este projeto:
+  - `smash-premium-design`: obrigatória. Ler também `VISUAL-STANDARDS.md` dentro dela.
+  - `frontend-design`, `ui-ux-pro-max`, `design-taste-frontend` e `emil-design-eng`.
+  - Para a próxima tarefa: `animate`, `apple-design` (molas e movimento físico) e `review-animations`.
+- Mapa das coleções do lab: `C:\Users\Usuário\Desktop\Smash Design Lab\docs\COLECOES.md`.
+- Memória do projeto: `C:\Users\Usuário\.claude\projects\C--Users-Usu-rio-Downloads-smash-midias-site\memory\`.
+
+## 4. Estado atual
+O redesign completo da página inicial está pronto e validado **localmente**. **Nada foi publicado.** O Kennedy aprovou a direção visual (telas flutuantes, composição, profundidade, projetos reais) e pediu a troca do verde-limão pelas cores do logotipo, o que já foi feito. Cada componente segue "em avaliação" até a aprovação individual dele.
+
+## 5. Decisões aprovadas pelo Kennedy
+1. Direção visual geral do novo site: aprovada, com telas flutuantes, composição, profundidade e projetos reais.
+2. **Verde-limão reprovado.** Não pertence à marca e não deve voltar em lugar nenhum.
+3. **Paleta oficial (cores do logotipo):**
+
+| Nome | Hex | Uso no site |
+|---|---|---|
+| Preto profundo | `#08090C` | fundo (`--fundo`), texto dos botões (`--acao-tinta`) |
+| Azul noturno | `#101C30` | superfícies (`--sup2`, `--noturno`), fundo do 3D |
+| Azul elétrico | `#168BFF` | ação (`--acao`, `--eletrico`), início dos degradês, luz (`--luz-azul: 22,139,255`) |
+| Azul luminoso | `#65C7FF` | destaques pequenos (`--destaque`), foco do teclado, ponto pulsante |
+| Prata metálico | `#C4CDD8` | `--prata`, linhas (`--linha`/`--linha2` em rgba dela), fim dos degradês |
+| Branco premium | `#F5F7FA` | texto (`--texto`) |
+| Texto secundário (derivado) | `#9AA6B6` | `--suave` (8:1 no fundo) |
+
+   - Degradês: `--degrade` vai do azul elétrico ao luminoso e termina em prata (palavras em itálico dos títulos). `--degrade-botao` vai do azul elétrico a `#3BA6FF` e termina no luminoso (botões, pílulas marcadas, botão fixo do WhatsApp).
+   - Contraste: o pior caso é o azul elétrico sobre o preto, com 5,85:1. **Branco sobre `#168BFF` dá 3,2:1 e reprova**, por isso o texto dos botões é preto.
+   - Reflexos azulados discretos e sem neon, tanto nas telas flutuantes quanto no 3D.
+4. A paleta está registrada como padrão oficial da marca Smash Mídias no Design System Universal: `Smash Design Lab\src\ds\tokens.ts`, `id: 'smash'`, modos claro e escuro, todos os pares de `validarTema` ok. As outras marcas não foram alteradas.
+
+## 6. Recursos do Smash Design Lab usados
+- Design System Universal, marca `smash`: tokens, material vidro, forma reta.
+- Coleção Visual Studio: telas flutuantes em perspectiva e scroll storytelling.
+- Coleção Motion: curvas de movimento e regras de movimento reduzido.
+- Scripts Blender `mockup_celular.py` e `mockup_pos.py`, que geraram os mockups de celular e tablet com telas reais (`assets/img/mockup-*.webp/.avif`). O Blender 5.3.1 portátil foi usado na sessão anterior.
+- `node_modules` do lab (Vite 8, three r0.187, Playwright, axe-core), usados sem instalar nada no site.
+
+## 7. Estrutura técnica
+Site estático (HTML, CSS e JS puros), **sem build no deploy**, compatível com GitHub Pages.
+```
+index.html            página nova (todas as seções)
+404.html              página de erro
+assets/css/site.css   tokens + todas as seções; quebras em 1100, 1023 e 640 px
+assets/js/site.js     parallax do hero, revelar ao rolar, capítulos↔cenas, abas+vídeo, formulário→WhatsApp, carrega o 3D
+assets/js/anel-3d.js  3D gerado (NÃO editar à mão)
+fonte/anel-3d.src.js  fonte do anel 3D (Three.js)
+fonte/construir-anel.mjs  gera o anel-3d.js com o Vite do lab
+assets/img/           telas reais (tela-*), mockups Blender (mockup-*), anel-poster.webp, og-smash-midias.jpg, logos
+assets/video/         placa-atendimento|fila|caixa e esquadrao-mobile (mp4, webm e pôster)
+assets/fonts/         Instrument Serif e Inter Tight (OFL), self-hosted
+robots.txt, sitemap.xml, favicon.ico, apple-touch-icon.png, CNAME
+corre-mais.html, smash-leads.html, *-tartarugas-running/, previews/   páginas preservadas
+.trabalho/            (ignorado pelo git) scripts de captura e validação Playwright
+```
+
+**Seções do index.html**
+- `#inicio`: o hero.
+- `#projetos`: palco fixo `.historia-palco` com as cenas `.cena-projeto[data-cena=placa|esquadrao|campeonatos|btc|fast|tartarugas]`, mais 6 `article.capitulo` e a lista `.mais-projetos`.
+- `#servicos`: 8 `li.servico`, cada um com `--tom` e um SVG próprio.
+- `#demonstracao`: abas ARIA, o vídeo `#demoVideo` e o anel 3D `#anel`.
+- `#processo`: 7 etapas.
+- `#contato`: formulário `#briefing`, que abre o WhatsApp 5511993047126.
+
+**Hero atual** (base da próxima tarefa). Fica em `index.html`, dentro de `#palco` / `#palcoCena`, com CSS em `site.css` a partir de `.palco`:
+- `.palco`: `perspective: 1700px`, altura `min(74vh, 720px)`.
+- `.palco-cena`: `preserve-3d`, com `rotateX(var(--rx))` e `rotateY(var(--ry))` controlados pelo ponteiro e pela rolagem em `site.js`.
+- Camadas:
+  - `.janela-fundo` (Esquadrão, `translateZ(-260px)`, opacidade .5);
+  - `.janela-principal` (Placa em Dia PRO, imagem LCP com fetchpriority high, 76% de largura, `rotateY(-17deg) rotateX(5deg)`);
+  - `.tela-solta` (dashboard do Placa, `translateZ(110px)`);
+  - `.aparelho` (celular do Esquadrão renderizado no Blender, `translateZ(190px)`).
+- `.brilho`: reflexo que varre a tela quando `html.pronto` entra.
+- `.janela::after`: reflexo azul.
+- Abaixo do palco, a faixa com os nomes dos projetos.
+
+**Como gerar o 3D de novo**
+Rode na pasta do projeto:
+```powershell
+node fonte/construir-anel.mjs "C:/Users/Usuário/Desktop/Smash Design Lab/node_modules"
+```
+
+## 8. Servidor local e prévia
+```powershell
+cd "C:\Users\Usuário\Downloads\smash-midias-site-redesign"
+```
+```powershell
+python -m http.server 5310 --bind 127.0.0.1
+```
+- **Prévia:** http://127.0.0.1:5310/
+- Para medir como no GitHub Pages (com gzip): `node .trabalho/servidor-gzip.cjs`, que abre em http://127.0.0.1:5311/
+
+**Scripts de validação** (em `.trabalho/`, usam o Playwright do lab):
+- `validar.cjs`: axe, desempenho, sem WebGL, sem JS, formulário, abas e links. Grava em `.trabalho/validacao.json`.
+- `finais.cjs <pasta>`: as 36 capturas.
+- `poster.cjs`: pôster do 3D.
+- `og.cjs`: imagem de compartilhamento.
+- `grava.cjs`: vídeos de navegação.
+
+## 9. Testes realizados (último resultado, depois das cores azul e prata)
+- **Acessibilidade:** axe com WCAG 2.2 AA e boas práticas, depois de rolar a página toda. **0 violações** em 1440, 820 e 390 px, sem rolagem lateral e sem erros no console.
+- **Movimento reduzido:** sem 3D, vídeo parado, conteúdo visível.
+- **Sem WebGL:** aparece o pôster do 3D, sem erros.
+- **Sem JS:** todo o conteúdo visível.
+- **Formulário:** sem o nome, mostra o erro e foca o campo. Preenchido, abre o WhatsApp com a mensagem montada.
+- **Abas:** as setas do teclado trocam a aba e o vídeo.
+- **Links:** os internos (corre-mais, smash-leads, as 3 páginas do Tartarugas) e todos os externos respondem 200.
+- **Desempenho num celular simples simulado** (CPU 4× mais lenta, 150 ms de latência, 1,6 Mbps):
+
+| Servidor | LCP | CLS | Peso inicial |
+|---|---|---|---|
+| Com gzip, como o GitHub Pages | ~1,5 s | 0 | ~270 KB (~680 KB com o 3D) |
+| Python, sem gzip | ~2,0–2,1 s | 0 | ~318 KB |
+| Site antigo no ar | ~1,5 s | | ~1,5 MB |
+
+  O 3D, ao iniciar, trava por ~200–270 ms, uma única vez e só quando a seção aparece.
+- **Contraste da paleta:** validado com `validarTema` do lab, todos os pares ok nos dois modos.
+
+## 10. Commits em `redesign-premium` (nenhum enviado)
 | Commit | Etapa |
 |---|---|
 | c1f8c3b | Ativos reais: capturas, mockups Blender, gravações, fontes |
@@ -39,16 +155,51 @@ Atualizado em 17/12/2026 (refinamento cromático azul e prata). Leia inteiro ant
 | fe6ee97 | Cópia da página Smash Leads |
 | 2e6569c | SEO (OG, robots, sitemap, 404) e ajustes de composição |
 | 4ac3168 | Título do hero visível desde o primeiro quadro (LCP) |
-| deda188 | Troca de bastão e nota de origem do 3D |
-| (último) | Refinamento cromático: azul e prata do logotipo |
+| deda188 | Primeira troca de bastão e nota de origem do 3D |
+| d3801bf | Refinamento cromático: azul e prata do logotipo |
+| (último) | Esta troca de bastão completa |
 
-## Antes de publicar (pendências reais)
-1. Kennedy avaliar o visual e dizer "Pode publicar".
-2. Confirmar se a Fast Veículos tem site no ar (hoje o capítulo não traz link) e se pode aparecer no portfólio; idem BTC, Esquadrão e Tartarugas (são projetos da própria Smash/Kennedy, mas confirmar).
-3. Decidir se `TROCA-DE-BASTAO.md` e a pasta `fonte/` vão para o ar (o GitHub Pages serviria esses arquivos). Sugestão: tirar do commit de publicação ou criar `_config.yml` com `exclude`.
-4. Depoimentos reais com nome e autorização, se quiser essa seção de volta.
-5. Smash OS: capturas com dados de demonstração precisam do Kennedy logado.
-6. O `index.html` modificado da pasta original (card do Smash Leads) já está coberto pela home nova; quando publicar, resolver o que fazer com as mudanças não commitadas daquela pasta.
+## 11. Entregas já feitas (pasta de entrega)
+- `RELATORIO-REDESIGN.md`: relatório completo, com a seção de atualização das cores.
+- `capturas/`: 36 telas na versão azul e prata. A versão anterior está em `capturas-versao-limao/`.
+- Comparativos:
+  - site antigo × novo: `comparativo-desktop.jpg` e `comparativo-celular.jpg`, ainda na versão verde-limão;
+  - verde-limão × azul e prata: `comparativo-cores-desktop.jpg` e `comparativo-cores-celular.jpg`.
+- `video/navegacao-desktop.mp4` e `navegacao-celular.mp4`: **ainda na versão verde-limão**.
 
-## Próxima tarefa
-Esperar a avaliação do Kennedy. Ajustes visuais pedidos por ele entram nesta branch, um commit por etapa.
+## 12. Pendências
+**Técnicas**
+1. Regravar os vídeos de navegação na versão azul e prata (`.trabalho/grava.cjs`) e refazer o comparativo antigo × novo, depois que o Kennedy aprovar as cores.
+2. Antes de publicar, decidir se `TROCA-DE-BASTAO.md` e `fonte/` ficam fora do ar. Sugestão: um `_config.yml` com `exclude`, ou tirá-los do commit de publicação.
+3. Os logos antigos sem uso (`assets/logo-*.png`, ~2,7 MB) seguem no repositório sem efeito no site. Decidir se apaga.
+4. A cópia de `smash-leads.html` foi commitada na branch. Na publicação, conciliar com as mudanças não commitadas da pasta original.
+5. O DNS de `www.smashmidias.com.br` ficou fora do escopo.
+
+**De conteúdo e visuais (dependem do Kennedy)**
+1. Aprovação final das cores e de cada componente, e depois o **"Pode publicar"**.
+2. Autorização para mostrar as telas de BTC, Esquadrão, Beleza em sua Mão e Fast Veículos.
+3. Fast Veículos não tem URL pública conhecida, por isso o capítulo ficou sem link.
+4. Smash OS aparece só em texto. Capturas com dados de demonstração precisam do Kennedy logado.
+5. Depoimentos com nome e autorização, se ele quiser essa seção de volta.
+
+## 13. PRÓXIMA IMPLEMENTAÇÃO (ainda não iniciada): SMASH FLOATING SHOWCASE
+**Pedido do Kennedy:** transformar as telas flutuantes do HERO numa vitrine 3D cinematográfica animada, mantendo as dimensões, a composição, as imagens reais e a identidade visual atuais.
+- As telas devem flutuar, girar em perspectiva 3D e alternar posições.
+- A cada **3 segundos**, um projeto diferente fica em destaque, com transições suaves e profundidade.
+- Deve haver navegação demonstrativa.
+- Os reflexos devem ser discretos, em azul e prata.
+
+**Ponto de partida sugerido** (decisões finais com o próximo perfil):
+- **Onde mexer:** só o `#palco` do hero, em `index.html`, mais as regras `.palco` até `.brilho` em `site.css` e a parte de parallax em `site.js`. Manter as mesmas dimensões e o enquadramento.
+- **Rotação:** fazer as camadas trocarem de posição (fundo, principal, solta, aparelho) entre os projetos reais que já existem em `assets/img`:
+  - `tela-placa-pro-*`, `tela-esquadrao-*`, `tela-campeonatos-*`, `tela-fast-*`, `tela-beleza-*`;
+  - versões de celular `tela-*-m.webp` e os `mockup-*`.
+- **Como animar:** CSS 3D com `transform` e `opacity` (sem WebGL, para não pesar o LCP), com um temporizador de 3 s.
+- **Navegação demonstrativa:** indicadores e nome do projeto em destaque, botões anterior/próximo acessíveis, pausa ao passar o mouse ou focar, e um botão de pausa (WCAG 2.2.2: animação automática com mais de 5 s precisa de pausa).
+- **O que preservar:**
+  - a imagem LCP (`.janela-principal` do Placa em Dia PRO) visível desde o primeiro quadro;
+  - CLS 0;
+  - `prefers-reduced-motion`, que deve mostrar a composição parada e sem rotação automática;
+  - parar a rotação quando a aba ou o hero estiver fora da tela.
+- **Antes de entregar:** validar com `.trabalho/validar.cjs` (axe 0, sem rolagem lateral, LCP) e conferir no celular.
+- **Pelas regras globais:** é um componente premium novo, então nasce "em avaliação" e só é publicado com o "Pode publicar".
