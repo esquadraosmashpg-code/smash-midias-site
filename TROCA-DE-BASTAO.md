@@ -1,6 +1,6 @@
 # Troca de bastão · Smash Mídias Premium Experience
 
-Última atualização: 17/12/2026. O Kennedy está trocando de perfil do Claude, e este arquivo basta para continuar sem o histórico da conversa.
+Última atualização: 17/12/2026, ~15h45 (perfil backup, depois de implementar a Smash Floating Showcase). O Kennedy está trocando de perfil do Claude, e este arquivo basta para continuar sem o histórico da conversa.
 O Kennedy chama o assistente de **Brian**. Responda em português simples.
 
 ## 1. Caminhos e repositório
@@ -14,7 +14,7 @@ O Kennedy chama o assistente de **Brian**. Responda em português simples.
 
 - **Repositório:** https://github.com/esquadraosmashpg-code/smash-midias-site.git (GitHub Pages, com `CNAME` smashmidias.com.br)
 - **Branch de desenvolvimento:** `redesign-premium`
-- **Último commit de código:** `d3801bf` "Refinamento cromático: azul e prata do logotipo no lugar do verde-limão". Depois dele vem só o commit deste arquivo (`git log -1` mostra o hash).
+- **Último commit de código:** `13cc123` "Hero: Smash Floating Showcase (vitrine 3D com 5 projetos reais)". Depois dele vem só o commit deste arquivo (`git log -1` mostra o hash).
 - **Último commit no lab:** `4c423be`, com a marca Smash registrada em azul e prata no Design System Universal.
 - **Alterações não commitadas:** nenhuma na worktree `redesign-premium`. Na pasta original continuam, de propósito, `M index.html`, `?? SMASH_MIDIAS_TECHNICAL_HANDOFF.md` e `?? smash-leads.html`. São do Kennedy: **não descartar, não commitar, não alterar.**
 
@@ -157,7 +157,9 @@ python -m http.server 5310 --bind 127.0.0.1
 | 4ac3168 | Título do hero visível desde o primeiro quadro (LCP) |
 | deda188 | Primeira troca de bastão e nota de origem do 3D |
 | d3801bf | Refinamento cromático: azul e prata do logotipo |
-| (último) | Esta troca de bastão completa |
+| 5cba2b6 | Troca de bastão completa (perfil principal) |
+| 13cc123 | Smash Floating Showcase no hero (perfil backup) |
+| (último) | Esta troca de bastão atualizada |
 
 ## 11. Entregas já feitas (pasta de entrega)
 - `RELATORIO-REDESIGN.md`: relatório completo, com a seção de atualização das cores.
@@ -166,6 +168,7 @@ python -m http.server 5310 --bind 127.0.0.1
   - site antigo × novo: `comparativo-desktop.jpg` e `comparativo-celular.jpg`, ainda na versão verde-limão;
   - verde-limão × azul e prata: `comparativo-cores-desktop.jpg` e `comparativo-cores-celular.jpg`.
 - `video/navegacao-desktop.mp4` e `navegacao-celular.mp4`: **ainda na versão verde-limão**.
+- `video/vitrine-desktop.mp4` e `vitrine-celular.mp4` (17/12, ~15h40): a Smash Floating Showcase girando pelos 5 projetos, para o Kennedy avaliar.
 
 ## 12. Pendências
 **Técnicas**
@@ -182,24 +185,57 @@ python -m http.server 5310 --bind 127.0.0.1
 4. Smash OS aparece só em texto. Capturas com dados de demonstração precisam do Kennedy logado.
 5. Depoimentos com nome e autorização, se ele quiser essa seção de volta.
 
-## 13. PRÓXIMA IMPLEMENTAÇÃO (ainda não iniciada): SMASH FLOATING SHOWCASE
-**Pedido do Kennedy:** transformar as telas flutuantes do HERO numa vitrine 3D cinematográfica animada, mantendo as dimensões, a composição, as imagens reais e a identidade visual atuais.
-- As telas devem flutuar, girar em perspectiva 3D e alternar posições.
-- A cada **3 segundos**, um projeto diferente fica em destaque, com transições suaves e profundidade.
-- Deve haver navegação demonstrativa.
-- Os reflexos devem ser discretos, em azul e prata.
+## 13. SMASH FLOATING SHOWCASE (feita em 17/12, commit 13cc123, **em avaliação**)
+Pedido do Kennedy: as telas flutuantes do hero viram uma vitrine 3D que troca o projeto em destaque a cada 3 s, com as mesmas dimensões, composição, imagens reais e identidade.
 
-**Ponto de partida sugerido** (decisões finais com o próximo perfil):
-- **Onde mexer:** só o `#palco` do hero, em `index.html`, mais as regras `.palco` até `.brilho` em `site.css` e a parte de parallax em `site.js`. Manter as mesmas dimensões e o enquadramento.
-- **Rotação:** fazer as camadas trocarem de posição (fundo, principal, solta, aparelho) entre os projetos reais que já existem em `assets/img`:
-  - `tela-placa-pro-*`, `tela-esquadrao-*`, `tela-campeonatos-*`, `tela-fast-*`, `tela-beleza-*`;
-  - versões de celular `tela-*-m.webp` e os `mockup-*`.
-- **Como animar:** CSS 3D com `transform` e `opacity` (sem WebGL, para não pesar o LCP), com um temporizador de 3 s.
-- **Navegação demonstrativa:** indicadores e nome do projeto em destaque, botões anterior/próximo acessíveis, pausa ao passar o mouse ou focar, e um botão de pausa (WCAG 2.2.2: animação automática com mais de 5 s precisa de pausa).
-- **O que preservar:**
-  - a imagem LCP (`.janela-principal` do Placa em Dia PRO) visível desde o primeiro quadro;
-  - CLS 0;
-  - `prefers-reduced-motion`, que deve mostrar a composição parada e sem rotação automática;
-  - parar a rotação quando a aba ou o hero estiver fora da tela.
-- **Antes de entregar:** validar com `.trabalho/validar.cjs` (axe 0, sem rolagem lateral, LCP) e conferir no celular.
-- **Pelas regras globais:** é um componente premium novo, então nasce "em avaliação" e só é publicado com o "Pode publicar".
+**Como funciona**
+- `index.html`: `#vitrine` envolve o `#palco` (continua `aria-hidden`) e os controles `.vitrine-controles`, que ficam fora dele.
+- As 5 janelas `.janela-vitrine[data-projeto][data-slot]` (placa, esquadrao, campeonatos, fast, beleza) têm o mesmo tamanho e mudam de lugar trocando o `data-slot`:
+  - `principal`: em destaque;
+  - `fundo`: o próximo, atrás e esmaecido;
+  - `saindo`: o anterior indo para a esquerda e para o fundo;
+  - `espera`: fila invisível.
+- **Atenção:** antes a janela do fundo ficava no fluxo e empurrava a principal. Por isso o `top` da principal soma `32,5cqw + 28px` (desktop) e `38,75cqw + 28px` (tablet). O primeiro quadro ficou idêntico ao anterior; foi conferido lado a lado nas 3 larguras.
+- **O aparelho e a tela solta acompanham o projeto** (`.vitrine-item[data-projeto]`, `data-ativo`):
+  - Placa: celular do Placa, com o dashboard na tela solta;
+  - Esquadrão e Fast: os celulares do Blender;
+  - Campeonatos: o tablet;
+  - Beleza: moldura em CSS com a tela real do celular.
+  A tela solta só aparece no Placa, porque nos outros ela repetiria a tela do celular.
+- `site.css`: o bloco "Smash Floating Showcase" usa as variáveis `--x/--y/--z/--s/--giro/--incl` por lugar, em `cqw/cqh` (o `.palco` tem `container-type: size`). Curva `--mover` (0.77, 0, 0.175, 1), 1,2 s. Os controles e o progresso dos pontos também estão lá.
+- `site.js`, bloco "Smash Floating Showcase":
+  - as imagens dos outros projetos só carregam depois do `load` (`requestIdleCallback`), e a troca espera a imagem decodificar;
+  - pausa quando há foco de **teclado** nos controles, mouse sobre eles, o hero fora da tela ou a aba escondida;
+  - o botão Pausar/Retomar resolve o WCAG 2.2.2;
+  - apertar Retomar vence a pausa de foco e de mouse até a pessoa sair dos controles (padrão APG);
+  - legenda com `aria-live` só quando a pessoa troca manualmente.
+- No celular os controles ficam abaixo do palco, sem as setas (os pontos navegam). O nome pode quebrar em 2 linhas, e os alvos têm 28×40 px.
+- **Movimento reduzido:** começa parada, sem flutuar. A troca manual funciona, sem animação.
+
+**Testes (17/12)**
+- `.trabalho/validar.cjs` no servidor com gzip (5311):
+  - axe 0 em 1440, 820 e 390 px, sem rolagem lateral e sem erros no console;
+  - LCP de 1,46 a 1,51 s e CLS 0 no celular simples simulado;
+  - funciona sem JS e sem WebGL.
+- `.trabalho/vitrine-testes.cjs`:
+  - a pausa segura por 7 s e retomar volta a girar;
+  - teclado: Enter num ponto troca, anuncia e segura com foco;
+  - fora da tela, para;
+  - movimento reduzido conferido;
+  - axe da vitrine no celular: 0.
+- Outros scripts:
+  - `.trabalho/estados.cjs`: captura os 5 estados;
+  - `.trabalho/transicao.cjs`: quadros de uma troca;
+  - `.trabalho/grava-vitrine.cjs`: os vídeos.
+
+**Falta**
+- Avaliação estética do Kennedy:
+  - tempo de 3 s;
+  - a barra de controles sobre a base da cena no computador;
+  - o celular do projeto agora aparece no primeiro quadro (antes era o do Esquadrão).
+- Gestos de arrastar para trocar no celular não foram feitos; a navegação é pelos pontos.
+- Não foi testada em celular físico.
+- Publicação só com o "Pode publicar".
+
+## 14. Próxima tarefa
+Aguardar o Kennedy avaliar a vitrine (vídeos em `smash-midias-redesign-entrega/video/vitrine-*.mp4` ou a prévia em http://127.0.0.1:5310/). Depois, pelas pendências técnicas: regravar `navegacao-*.mp4` em azul e prata, que vão mostrar também a vitrine.
