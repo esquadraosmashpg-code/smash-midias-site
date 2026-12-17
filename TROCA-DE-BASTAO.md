@@ -304,6 +304,54 @@ O Kennedy viu o anel parado e precisou apertar Play nos vídeos.
 - O Kennedy decidir se liga os Efeitos de animação no Windows: Configurações > Acessibilidade > Efeitos visuais.
 - Alternativa CSS 3D para quando não há WebGL: avaliada, não feita, porque não era a causa.
 
+## 17. Cinematic Zoom e Ultra HD (17/12, ~17h10, **em avaliação**)
+
+### Imagens
+- **Auditoria:** as telas desktop tinham no máximo 1280×800 (1440×900 capturadas a 1x) e as de celular 390×844 a 1x. A textura do anel era de 720 px.
+- **Recaptura na origem** com `.trabalho/cap-hd.cjs`:
+  - desktop a 1440×900 com densidade 2 = 2880×1800;
+  - celular a 390×844 com densidade 3 = 1170×2532.
+- Fontes de cada captura:
+  - Placa: placaemdia.com.br/pro, com o banner de cookies recusado;
+  - Esquadrão e Campeonatos: esquadrao-smash.web.app;
+  - Fast: a pasta local `Downloads\fastveiculos`, servida só para a captura;
+  - Beleza: belezaemsuamao.com.br;
+  - BTC: btc-associados.web.app.
+- Não foram recapturados:
+  - Tartarugas no celular: sem URL conhecida;
+  - os prints do Placa vindos das gravações (`tela-placa-dash`, `-fila`, `-caixa`, 540×900);
+  - os vídeos, que continuam 540×900.
+- **Descoberta:** nos testes headless (renderização por software) as telas 3D saem borradas, seja qual for a resolução. No Chrome real, com GPU, saem nítidas. **Confira nitidez sempre no Chrome instalado:** `.trabalho/nitidez-real.cjs`, `nit-anel.cjs`.
+
+### Aproximação
+- **Vitrine:**
+  - o lugar `principal` tem como base o tamanho de chegada (`--s .72`);
+  - a `@keyframes aproximar` anima `--zoom` (registrado com `@property`): a tela chega em 23%, aproxima até 42%, fica até 88% e recua até 100%;
+  - ciclo de 5,6 s (`TEMPO` no JS = `--vitrine-tempo`);
+  - a janela é desenhada no tamanho final (largura 86,8% e `--k` .806), com escala ≤ 1.
+  - **Cuidado:** uma transição em andamento vence a animação na cascata. Por isso, durante o giro, a base do `--zoom` é 0 e o zoom só começa quando a troca termina.
+  - Medido em 1920: 207 → 341 → **629 px (1,84×)**, depois recua.
+- **Anel** (`fonte/anel-3d.src.js`):
+  - parada de 4,5 s (≈0,9 s avançando, 3 s em destaque, 0,6 s recuando);
+  - `AVANCO` 1,5, `AMPLIA` .34 e `SOBE` .42;
+  - textura de 1920 px só na tela da frente e na próxima.
+
+### Testes
+- axe 0 nas 3 larguras;
+- CLS 0;
+- LCP igual à versão anterior medida no mesmo momento (~1,75 s com a máquina carregada);
+- funciona sem JS;
+- movimento reduzido mostra a vitrine parada e grande;
+- `vitrine-testes` ok;
+- nada sobre o texto nem para fora do hero, conferido em 1280, 1366, 1920, 2560, 820 e 390 px.
+
+### Entrega
+- `video/aproximacao-cinematografica-{1366,1920,2560}.mp4`, gravados no Chrome real, ~33 s;
+- `comparativo-nitidez-antes-depois.jpg`.
+
+### Observação
+Em 2560 px o site inteiro fica limitado pela largura máxima do layout (`--max`), então a vitrine não cresce além do que aparece em 1920. Mudar isso seria outra tarefa.
+
 ## 14. Próxima tarefa
 **Refinamento feito (17/12, ~16h30, pedido do Kennedy após ver a vitrine)**
 - Principal centralizada na vertical (`top: 50%` + `-50%`), avançando para o visitante (`translateZ(140px)` + `scale(1.13)`, cerca de 25% maior).
