@@ -176,7 +176,7 @@
     }, { rootMargin: '0px 0px -8% 0px' });
     revelar.forEach(function (el, i) {
       el.classList.add('revela');
-      if (el.parentElement && el.parentElement.classList.contains('etapas')) el.style.transitionDelay = (i % 7) * 60 + 'ms';
+      if (el.parentElement && el.parentElement.classList.contains('etapas')) { el.style.transitionDelay = (i % 7) * 60 + 'ms'; el.style.setProperty('--i', i % 7); }
       obRevela.observe(el);
     });
   }
@@ -221,7 +221,8 @@
     ['projetos', 'servicos', 'demonstracao', 'processo', 'contato', 'inicio'].forEach(function (id) { var s = doc.getElementById(id); if (s) obMenu.observe(s); });
   }
 
-  /* Demonstração: abas com vídeos reais */
+  /* Demonstração: vídeos reais que tocam sozinhos quando aparecem e passam para o próximo ao terminar
+     (sem som, no lugar, em ciclo). Pausa fora da tela e com a aba escondida; movimento reduzido começa parado. */
   var video = doc.getElementById('demoVideo');
   var abas = Array.prototype.slice.call(doc.querySelectorAll('.abas [role="tab"]'));
   var legenda = doc.getElementById('demoLegenda');
@@ -237,7 +238,8 @@
     if (videoVisivel && !pausadoPeloUsuario) { var p = video.play(); if (p && p.catch) p.catch(function () {}); }
     else video.pause();
   }
-  function escolherAba(aba, focar) {
+  function escolherAba(aba, focar, automatico) {
+    legenda.setAttribute('aria-live', automatico ? 'off' : 'polite');
     abas.forEach(function (a) { var sim = a === aba; a.setAttribute('aria-selected', String(sim)); a.tabIndex = sim ? 0 : -1; });
     painel.setAttribute('aria-labelledby', aba.id);
     var nome = aba.getAttribute('data-video');
@@ -267,7 +269,12 @@
     });
     video.addEventListener('play', atualizarPausa);
     video.addEventListener('pause', atualizarPausa);
+    video.addEventListener('ended', function () {
+      var i = abas.findIndex(function (a) { return a.getAttribute('aria-selected') === 'true'; });
+      escolherAba(abas[(i + 1) % abas.length], false, true);
+    });
     new IntersectionObserver(function (es) { videoVisivel = es[0].isIntersecting; tocarSePuder(); }, { threshold: .35 }).observe(video);
+    doc.addEventListener('visibilitychange', function () { if (doc.hidden) video.pause(); else tocarSePuder(); });
     atualizarPausa();
   }
 
@@ -295,7 +302,7 @@
           b.textContent = parado ? 'Retomar giro' : 'Pausar giro';
           b.setAttribute('aria-pressed', String(parado));
         });
-        doc.getElementById('anelDica').textContent = 'Arraste para girar as telas. Use o botão para parar o giro automático.';
+        doc.getElementById('anelDica').textContent = 'As telas giram sozinhas e cada projeto para um instante na frente. Arraste para girar na mão, ou pare o giro pelo botão.';
       }).catch(function () { /* fica a imagem estática */ });
     }, { rootMargin: '300px 0px' });
     obAnel.observe(anel);
