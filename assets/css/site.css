@@ -96,7 +96,7 @@ em { font-style: italic; }
 
 .vitrine { position: relative; min-width: 0; }
 /* container-type: as posições da vitrine usam cqw/cqh (fração do palco), iguais em qualquer largura */
-.palco { position: relative; height: min(74vh, 720px); perspective: 1700px; perspective-origin: 40% 40%; container-type: size; }
+.palco { position: relative; height: min(66vh, 680px); perspective: 1700px; perspective-origin: 40% 40%; container-type: size; }
 .palco-cena { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .9s var(--saida); }
 .camada { position: absolute; transform-style: preserve-3d; }
 .janela { position: relative; overflow: hidden; border-radius: 8px; background: #0B0F16; border: 1px solid rgba(196, 205, 216, .14); box-shadow: 0 50px 90px -30px rgba(0, 0, 0, .9), 0 0 0 1px rgba(0, 0, 0, .6), 0 30px 120px -50px rgba(22, 139, 255, .45); }
@@ -106,30 +106,37 @@ em { font-style: italic; }
 .janela-barra span { margin-left: 10px; font-size: 11px; color: #8C98AA; letter-spacing: .02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .janela img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
 /* Smash Floating Showcase: as 5 janelas têm o mesmo tamanho e trocam de lugar só com transform/opacity.
-   Lugares: principal (destaque) · fundo (o próximo, atrás) · saindo (o anterior indo embora) · espera (fila, invisível). */
+   Lugares: principal (destaque) · fundo (o próximo, atrás) · anterior (o que saiu, recuando) · espera (fila, invisível). */
+/* Lugares (o mesmo tamanho base para todas; profundidade com translateZ + scale, só transform/opacity):
+   principal = centralizada e avançando para o visitante (~25% maior que antes)
+   fundo     = o próximo, atrás à direita, menor e mais escuro, pronto para avançar
+   anterior  = o que acabou de sair: diminui, gira e volta para o fundo à esquerda (sem chegar no texto)
+   espera    = fila funda e invisível */
 .janela-vitrine { --x: 0px; --y: 0px; --z: 0px; --s: 1; --giro: -17deg; --incl: 5deg;
-  /* mesma geometria da versão anterior: lá a janela do fundo ficava no fluxo e empurrava a principal para baixo
-     (altura dela = 52% × 10/16 da largura + 28 px da barra), por isso o top soma 32,5cqw + 28px */
-  position: absolute; width: 76%; left: 10%; top: calc(13% + 32.5cqw + 28px);
-  transform: translate3d(var(--x), var(--y), var(--z)) scale(var(--s)) rotateY(var(--giro)) rotateX(var(--incl)); }
-.janela-vitrine > img { transition: opacity 1s var(--mover); }
-.janela-vitrine[data-slot="fundo"] { --x: -12cqw; --y: calc(-15cqh - 40cqw - 28px); --z: -260px; --s: .684; }
-.janela-vitrine[data-slot="fundo"] > img { opacity: .7; }
-.janela-vitrine[data-slot="saindo"] { --x: -48cqw; --y: -4cqh; --z: -420px; --s: .78; --giro: -32deg; }
-.janela-vitrine[data-slot="espera"] { --x: 22cqw; --y: calc(-22cqh - 44cqw - 28px); --z: -620px; --s: .5; }
-.janela-vitrine[data-slot="saindo"], .janela-vitrine[data-slot="espera"] { visibility: hidden; }
-.tela-solta { width: 18%; left: 72%; top: 44%; transform: translateZ(110px) rotateY(-17deg) rotateX(5deg); border-radius: 18px; overflow: hidden; border: 5px solid #161D29; box-shadow: 0 40px 70px -24px rgba(0, 0, 0, .9), 0 0 0 1px rgba(196, 205, 216, .16), 0 20px 70px -30px rgba(22, 139, 255, .5); }
+  position: absolute; width: 74%; left: 13%; top: 50%;
+  transform: translate3d(var(--x), calc(var(--y) - 50%), var(--z)) scale(var(--s)) rotateY(var(--giro)) rotateX(var(--incl)); }
+.janela-vitrine > img { transition: opacity 1.1s var(--mover); }
+.janela-vitrine[data-slot="principal"] { --z: 140px; --s: 1.13; --giro: -14deg; --incl: 4deg; }
+.janela-vitrine[data-slot="fundo"] { --x: 32cqw; --y: -34cqh; --z: -320px; --s: .6; --giro: -24deg; }
+.janela-vitrine[data-slot="anterior"] { --x: -22cqw; --y: -36cqh; --z: -460px; --s: .52; --giro: -6deg; }
+.janela-vitrine[data-slot="espera"] { --x: 6cqw; --y: -34cqh; --z: -900px; --s: .4; --giro: -20deg; }
+.janela-vitrine[data-slot="fundo"] > img { opacity: .62; }
+.janela-vitrine[data-slot="anterior"] > img { opacity: .5; }
+.janela-vitrine[data-slot="espera"] { visibility: hidden; }
+/* janela cuja imagem ainda não carregou nunca aparece (nada de moldura vazia) */
+.janela-vitrine:has(> img[data-src]) { visibility: hidden; }
+.tela-solta { width: 16%; left: 76%; top: 46%; transform: translateZ(210px) rotateY(-14deg) rotateX(4deg); }
 .tela-solta .flutua { aspect-ratio: 540 / 900; }
-.tela-solta .vitrine-item { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
-.aparelho { width: 34%; left: -6%; top: 28%; transform: translateZ(190px); filter: drop-shadow(0 40px 50px rgba(0, 0, 0, .7)); }
+.tela-solta .vitrine-item { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; box-sizing: border-box; border: 5px solid #161D29; border-radius: 18px; background: #161D29; box-shadow: 0 40px 70px -24px rgba(0, 0, 0, .9), 0 0 0 1px rgba(196, 205, 216, .16), 0 20px 70px -30px rgba(22, 139, 255, .5); }
+.aparelho { width: 31%; left: 5%; top: 30%; transform: translateZ(230px); filter: drop-shadow(0 40px 50px rgba(0, 0, 0, .7)); }
 .aparelho .flutua { aspect-ratio: 720 / 944; }
 .aparelho .vitrine-item { position: absolute; inset: 0; display: block; }
 .aparelho picture.vitrine-item img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
 .aparelho .celular-css { inset: auto auto 3% 22%; width: 56%; aspect-ratio: 390 / 844; overflow: hidden; border: 6px solid #161D29; border-radius: 26px; box-shadow: 0 0 0 1px rgba(196, 205, 216, .16), 0 20px 70px -30px rgba(22, 139, 255, .5); }
 .aparelho .celular-css img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
 /* troca do aparelho e da tela solta: sai rápido, entra depois que a janela já andou */
-.vitrine-item { opacity: 0; scale: .94; translate: 0 18px; transition: opacity .35s var(--saida), scale .5s var(--saida), translate .5s var(--saida); }
-.vitrine-item[data-ativo] { opacity: 1; scale: 1; translate: 0 0; transition: opacity .7s var(--saida) .35s, scale .9s var(--saida) .35s, translate .9s var(--saida) .35s; }
+.vitrine-item { opacity: 0; scale: .96; translate: 0 14px; transition: opacity .55s var(--mover) .1s, scale .8s var(--mover), translate .8s var(--mover); }
+.vitrine-item[data-ativo] { z-index: 1; opacity: 1; scale: 1; translate: 0 0; transition: opacity .55s var(--mover) .25s, scale .9s var(--saida) .25s, translate .9s var(--saida) .25s; }
 /* flutuar: deriva lenta e contínua (pausa junto com a vitrine) */
 .flutua { position: relative; animation: flutuar 6s ease-in-out infinite alternate; }
 .tela-solta .flutua { animation-duration: 5s; animation-delay: -2.5s; }
@@ -143,18 +150,18 @@ em { font-style: italic; }
 /* entrada da cena */
 .js .camada { opacity: 0; translate: 0 40px; }
 .pronto .camada { opacity: 1; translate: 0 0; transition: opacity 1s var(--saida), translate 1.3s var(--saida); }
-.pronto .janela-vitrine { transition: opacity 1s var(--saida), translate 1.3s var(--saida), transform 1.2s var(--mover), visibility 0s linear 0s; }
-.pronto .janela-vitrine[data-slot="fundo"] { opacity: .5; transition-delay: .05s; }
+.pronto .janela-vitrine { transition: opacity 1.1s var(--mover), translate 1.3s var(--saida), transform 1.3s var(--mover), visibility 0s linear 0s; }
+.pronto .janela-vitrine[data-slot="fundo"] { opacity: .62; transition-delay: .05s; }
+.pronto .janela-vitrine[data-slot="anterior"] { opacity: .4; }
 .pronto .janela-vitrine[data-slot="principal"] { transition-delay: .15s; }
-.pronto .janela-vitrine[data-slot="saindo"], .pronto .janela-vitrine[data-slot="espera"] { opacity: 0; transition: opacity .7s var(--saida), translate 1.3s var(--saida), transform 1.2s var(--mover), visibility 0s linear 1.2s; }
+.pronto .janela-vitrine[data-slot="espera"] { opacity: 0; transition: opacity .8s var(--mover), translate 1.3s var(--saida), transform 1.3s var(--mover), visibility 0s linear 1.3s; }
 .pronto .girando .janela-vitrine[data-slot] { transition-delay: 0s; }
-.pronto .girando .janela-vitrine[data-slot="saindo"], .pronto .girando .janela-vitrine[data-slot="espera"] { transition-delay: 0s, 0s, 0s, 1.2s; }
-.pronto .tela-solta[data-vazio] { opacity: 0; transition: opacity .4s var(--saida); }
+.pronto .girando .janela-vitrine[data-slot="espera"] { transition-delay: 0s, 0s, 0s, 1.3s; }
 .pronto .tela-solta { transition-delay: .35s; }
 .pronto .aparelho { transition-delay: .5s; }
 /* Controles da vitrine: fora do palco decorativo (que é aria-hidden). No computador flutuam no canto do palco. */
 .vitrine-controles { display: none; }
-.js .vitrine-controles { position: absolute; z-index: 3; left: 2%; bottom: -22px; display: flex; align-items: center; gap: 6px 18px; max-width: calc(100% - 4%); padding: 4px 4px 4px 16px; border: 1px solid var(--linha2); border-radius: var(--raio); background: rgba(8, 9, 12, .66); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .8); }
+.js .vitrine-controles { position: relative; z-index: 3; width: fit-content; margin: 10px auto 0; display: flex; align-items: center; gap: 6px 18px; max-width: calc(100% - 4%); padding: 4px 4px 4px 16px; border: 1px solid var(--linha2); border-radius: var(--raio); background: rgba(8, 9, 12, .66); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .8); }
 .vitrine-legenda { display: grid; width: 14em; margin: 0; line-height: 1.25; }
 .so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .vitrine-legenda b { overflow: hidden; font-size: 14.5px; font-weight: 600; white-space: nowrap; text-overflow: ellipsis; color: var(--texto); }
@@ -351,12 +358,10 @@ section { position: relative; }
   .topo-cta { margin-left: auto; }
   .hero { grid-template-columns: 1fr; padding-top: 108px; min-height: auto; }
   .palco { height: auto; aspect-ratio: 1 / .78; margin-top: 30px; perspective: 1100px; }
-  .janela-vitrine { width: 86%; left: 8%; top: calc(10% + 38.75cqw + 28px); }
-  .janela-vitrine[data-slot="fundo"] { --x: -2cqw; --y: calc(-12cqh - 46.25cqw - 28px); --s: .721; }
-  .janela-vitrine[data-slot="espera"] { --x: 26cqw; --y: calc(-20cqh - 50cqw - 28px); }
-  .js .vitrine-controles { position: relative; left: auto; bottom: auto; width: fit-content; max-width: 100%; margin: 14px 0 0; }
-  .tela-solta { width: 20%; left: 76%; }
-  .aparelho { width: 38%; left: -4%; top: 30%; }
+  .janela-vitrine { width: 80%; left: 10%; }
+  .tela-solta { width: 18%; left: 78%; }
+  .aparelho { width: 30%; left: 0; top: 21%; }
+  .js .vitrine-controles { margin-top: 20px; }
   .historia { grid-template-columns: 1fr; }
   .historia-palco { display: none; }
   .capitulo { min-height: 0; padding: 56px 0; border-top: 1px solid var(--linha); }
@@ -374,10 +379,10 @@ section { position: relative; }
   .topo-in { gap: 16px; padding-block: 10px; }
   .hero h1 { font-size: clamp(42px, 12.4vw, 60px); }
   .palco { aspect-ratio: 1 / 1; }
-  .janela-vitrine { width: 92%; left: 6%; top: 8%; --giro: -10deg; --incl: 4deg; }
-  .janela-vitrine[data-slot="espera"] { --x: 60cqw; --y: -6cqh; }
-  .janela-vitrine[data-slot="saindo"] { --x: -60cqw; --y: 4cqh; }
-  .pronto .janela-vitrine[data-slot="fundo"] { opacity: 0; visibility: hidden; }
+  .janela-vitrine { width: 84%; left: 8%; top: 54%; --giro: -10deg; --incl: 4deg; }
+  .janela-vitrine[data-slot="principal"] { --z: 80px; --s: 1.06; --giro: -9deg; }
+  .janela-vitrine[data-slot="fundo"] { --x: 18cqw; --y: -30cqh; --z: -300px; --s: .6; --giro: -18deg; }
+  .janela-vitrine[data-slot="anterior"] { --x: -18cqw; --y: -32cqh; --z: -420px; --s: .52; --giro: -4deg; }
   .vitrine-legenda { width: auto; min-width: 0; flex: 1; }
   .vitrine-legenda b { font-size: 14px; white-space: normal; line-height: 1.2; }
   .vitrine-legenda small { display: none; }
@@ -386,8 +391,9 @@ section { position: relative; }
   .js .vitrine-controles { width: 100%; justify-content: space-between; padding-left: 14px; }
   .vitrine-pontos button { width: 28px; }
   .vitrine-pontos i { width: 16px; }
-  .tela-solta { width: 28%; left: 70%; top: 40%; transform: translateZ(80px) rotateY(-10deg); border-width: 4px; border-radius: 14px; }
-  .aparelho { width: 46%; left: -6%; top: 34%; }
+  .tela-solta { width: 26%; left: 72%; top: 46%; transform: translateZ(150px) rotateY(-9deg); }
+  .tela-solta .vitrine-item { border-width: 4px; border-radius: 14px; }
+  .aparelho { width: 36%; left: -2%; top: 27%; }
   .janela-barra { height: 20px; } .janela-barra span { font-size: 9px; }
   .hero-rodape { font-size: 11px; }
   .servico { gap: 10px; padding: 28px 0; }
@@ -418,7 +424,8 @@ section { position: relative; }
   .camada:not(.janela-vitrine), .hero-texto > *, .revela { opacity: 1 !important; translate: none !important; }
   .janela-vitrine { translate: none !important; }
   .js .janela-vitrine[data-slot="principal"] { opacity: 1; }
-  .js .janela-vitrine[data-slot="fundo"] { opacity: .5; }
+  .js .janela-vitrine[data-slot="fundo"] { opacity: .55; }
+  .js .janela-vitrine[data-slot="anterior"] { opacity: .32; }
   .flutua { animation: none; }
   .palco-cena { transform: none !important; }
   .ponto { animation: none; }

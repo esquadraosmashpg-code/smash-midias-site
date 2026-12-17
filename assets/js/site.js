@@ -93,7 +93,7 @@
       atual = (i + n) % n;
       janelas.forEach(function (j, k) {
         var d = (k - atual + n) % n;
-        j.setAttribute('data-slot', d === 0 ? 'principal' : d === 1 ? 'fundo' : d === n - 1 ? 'saindo' : 'espera');
+        j.setAttribute('data-slot', d === 0 ? 'principal' : d === 1 ? 'fundo' : d === n - 1 ? 'anterior' : 'espera');
       });
       var nome = ordem[atual];
       var temSolta = false;

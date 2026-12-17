@@ -238,13 +238,26 @@ Pedido do Kennedy: as telas flutuantes do hero viram uma vitrine 3D que troca o 
 - Publicação só com o "Pode publicar".
 
 ## 14. Próxima tarefa
-**EM ANDAMENTO (17/12, ~16h): refinamento pedido pelo Kennedy depois de ver a vitrine.** O pedido inteiro está na conversa; em resumo:
-1. Janela principal ~25–30% maior, avançando na direção do visitante e centralizada na vertical. As outras recuam, diminuem e escurecem.
-2. O próximo projeto avança do fundo, crescendo. O anterior diminui, gira e volta para o fundo, com curvas suaves.
-3. Restaurar a tipografia do texto à esquerda como na versão 5cba2b6: nada cortado nem sobreposto, e a animação não invade o texto.
-4. Nenhuma tela vazia nas trocas (celular do Esquadrão). Barra de controles abaixo da composição. Nada passa dos limites do hero.
-5. Manter identidade, desempenho, acessibilidade e movimento reduzido. Sem dependências novas. Não publicar.
-
-A versão anterior para comparar está em `git archive 5cba2b6`.
+**Refinamento feito (17/12, ~16h30, pedido do Kennedy após ver a vitrine)**
+- Principal centralizada na vertical (`top: 50%` + `-50%`), avançando para o visitante (`translateZ(140px)` + `scale(1.13)`, cerca de 25% maior).
+- Lugares novos:
+  - `fundo`: o próximo, atrás à direita, menor e escurecido;
+  - `anterior`: o que saiu, diminui, gira e volta para o fundo à esquerda, sem chegar no texto;
+  - `espera`: fila funda e invisível.
+- Curva `--mover` em 1,3 s.
+- A troca do aparelho e da tela solta é cruzada, então nenhum quadro fica vazio. A moldura da tela solta passou para a própria imagem, e janela sem imagem carregada fica invisível.
+- Controles sempre abaixo da composição, centralizados. O palco caiu para `min(66vh, 680px)`.
+- Tipografia do texto: idêntica à 5cba2b6 em 1280, 1366, 1536 e 1920 (o problema era a animação e os controles cobrindo).
+- Medido ao longo de 10 s de rotação em 1280, 1366, 1440, 820 e 390 px:
+  - nenhuma tela sobre o texto;
+  - controles não cobrem a lista de projetos;
+  - janelas não passam da base da cena.
+- Testes:
+  - axe 0 nas 3 larguras;
+  - LCP ~1,47 s e CLS 0;
+  - funciona sem JS;
+  - movimento reduzido ok;
+  - pausar, retomar e teclado ok.
+- Aguarda a avaliação do Kennedy. Nada publicado.
 
 Aguardar o Kennedy avaliar a vitrine (vídeos em `smash-midias-redesign-entrega/video/vitrine-*.mp4` ou a prévia em http://127.0.0.1:5310/). Depois, pelas pendências técnicas: regravar `navegacao-*.mp4` em azul e prata, que vão mostrar também a vitrine.
