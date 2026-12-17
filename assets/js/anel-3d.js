@@ -10923,7 +10923,7 @@ function gy(e) {
 	let d = 0, f = .0016, p = !0, m = !1, h = 0, g = !0, _ = 0, v = null, y = new sf(), b = new H(), x = null;
 	function S() {
 		let n = e.getBoundingClientRect();
-		t.setSize(n.width, n.height, !1), r.aspect = n.width / n.height, r.position.z = n.width < 520 ? 17 : 13.8, r.updateProjectionMatrix();
+		t.setSize(n.width, n.height, !1), r.aspect = n.width / n.height, r.position.z = n.width < 520 ? 15.5 : 13.8, r.updateProjectionMatrix();
 	}
 	S(), new ResizeObserver(S).observe(e);
 	function C() {

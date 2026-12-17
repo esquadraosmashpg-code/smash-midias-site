@@ -81,7 +81,7 @@ export function iniciar(caixa) {
   function tamanho() {
     const r = caixa.getBoundingClientRect();
     renderer.setSize(r.width, r.height, false);
-    camera.aspect = r.width / r.height; camera.position.z = r.width < 520 ? 17 : 13.8; camera.updateProjectionMatrix();
+    camera.aspect = r.width / r.height; camera.position.z = r.width < 520 ? 15.5 : 13.8; camera.updateProjectionMatrix();
   }
   tamanho();
   new ResizeObserver(tamanho).observe(caixa);

@@ -132,10 +132,11 @@ section { position: relative; }
 .cena-projeto { position: absolute; inset: 0; transform-style: preserve-3d; opacity: 0; visibility: hidden; transform: translate3d(0, 50px, -120px) rotateY(-6deg); transition: opacity .7s var(--saida), transform 1s var(--saida), visibility 0s .7s; }
 .cena-projeto.ativo { opacity: 1; visibility: visible; transform: none; transition: opacity .7s var(--saida), transform 1s var(--saida), visibility 0s; }
 .cena-projeto .janela { position: absolute; width: 82%; left: 0; top: 8%; transform: rotateY(-14deg) rotateX(4deg); transform-origin: left center; }
-.aparelho-cena { position: absolute; z-index: 2; width: 42%; right: 0; bottom: -4%; transform: translateZ(60px); filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .7)); }
-.aparelho-cena.tablet { width: 50%; right: -6%; bottom: -8%; }
+.aparelho-cena { position: absolute; z-index: 2; width: 36%; right: 4%; bottom: -4%; transform: translateZ(210px); filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .7)); }
+.aparelho-cena.tablet { width: 48%; right: 0; bottom: -8%; }
+[data-cena="btc"] .aparelho-cena { width: 46%; right: auto; left: 34%; bottom: -6%; }
 .aparelho-cena.solo { width: 64%; left: 18%; bottom: 0; }
-.tela-chapada { position: absolute; width: 32%; left: 10%; top: 4%; border-radius: 22px; overflow: hidden; border: 6px solid #18181d; transform: rotateY(16deg) rotateX(3deg) translateZ(-80px); opacity: .85; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .9); }
+.tela-chapada { position: absolute; width: 28%; left: 4%; top: 6%; border-radius: 22px; overflow: hidden; border: 6px solid #18181d; transform: rotateY(16deg) rotateX(3deg) translateZ(-80px); opacity: .85; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .9); }
 .historia-trilho { position: absolute; left: calc(-1 * var(--borda) + 18px); top: 50%; translate: 0 -50%; display: grid; gap: 10px; }
 .historia-trilho li { width: 2px; height: 22px; background: var(--linha2); transition: background-color .3s, height .4s var(--saida); }
 .historia-trilho li.ativo { background: var(--acao); height: 38px; }
@@ -307,11 +308,12 @@ section { position: relative; }
   .aparelho { width: 46%; left: -6%; top: 34%; }
   .janela-barra { height: 20px; } .janela-barra span { font-size: 9px; }
   .hero-rodape { font-size: 11px; }
-  .servico { grid-template-columns: 1fr; gap: 10px; padding: 28px 0; }
+  .servico { gap: 10px; padding: 28px 0; }
   .servico-num { padding: 0; }
-  .servico-visual { grid-row: 1; justify-self: end; margin-top: -4px; width: 120px; height: 75px; position: absolute; right: 0; }
-  .servico { position: relative; }
-  .servico h3 { padding-right: 130px; }
+  .servico { grid-template-columns: 1fr auto; row-gap: 14px; }
+  .servico-num { grid-column: 1; grid-row: 1; align-self: end; }
+  .servico-visual { grid-column: 2; grid-row: 1; width: 104px; height: 65px; }
+  .servico-texto { grid-column: 1 / -1; }
   .mais-projetos li > * { grid-template-columns: 1fr 20px; }
   .mais-projetos span { grid-column: 1; }
   .mais-projetos b { grid-column: 2; grid-row: 1; }
