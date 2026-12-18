@@ -464,6 +464,26 @@ Regra nova: esgotar as possibilidades técnicas antes de pedir algo ao Kennedy.
 - **Identidade:** azul, prata, preto e branco, sem mudanças.
 - Nada publicado, sem push. Aguarda o "Pode publicar".
 
+## 23. Serviços 01–05: vitrines visuais (17/12, ~23h30)
+- **Pedido do Kennedy:** trocar os desenhos esquemáticos dos serviços 01 a 05 por vitrines visuais, uma por serviço, ocupando cerca de 40% da linha. Fundo, tipografia, textos e numeração preservados. Os serviços 06 a 08 e o resto do site não mudaram.
+- **Referências:**
+  - só a 01 chegou (link do ChatGPT: hero automotivo cinematográfico, um shot do Dribbble usado apenas como direção estética);
+  - as 02 a 05 não vieram anexadas. Montei pelas descrições dele; ajustar quando ele mandar.
+- **Vitrines** (HTML e CSS com telas reais, sem dependências novas):
+  1. palco cinematográfico: "Premium" grande ao fundo, o site real da Fast Veículos em perspectiva com luz azul e reflexo, etiquetas laterais e um brilho que varre a tela;
+  2. painel real do Placa em Dia PRO (capturado a 2880×1800 do servidor local de demonstração, porta 4010, demo@oficina.com) em perspectiva, com dois cartões recortados do mesmo painel flutuando. Legenda "dados de demonstração";
+  3. três aparelhos em 3D (BTC, Tartarugas e Esquadrão), com o do meio flutuando;
+  4. conversa de pré-atendimento em HTML, com mensagens que entram em sequência, e o fluxo Mensagem → IA qualifica → Agenda → Pessoa revisa. Legenda "Exemplo de fluxo";
+  5. campanha: post 4:5 com a foto tratada A16 do Esquadrão, story da Beleza, página do Placa PRO e o selo "Conversa iniciada no WhatsApp". Legenda "Exemplo de campanha com telas reais".
+- **Imagens novas:** `serv-placa-painel-1440/2160.webp`, `serv-placa-card-lembrete.webp`, `serv-placa-card-fat.webp`, `serv-post-esquadrao-480/800.webp`.
+- **Movimento:** só com o item ativo ou no hover. Com movimento reduzido fica estático e as mensagens aparecem todas.
+- **Telas:** tablet e celular empilham a vitrine sob o texto; no celular as etiquetas da 01 somem e o fluxo da 04 fica na horizontal.
+- **Validação:**
+  - axe 0 no desktop, tablet e celular, sem rolagem lateral, CLS 0;
+  - auditar-nitidez sem nenhuma imagem abaixo da densidade nas 4 larguras;
+  - console limpo.
+- Nada publicado, sem push.
+
 ## 14. Próxima tarefa
 **Refinamento feito (17/12, ~16h30, pedido do Kennedy após ver a vitrine)**
 - Principal centralizada na vertical (`top: 50%` + `-50%`), avançando para o visitante (`translateZ(140px)` + `scale(1.13)`, cerca de 25% maior).
