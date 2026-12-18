@@ -410,6 +410,32 @@ Pasta: `entrega/STUDIO-QUALITY-PENDENTES/`, com 10 cópias numeradas e o relató
   - remover 7 arquivos sem uso.
 - **Já feito:** logotipo a 3x, `srcset` nas telas dos capítulos no celular e BTC 3x no capítulo.
 
+## 20. Studio Quality resolvido sem depender do Kennedy (17/12, ~22h)
+Regra nova: esgotar as possibilidades técnicas antes de pedir algo ao Kennedy.
+- **Hero (commit caff833):** o título passa a ser limitado pela largura da coluna (`container-type: inline-size` em `.hero-texto`, `font-size: clamp(46px, min(5.9vw, (100cqi - 32px) / 6.45), 96px)`).
+  - Em 1536×864 o celular encostava no fim de "você".
+  - Agora a folga mínima é de 57 a 77 px durante todo o ciclo (`.trabalho/varre-titulo.cjs`).
+  - Nenhuma camada sobre o título (elementFromPoint).
+- **Ativos (commit 4347e5c):**
+  - Placa em Dia rodando localmente: cópia de `oficina-conectada`, `DATA_DIR` temporário, porta 4010, demo@oficina.com.
+    - painel `tela-placa-dash-hd.webp` 1080×1800;
+    - vídeos atendimento, fila e caixa a 1080×1800.
+  - Esquadrão: vídeo a 1080×2338.
+  - Tartarugas: `tela-tartarugas-m-hd.webp` 1170×2532 (HomeScreen real via react-native-web) e `mockup-tartarugas-1440` renderizado no Blender.
+- **Scripts reaproveitáveis:** `.trabalho/studio-quality/` (gravador CDP `grava.cjs`, `montar.sh`, `tartarugas-web/`, `mockup_celular_2x.py`).
+- **Validação:**
+  - axe sem violações nas três larguras;
+  - CLS 0;
+  - LCP igual ao da versão anterior (cerca de 2 s nesta máquina);
+  - vitrine-testes ok;
+  - os 4 vídeos tocam em sequência.
+- **Relatório:** `smash-midias-redesign-entrega/STUDIO-QUALITY-PENDENTES/STUDIO-QUALITY.md`. Logo original em `logo-original/`, comparação em `studio-quality-antes-depois.jpg`.
+- **Depende do Kennedy:**
+  - vetor do logo (não existe na máquina);
+  - se quiser, avaliar o logo no ChatGPT;
+  - aprovação do hero, para eu refazer a OG.
+- Nada publicado, sem push.
+
 ## 14. Próxima tarefa
 **Refinamento feito (17/12, ~16h30, pedido do Kennedy após ver a vitrine)**
 - Principal centralizada na vertical (`top: 50%` + `-50%`), avançando para o visitante (`translateZ(140px)` + `scale(1.13)`, cerca de 25% maior).
