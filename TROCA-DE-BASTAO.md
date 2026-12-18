@@ -542,6 +542,14 @@ Regra nova: esgotar as possibilidades técnicas antes de pedir algo ao Kennedy.
 - `_config.yml` novo, que tira do ar o TROCA-DE-BASTAO.md, fonte/ e .trabalho/ (pendência técnica 2).
 - Publicado com "Pode publicar" do Kennedy: push de redesign-premium para main (fast-forward), que o GitHub Pages publica em smashmidias.com.br.
 
+## 29. Vitrine 01: VÍDEO no lugar da foto (18/12) — commit local, AGUARDA "Pode publicar"
+- O Kennedy mudou de ideia: em vez da foto do esportivo azul, entra o vídeo dele, uma revelação de 3 s do mesmo carro (WhatsApp, 848×478, 30 fps). O original está em `smash-midias-redesign-entrega/STUDIO-QUALITY-PENDENTES/C01-smash-esportivo-azul/video-original-848x478.mp4`.
+- Arquivos: `assets/video/serv-01-smash.webm` (VP9, 476 KB), `.mp4` (H.264, 547 KB), ambos sem áudio e em TV range; o pôster `.webp` é o último quadro. Saíram as `serv-01-smash-*.webp` da foto.
+- Comportamento (site.js): toca uma vez quando metade do vídeo entra na tela e para no último quadro. Toca de novo se a pessoa sair da seção e voltar. Com movimento reduzido fica parado no pôster. Mantidos a aproximação de 1,5% e a varredura azul.
+- Validado: toca e termina no desktop 1440@2 e no celular 390@3 (webm); com movimento reduzido fica parado; console limpo; axe 0; sem rolagem lateral; nitidez ok.
+- **Limite de qualidade:** o vídeo veio em 848 px de largura. Na vitrine ele ocupa cerca de 518 px CSS, o que pede ~1036 px em tela 2x, então fica um pouco menos nítido que a foto. Não foi ampliado. Se o Kennedy tiver o arquivo original em 1080p ou mais, é só trocar.
+- **O site no ar ainda mostra a FOTO** (commit 5038cc5). Publicar o vídeo depende do "Pode publicar".
+
 ## 14. Próxima tarefa
 **Refinamento feito (17/12, ~16h30, pedido do Kennedy após ver a vitrine)**
 - Principal centralizada na vertical (`top: 50%` + `-50%`), avançando para o visitante (`translateZ(140px)` + `scale(1.13)`, cerca de 25% maior).

@@ -209,6 +209,24 @@
     servicos.forEach(function (s) { obServ.observe(s); });
   }
 
+  /* Serviços 01: o vídeo da vitrine toca uma vez ao entrar na tela e para no último quadro.
+     Com movimento reduzido fica no pôster (o próprio último quadro). */
+  var videoServ = doc.querySelector('.sv-ref-video');
+  if (videoServ && !reduzido.matches && 'IntersectionObserver' in window) {
+    var servPronto = true;
+    new IntersectionObserver(function (es) {
+      var e = es[0];
+      if (e.intersectionRatio >= .5 && servPronto) {
+        servPronto = false;
+        videoServ.preload = 'auto';
+        try { videoServ.currentTime = 0; } catch (x) {}
+        var p = videoServ.play(); if (p && p.catch) p.catch(function () {});
+      } else if (!e.isIntersecting) {
+        servPronto = true;
+      }
+    }, { threshold: [0, .5] }).observe(videoServ);
+  }
+
   /* Menu: marca a seção atual */
   var linksMenu = doc.querySelectorAll('.menu a');
   if (linksMenu.length && 'IntersectionObserver' in window) {

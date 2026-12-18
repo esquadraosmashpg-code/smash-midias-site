@@ -332,11 +332,11 @@ section { position: relative; }
 .servico.ativo .sv-tela::after { animation: varrer 4.8s 0.4s infinite; }
 @keyframes varrer { 0% { transform: translateX(-120%); } 45%, 100% { transform: translateX(120%); } }
 
-/* 01 · imagem da Smash Mídias (esportivo azul) */
+/* 01 · vídeo da Smash Mídias (esportivo azul): toca uma vez ao entrar na tela */
 .servico-vitrine.sv-ref { aspect-ratio: auto; background: #000; }
 .sv-ref .sv-legenda { position: static; display: block; padding: 8px 10px; border-radius: 0; background: #06070A; }
 .servico-vitrine.sv-ref::after { background: radial-gradient(120% 120% at 50% 50%, transparent 62%, rgba(6, 7, 10, .55)); }
-.servico-vitrine .sv-ref-img { width: 100%; height: auto; aspect-ratio: 1672 / 941; transform: scale(1); transition: transform 1.6s var(--saida), filter 1.2s; filter: brightness(.94); }
+.servico-vitrine .sv-ref-img { display: block; width: 100%; height: auto; aspect-ratio: 848 / 478; object-fit: cover; transform: scale(1); transition: transform 1.6s var(--saida), filter 1.2s; filter: brightness(.94); }
 .servico.ativo .sv-ref-img, .servico:hover .sv-ref-img { transform: scale(1.015); filter: brightness(1.02); }
 .servico.ativo .sv-ref::before { content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none; background: linear-gradient(105deg, transparent 38%, rgba(101, 199, 255, .1) 50%, transparent 62%); animation: varrer 6s 0.6s infinite; }
 
