@@ -530,7 +530,7 @@ Regra nova: esgotar as possibilidades técnicas antes de pedir algo ao Kennedy.
 - **TRAVA:** não fazer push nem deploy, mesmo com "Pode publicar", enquanto não existir `smash-midias-redesign-entrega/STUDIO-QUALITY-PENDENTES/C01-referencia-mercedes/AUTORIZACAO-denis-faerman.*`.
   - Pedido pronto para o Kennedy enviar: `PEDIDO-DE-AUTORIZACAO.md`, na mesma pasta.
   - Lembrar o Kennedy da marca Mercedes-Benz (a autorização do designer não cobre a marca).
-  - Se negar ou não responder: voltar a vitrine 01 ao estado de fa9b847.
+  - **9f6f726 é a versão DEFINITIVA aprovada.** Não trocar a Mercedes pela Fast (fa9b847) sem autorização expressa do Kennedy, nem se o autor negar ou não responder: nesse caso, só avisar o Kennedy e aguardar. O design fica preservado.
 - Validação desta versão: axe 0 no desktop, tablet e celular; nitidez ok nas 4 larguras. O hero, os vídeos e a vitrine não mudaram desde a seção 26.
 
 ## 14. Próxima tarefa
