@@ -88,10 +88,11 @@ em { font-style: italic; }
   radial-gradient(48% 52% at 70% 44%, rgba(var(--luz-azul), .22), transparent 70%),
   radial-gradient(34% 34% at 60% 80%, rgba(196, 205, 216, .06), transparent 70%),
   radial-gradient(40% 46% at 82% 18%, rgba(101, 199, 255, .08), transparent 70%); }
-.hero-texto { position: relative; z-index: 2; }
-/* Título: entrelinha 1 (com .94 o descendente do "g"/"q" encostava no acento de "você" e no "f" itálico da linha de baixo).
+.hero-texto { position: relative; z-index: 2; container-type: inline-size; }
+/* Título: a maior linha ("Tecnologia que você" ≈ 6,4 em) sempre cabe na coluna com 32 px de folga dentro da coluna (mais o vão da grade) antes da vitrine (cqi = largura da coluna).
+   Entrelinha 1 (com .94 o descendente do "g"/"q" encostava no acento de "você" e no "f" itálico da linha de baixo).
    "vê funcionando" não quebra: o degradê com background-clip recortava a inclinação do itálico no fim do pedaço "vê". */
-.hero h1 { margin: 24px 0 26px; font-family: var(--serif); font-size: clamp(46px, 5.9vw, 96px); line-height: 1; letter-spacing: -.02em; text-wrap: balance; }
+.hero h1 { margin: 24px 0 26px; font-family: var(--serif); font-size: clamp(46px, min(5.9vw, (100cqi - 32px) / 6.45), 96px); line-height: 1; letter-spacing: -.02em; text-wrap: balance; }
 .hero h1 em, .secao-cabeca h2 em, .contato h2 em { background: var(--degrade); -webkit-background-clip: text; background-clip: text; color: var(--destaque); -webkit-text-fill-color: transparent; padding: .12em .14em .1em .06em; margin: 0 -.14em 0 -.06em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .hero h1 em, .hero h1 .junto { white-space: nowrap; }
 .hero-lead { max-width: 44ch; color: var(--suave); font-size: clamp(16px, 1.25vw, 19px); }
