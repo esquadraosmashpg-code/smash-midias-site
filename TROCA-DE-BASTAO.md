@@ -533,6 +533,15 @@ Regra nova: esgotar as possibilidades técnicas antes de pedir algo ao Kennedy.
   - **9f6f726 é a versão DEFINITIVA aprovada.** Não trocar a Mercedes pela Fast (fa9b847) sem autorização expressa do Kennedy, nem se o autor negar ou não responder: nesse caso, só avisar o Kennedy e aguardar. O design fica preservado.
 - Validação desta versão: axe 0 no desktop, tablet e celular; nitidez ok nas 4 larguras. O hero, os vídeos e a vitrine não mudaram desde a seção 26.
 
+## 28. Vitrine 01 com a imagem da Smash e PUBLICAÇÃO (18/12)
+- Por ordem do Kennedy, a imagem da Mercedes saiu da vitrine 01 — Sites Premium e entrou a imagem da própria Smash Mídias com o esportivo azul royal. A imagem foi usada exatamente como veio, sem corte nem retoque, e o original está em `smash-midias-redesign-entrega/STUDIO-QUALITY-PENDENTES/C01-smash-esportivo-azul/`.
+  - WebP em 1024 e 1672 px (`serv-01-smash-*`).
+  - Mesmas microanimações (aproximação de 1,5% e varredura de luz, agora azul em vez de âmbar).
+  - Saíram o crédito ao Denis Faerman e os arquivos `serv-01-referencia-*`. **A pendência de autorização (seções 24, 26 e 27) está encerrada.**
+- Validação: axe 0 e nenhuma rolagem lateral no desktop, tablet e celular; nitidez ok nas 4 larguras; vitrine 01 conferida em 1440@2 e 390@3.
+- `_config.yml` novo, que tira do ar o TROCA-DE-BASTAO.md, fonte/ e .trabalho/ (pendência técnica 2).
+- Publicado com "Pode publicar" do Kennedy: push de redesign-premium para main (fast-forward), que o GitHub Pages publica em smashmidias.com.br.
+
 ## 14. Próxima tarefa
 **Refinamento feito (17/12, ~16h30, pedido do Kennedy após ver a vitrine)**
 - Principal centralizada na vertical (`top: 50%` + `-50%`), avançando para o visitante (`translateZ(140px)` + `scale(1.13)`, cerca de 25% maior).
