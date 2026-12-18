@@ -332,6 +332,14 @@ section { position: relative; }
 .servico.ativo .sv-tela::after { animation: varrer 4.8s 0.4s infinite; }
 @keyframes varrer { 0% { transform: translateX(-120%); } 45%, 100% { transform: translateX(120%); } }
 
+/* 06–08 · imagens ilustrativas (mesmo padrão da 01) */
+.servico-vitrine.sv-foto { aspect-ratio: auto; background: #000; }
+.sv-foto .sv-legenda { position: static; display: block; padding: 8px 10px; border-radius: 0; background: #06070A; }
+.servico-vitrine.sv-foto::after { background: radial-gradient(120% 120% at 50% 50%, transparent 62%, rgba(6, 7, 10, .55)); }
+.servico-vitrine .sv-foto-img { width: 100%; height: auto; aspect-ratio: 1672 / 941; transition: transform 1.6s var(--saida), filter 1.2s; filter: brightness(.94); }
+.servico.ativo .sv-foto-img, .servico:hover .sv-foto-img { transform: scale(1.015); filter: brightness(1.02); }
+.servico.ativo .sv-foto::before { content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none; background: linear-gradient(105deg, transparent 38%, rgba(101, 199, 255, .08) 50%, transparent 62%); animation: varrer 6s 0.6s infinite; }
+
 /* 02 · Sistemas de gestão: painel real em perspectiva com cartões flutuando */
 .sv-cena { position: absolute; inset: 0; transform-style: preserve-3d; }
 .sv-painel { position: absolute; left: 7%; top: 11%; width: 80%; margin: 0; border-radius: 6px; overflow: hidden; transform: rotateY(-20deg) rotateX(9deg); transform-origin: 60% 50%;
@@ -570,4 +578,5 @@ section { position: relative; }
   .palco-cena { transform: none !important; }
   .ponto { animation: none; }
   .sv-msg, .sv-fluxo li::before, .sv-tela::after { animation: none !important; }
+  .sv-foto::before { display: none; }
 }

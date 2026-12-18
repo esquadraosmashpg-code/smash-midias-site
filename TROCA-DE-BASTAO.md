@@ -484,6 +484,46 @@ Regra nova: esgotar as possibilidades técnicas antes de pedir algo ao Kennedy.
   - console limpo.
 - Nada publicado, sem push.
 
+## 24. Vitrine 01 com a imagem de referência (17/12, ~23h50) — SÓ PRÉVIA LOCAL, SEM COMMIT
+- A pedido, coloquei exatamente a imagem do link do ChatGPT (Mercedes SLS, de Denis Faerman, publicada no Dribbble) na vitrine 01, para avaliação.
+  - Original baixado em `smash-midias-redesign-entrega/STUDIO-QUALITY-PENDENTES/C01-referencia-mercedes/` (1529×860, sem alteração), mais o `index-antes.html`.
+  - Variantes: `assets/img/serv-01-referencia-1024/1529.webp`.
+  - A imagem aparece inteira, sem corte, com a legenda "Referência: Denis Faerman · Dribbble". Microanimação: aproximação de 1,5% e uma luz quente que varre a imagem.
+- **Mudanças não commitadas, de propósito:** `index.html`, `site.css` e as duas webp. A imagem não tem licença comercial e mostra a marca Mercedes-Benz. Não publicar sem a autorização por escrito do autor.
+- Para desfazer: `git checkout index.html assets/css/site.css` e apagar as `serv-01-referencia-*`.
+- Vitrines 02 a 05 e o resto do site sem mudanças. axe 0, sem rolagem lateral, nitidez ok.
+
+## 25. Vitrines 06, 07 e 08 com as imagens enviadas (17/12, ~00h) — PRÉVIA LOCAL, SEM COMMIT
+- O Kennedy mandou 3 imagens (1672×941). Cada uma foi para o serviço correspondente ao tema:
+  - celulares com conteúdo de redes → **06 Gestão de redes sociais**;
+  - câmera e ilha de edição → **07 Produção audiovisual**;
+  - mesa com dashboard e tablet → **08 Soluções sob medida**.
+- Originais guardados em `smash-midias-redesign-entrega/STUDIO-QUALITY-PENDENTES/C06-C08-originais-recebidos/`.
+- WebP em 1024 e 1672 px (`assets/img/serv-06/07/08-*`) com srcset.
+- Mesmo padrão da 01: a imagem aparece inteira, sem corte, com a legenda "Imagem ilustrativa", uma aproximação de 1,5% e um brilho azul discreto que varre a imagem quando o serviço está ativo. Com movimento reduzido fica parado.
+- As vitrines 01 a 05 não mudaram.
+- **Validação das 8 vitrines:** desktop 1440@2 e celular 390@3; axe 0 no desktop, tablet e celular; sem rolagem lateral; nitidez sem nenhuma imagem abaixo da densidade nas 4 larguras.
+- **Sem commit,** junto com a 01 (seção 24, que não pode ir ao ar sem licença). Na aprovação: commitar as 06 a 08 separadas da 01.
+
+## 26. Entrega final do redesign premium (18/12, ~00h15)
+- **Aprovado pelo Kennedy:** a direção visual das 8 vitrines da seção Serviços. Etapa de finalização; nenhum redesign novo.
+- **Commit de entrega (este):**
+  - vitrines 06, 07 e 08 com as imagens enviadas (`serv-06/07/08-*.webp`);
+  - a vitrine 01 que vai ao ar é a de antes, o palco com o site da Fast Veículos.
+- **Mercedes (vitrine 01 de referência) só na prévia local, sem commit:**
+  - fica no working tree: `index.html` e `site.css` com o bloco `sv-ref`, mais `assets/img/serv-01-referencia-*.webp`, que não são rastreados;
+  - cópia da prévia em `scratchpad/serv/previa-com-01/` e do original em `smash-midias-redesign-entrega/STUDIO-QUALITY-PENDENTES/C01-referencia-mercedes/`;
+  - **antes de qualquer deploy,** voltar index.html e site.css ao último commit (`git checkout -- index.html assets/css/site.css`) e não enviar as `serv-01-referencia-*`. Só usar com a autorização por escrito do Denis Faerman (e conferir a marca Mercedes).
+- **Validação final da versão de entrega:**
+  - título do hero em 5 tamanhos durante o ciclo, ok;
+  - vitrine e carrossel 3D ok (vitrine-testes);
+  - os 4 vídeos em sequência, no desktop e no celular;
+  - axe 0 no desktop, tablet e celular;
+  - sem rolagem lateral;
+  - CLS 0, LCP de cerca de 1,8 s nesta máquina;
+  - auditar-nitidez sem nenhuma imagem abaixo da densidade.
+- Sem push e sem publicar: aguarda o "Pode publicar".
+
 ## 14. Próxima tarefa
 **Refinamento feito (17/12, ~16h30, pedido do Kennedy após ver a vitrine)**
 - Principal centralizada na vertical (`top: 50%` + `-50%`), avançando para o visitante (`translateZ(140px)` + `scale(1.13)`, cerca de 25% maior).
