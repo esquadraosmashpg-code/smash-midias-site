@@ -12,9 +12,9 @@ const TELAS = [
   ['tela-placa-pro-1280.webp', 'tela-placa-pro-1920.webp', 16 / 10],
   ['tela-btc-m.webp', 'tela-btc-m-hd.webp', 390 / 844],
   ['tela-esquadrao-1280.webp', 'tela-esquadrao-1920.webp', 16 / 10],
-  ['tela-placa-dash.webp', null, 540 / 900],
+  ['tela-placa-dash.webp', 'tela-placa-dash-hd.webp', 540 / 900],
   ['tela-campeonatos-1280.webp', 'tela-campeonatos-1920.webp', 16 / 10],
-  ['tela-tartarugas-m.webp', null, 390 / 857],
+  ['tela-tartarugas-m.webp', 'tela-tartarugas-m-hd.webp', 390 / 844],
   ['tela-fast-1280.webp', 'tela-fast-1920.webp', 16 / 10],
   ['tela-beleza-1280.webp', 'tela-beleza-1920.webp', 16 / 10],
 ];

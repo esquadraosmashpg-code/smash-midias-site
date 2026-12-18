@@ -10867,7 +10867,7 @@ var py = class {
 	],
 	[
 		"tela-placa-dash.webp",
-		null,
+		"tela-placa-dash-hd.webp",
 		.6
 	],
 	[
@@ -10877,8 +10877,8 @@ var py = class {
 	],
 	[
 		"tela-tartarugas-m.webp",
-		null,
-		390 / 857
+		"tela-tartarugas-m-hd.webp",
+		390 / 844
 	],
 	[
 		"tela-fast-1280.webp",
