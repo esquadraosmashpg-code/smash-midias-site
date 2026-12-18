@@ -436,6 +436,22 @@ Regra nova: esgotar as possibilidades técnicas antes de pedir algo ao Kennedy.
   - aprovação do hero, para eu refazer a OG.
 - Nada publicado, sem push.
 
+## 21. Dois fluxos visuais e auditoria das fotos do Esquadrão (17/12, ~23h)
+- **Regra nova:** SMASH DIGITAL QUALITY (o Claude captura e grava na fonte) e SMASH STUDIO QUALITY (fotos reais, inclusive dentro das interfaces), mais a auditoria visual obrigatória.
+  - Registrada em `~/.claude/CLAUDE.md`, na skill, no lab (`docs/STUDIO-QUALITY.md`, COLECOES e DS INTEGRACAO; commit 9f0731f) e na memória `feedback_dois_fluxos_visuais.md`.
+- **Site:**
+  - capa do anel 3D a 2205 px com `srcset`;
+  - nova OG 1200×630;
+  - 7 imagens sem uso removidas;
+  - auditoria de nitidez (`.trabalho/auditar-nitidez.cjs`) sem nenhuma imagem abaixo da densidade.
+  - Vídeos de navegação da entrega regravados (1920×1080 e 1080×2336) com `.trabalho/studio-quality/grava-site.cjs`.
+- **Esquadrão Smash:** auditoria das 62 fotos públicas da plataforma, só navegando. A pasta é `Downloads/esquadrao-smash-studio-quality/STUDIO-QUALITY-PENDENTES/`:
+  - 17 para tratar;
+  - 5 para substituir (story com texto);
+  - originais maiores achados em `Downloads/Points-plataforma`, `LosRebeldes-plataforma` e `BTC ATUALIZADA/prototipo-inicio`.
+  - Nada mudou na plataforma.
+- Nada publicado, sem push.
+
 ## 14. Próxima tarefa
 **Refinamento feito (17/12, ~16h30, pedido do Kennedy após ver a vitrine)**
 - Principal centralizada na vertical (`top: 50%` + `-50%`), avançando para o visitante (`translateZ(140px)` + `scale(1.13)`, cerca de 25% maior).
