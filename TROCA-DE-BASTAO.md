@@ -524,6 +524,15 @@ Regra nova: esgotar as possibilidades técnicas antes de pedir algo ao Kennedy.
   - auditar-nitidez sem nenhuma imagem abaixo da densidade.
 - Sem push e sem publicar: aguarda o "Pode publicar".
 
+## 27. Versão aprovada: Mercedes na vitrine 01 (18/12, ~00h30). TRAVA DE PUBLICAÇÃO
+- O Kennedy aprovou a versão com a imagem da Mercedes (Denis Faerman/Dribbble) na vitrine 01, exatamente como estava na prévia, com o crédito ao autor. As oito vitrines estão preservadas.
+- Commitada nesta branch (este commit), junto com `serv-01-referencia-1024/1529.webp`. O palco da Fast continua no histórico, no commit fa9b847.
+- **TRAVA:** não fazer push nem deploy, mesmo com "Pode publicar", enquanto não existir `smash-midias-redesign-entrega/STUDIO-QUALITY-PENDENTES/C01-referencia-mercedes/AUTORIZACAO-denis-faerman.*`.
+  - Pedido pronto para o Kennedy enviar: `PEDIDO-DE-AUTORIZACAO.md`, na mesma pasta.
+  - Lembrar o Kennedy da marca Mercedes-Benz (a autorização do designer não cobre a marca).
+  - Se negar ou não responder: voltar a vitrine 01 ao estado de fa9b847.
+- Validação desta versão: axe 0 no desktop, tablet e celular; nitidez ok nas 4 larguras. O hero, os vídeos e a vitrine não mudaram desde a seção 26.
+
 ## 14. Próxima tarefa
 **Refinamento feito (17/12, ~16h30, pedido do Kennedy após ver a vitrine)**
 - Principal centralizada na vertical (`top: 50%` + `-50%`), avançando para o visitante (`translateZ(140px)` + `scale(1.13)`, cerca de 25% maior).
