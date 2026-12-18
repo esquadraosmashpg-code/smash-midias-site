@@ -452,6 +452,18 @@ Regra nova: esgotar as possibilidades técnicas antes de pedir algo ao Kennedy.
   - Nada mudou na plataforma.
 - Nada publicado, sem push.
 
+## 22. Conferência final antes da publicação (17/12, ~22h40)
+- **Título do hero:** `varre-titulo.cjs` mediu cerca de 12 s de ciclo em 10 tamanhos (1280 a 2560, 1024, 820, 390 e 360). Folga mínima de 57 a 90 px no desktop; no tablet e no celular a vitrine fica abaixo do texto. Nenhuma sobreposição nem corte.
+- **Vitrine e carrossel 3D:** a vitrine troca sozinha (Placa → Esquadrão → Campeonatos) e o carrossel 3D gira sozinho, no desktop e no celular. `vitrine-testes.cjs` ok.
+- **Vídeos: CORRIGIDO.**
+  - `esquadrao-mobile.webm` (o 4º da sequência) dava erro de decodificação no Chrome (PIPELINE_ERROR_DECODE), então a sequência parava nele.
+  - Causa: veio de um MP4 em yuvj420p (faixa cheia).
+  - Refeito a partir do MP4, convertido para a faixa de TV (yuv420p). O `montar.sh` agora sempre converte.
+  - A sequência dos 4 vídeos toca sozinha e volta ao primeiro, no desktop e no celular. O arquivo quebrado ficou só no scratch.
+- **Validações:** nitidez (`auditar-nitidez.cjs`) sem nenhuma imagem abaixo da densidade nas 4 larguras; axe 0 no desktop, tablet e celular; sem rolagem lateral; CLS 0; console sem erros.
+- **Identidade:** azul, prata, preto e branco, sem mudanças.
+- Nada publicado, sem push. Aguarda o "Pode publicar".
+
 ## 14. Próxima tarefa
 **Refinamento feito (17/12, ~16h30, pedido do Kennedy após ver a vitrine)**
 - Principal centralizada na vertical (`top: 50%` + `-50%`), avançando para o visitante (`translateZ(140px)` + `scale(1.13)`, cerca de 25% maior).
